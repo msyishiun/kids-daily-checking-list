@@ -247,7 +247,7 @@
       <div class="mc-card p-4 space-y-2.5 border-amber-500">
         <div>
           <h2 class="font-black text-base">🌟 額外加遊戲金任務 <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">非必選，自由參加</span></h2>
-          <p class="text-[11px] font-bold text-slate-500">複習/筆記每 10 分鐘 +1 遊戲金｜評量每 1 頁 +1 遊戲金（蓋章後自動回到可再次回報狀態，並 +1 🔮 道具結晶）</p>
+          <p class="text-[11px] font-bold text-slate-500">複習/筆記每 10 分鐘 +1 遊戲金｜評量每 1 頁 +1 遊戲金（蓋章後自動回到可再次回報狀態，並 +1 🍖 肉肉）</p>
         </div>
         <div id="list-extra-quests" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
       </div>
@@ -275,7 +275,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="font-black text-base">🎯 限時懸賞任務 (Side Quest)</h2>
-            <p class="text-[11px] font-bold text-slate-500">爸媽可新增、修改、刪除，四項獎勵皆可自訂（完成並 +1 🔮 道具結晶）</p>
+            <p class="text-[11px] font-bold text-slate-500">爸媽可新增、修改、刪除，五項獎勵（含道具結晶）皆可自訂</p>
           </div>
           <button onclick="openSideQuestModal()" class="parent-only hidden mc-btn bg-orange-300 px-3 py-1.5 rounded-xl text-xs font-black">＋ 新增懸賞</button>
         </div>
@@ -317,7 +317,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="font-black text-base">🎒 道具背包（200 格）</h2>
-            <p class="text-[11px] font-bold text-slate-500">點擊道具可「裝備/使用」或「丟棄」，每集滿 <b>5 顆道具結晶</b>自動合成 1 個隨機道具</p>
+            <p class="text-[11px] font-bold text-slate-500">點擊道具可「裝備/使用」或「丟棄」，每集滿 <b>10 顆道具結晶</b>自動合成 1 個隨機道具</p>
           </div>
           <div class="flex items-center gap-1.5">
             <button onclick="changeBagPage(-1)" class="mc-btn bg-white px-2.5 py-1 rounded-lg text-xs font-black">◀</button>
@@ -403,6 +403,7 @@
         <label>🧋 飲料幣 (枚)<input id="sq-drink" type="number" min="0" value="0" class="w-full mt-1 px-2 py-1.5 rounded-lg border-2 border-slate-800" /></label>
         <label>🧩 寶物碎片<input id="sq-shards" type="number" min="0" value="2" class="w-full mt-1 px-2 py-1.5 rounded-lg border-2 border-slate-800" /></label>
         <label>🍖 肉肉飼料<input id="sq-meat" type="number" min="0" value="1" class="w-full mt-1 px-2 py-1.5 rounded-lg border-2 border-slate-800" /></label>
+        <label class="col-span-2">🔮 道具結晶<input id="sq-crystals" type="number" min="0" value="0" class="w-full mt-1 px-2 py-1.5 rounded-lg border-2 border-slate-800" /></label>
       </div>
       <div class="flex gap-2 pt-1">
         <button onclick="saveSideQuest()" class="mc-btn flex-1 bg-emerald-300 py-2 rounded-xl text-xs font-black">確認儲存</button>
@@ -741,14 +742,14 @@
     function grantItemCrystal(hero, sourceText) {
       hero.itemCrystals = (hero.itemCrystals || 0) + 1;
       hero.inventory = hero.inventory || [];
-      if (hero.itemCrystals >= 5 && hero.inventory.length < 200) {
-        hero.itemCrystals -= 5;
+      if (hero.itemCrystals >= 10 && hero.inventory.length < 200) {
+        hero.itemCrystals -= 10;
         const pick = ITEM_CATALOG[Math.floor(Math.random() * ITEM_CATALOG.length)];
         hero.inventory.push(pick.id);
-        addLedger(hero, `✨ 5 顆道具結晶合成「${pick.icon} ${pick.name}」！`);
-        showToast(`✨ 結晶滿 5 顆！合成「${pick.icon} ${pick.name}」`, 'bg-purple-200 text-purple-950');
+        addLedger(hero, `✨ 10 顆道具結晶合成「${pick.icon} ${pick.name}」！`);
+        showToast(`✨ 結晶滿 10 顆！合成「${pick.icon} ${pick.name}」`, 'bg-purple-200 text-purple-950');
       } else {
-        addLedger(hero, `🔮 ${sourceText}獲得道具結晶 +1（${hero.itemCrystals}/5）`);
+        addLedger(hero, `🔮 ${sourceText}獲得道具結晶 +1（${hero.itemCrystals}/10）`);
       }
     }
 
@@ -795,9 +796,9 @@
       } else if (listName === 'extraQuests') {
         const gain = (q.units || 1) * (q.moneyPerUnit || 1);
         hero.gameMoney = Number((hero.gameMoney + gain).toFixed(1));
+        hero.meat = (hero.meat || 0) + 1;
         hero.xp = (hero.xp || 0) + 10;
-        grantItemCrystal(hero, `額外任務(${q.title})`);
-        addLedger(hero, `✅ 額外任務：${q.title} (+$${gain})`);
+        addLedger(hero, `✅ 額外任務：${q.title} (+$${gain} / +1肉肉)`);
         q.units = 1;
         q.status = 'idle';
       } else if (listName === 'selfCareQuests' || listName === 'englishQuests') {
@@ -812,7 +813,8 @@
         hero.drinkCoins = (hero.drinkCoins || 0) + (q.drink || 0);
         hero.shards = (hero.shards || 0) + (q.shards || 0);
         hero.meat = (hero.meat || 0) + (q.meat || 0);
-        grantItemCrystal(hero, `懸賞(${q.title})`);
+        const sqCrystals = Number(q.crystals || 0);
+        for (let i = 0; i < sqCrystals; i++) grantItemCrystal(hero, `懸賞(${q.title})`);
         q.status = 'approved';
         addLedger(hero, `🎯 懸賞完成：${q.title}`);
       }
@@ -831,6 +833,7 @@
       document.getElementById('sq-drink').value = q ? (q.drink || 0) : 0;
       document.getElementById('sq-shards').value = q ? (q.shards || 0) : 2;
       document.getElementById('sq-meat').value = q ? (q.meat || 0) : 1;
+      document.getElementById('sq-crystals').value = q ? (q.crystals || 0) : 0;
       document.getElementById('sidequest-modal').classList.remove('hidden');
     }
 
@@ -846,6 +849,7 @@
         drink: Number(document.getElementById('sq-drink').value) || 0,
         shards: Number(document.getElementById('sq-shards').value) || 0,
         meat: Number(document.getElementById('sq-meat').value) || 0,
+        crystals: Number(document.getElementById('sq-crystals').value) || 0,
         status: 'idle'
       };
       if (editingSideQuestId) {
@@ -1032,7 +1036,7 @@
 
     function parentGrantCustomCrystals() {
       if (!isParentMode) { showToast('請先解鎖家長模式', 'bg-rose-500 text-white'); return; }
-      const n = parseInt(window.prompt('請輸入要贈送的道具結晶數量（每滿 5 顆自動合成 1 個道具）：'), 10);
+      const n = parseInt(window.prompt('請輸入要贈送的道具結晶數量（每滿 10 顆自動合成 1 個道具）：'), 10);
       if (!n || n <= 0) return;
       const hero = getHero();
       for (let i = 0; i < n; i++) grantItemCrystal(hero, '家長贈送');
@@ -1046,7 +1050,7 @@
         `【${appData.currentHero === 'brother' ? '哥哥' : '妹妹'}公會對帳單】\n` +
         `日期：${getDateKey()}\n` +
         `遊戲金：$${h.gameMoney || 0}\n飲料幣：${h.drinkCoins || 0} 枚\n` +
-        `寶物碎片：${h.shards || 0}\n肉肉飼料：${h.meat || 0}\n道具結晶：${h.itemCrystals || 0}/5\nXP：${h.xp || 0}`;
+        `寶物碎片：${h.shards || 0}\n肉肉飼料：${h.meat || 0}\n道具結晶：${h.itemCrystals || 0}/10\nXP：${h.xp || 0}`;
       document.getElementById('transfer-modal').classList.remove('hidden');
     }
 
@@ -1141,7 +1145,7 @@
       ).join('');
 
       document.getElementById('list-side-quests').innerHTML = (hero.sideQuests || []).length
-        ? hero.sideQuests.map(q => renderQuestCard(q, 'sideQuests', `<div class="text-[11px] font-bold text-orange-700 mt-0.5">💎$${q.money || 0} • 🧋${q.drink || 0} • 🧩${q.shards || 0} • 🍖${q.meat || 0}</div>`)).join('')
+        ? hero.sideQuests.map(q => renderQuestCard(q, 'sideQuests', `<div class="text-[11px] font-bold text-orange-700 mt-0.5">💎$${q.money || 0} • 🧋${q.drink || 0} • 🧩${q.shards || 0} • 🍖${q.meat || 0} • 🔮${q.crystals || 0}</div>`)).join('')
         : `<div class="text-xs font-bold text-slate-400">目前沒有懸賞任務</div>`;
 
       const ownedPets = Object.values(hero.pets || {}).filter(p => p.owned).length;
@@ -1183,7 +1187,7 @@
       document.getElementById('bag-equipped-banner').innerHTML =
         `<span>配件：${acc ? `${acc.icon} ${acc.name}` : '無'}</span>` +
         `<span>點擊特效：${fx ? `${fx.icon} ${fx.name}` : '預設 💖'}</span>` +
-        `<span class="text-purple-700">🔮 道具結晶：${hero.itemCrystals || 0} / 5</span>`;
+        `<span class="text-purple-700">🔮 道具結晶：${hero.itemCrystals || 0} / 10</span>`;
       const start = (bagPage - 1) * 20;
       let bagHtml = '';
       for (let i = start; i < start + 20; i++) {
