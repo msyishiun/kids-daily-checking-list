@@ -2,79 +2,40 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>兄妹雙角色 × 每日公會</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>兄妹雙角色 RPG 每日公會</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --border-dark: #2c2f36;
-      --shadow-solid: #2c2f36;
-    }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
-      background-color: #f4f7f2;
-      background-image:
-        linear-gradient(rgba(44, 47, 54, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(44, 47, 54, 0.04) 1px, transparent 1px);
-      background-size: 24px 24px;
-      color: #1e293b;
-      margin: 0;
-      padding-bottom: 48px;
-    }
-    .theme-brother {
-      background-color: #f0fdf4;
-      background-image:
-        linear-gradient(rgba(16, 185, 129, 0.07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(16, 185, 129, 0.07) 1px, transparent 1px);
-    }
-    .theme-sister {
-      background-color: #fdf2f8;
-      background-image:
-        linear-gradient(rgba(236, 72, 153, 0.07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(236, 72, 153, 0.07) 1px, transparent 1px);
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background: linear-gradient(135deg, #ecfeff 0%, #fef9c3 48%, #fce7f3 100%);
+      min-height: 100vh;
     }
     .mc-card {
-      background: #ffffff;
-      border: 3px solid var(--border-dark);
-      box-shadow: 0 5px 0 var(--shadow-solid);
+      background: rgba(255, 255, 255, 0.94);
+      border: 3px solid #1e293b;
+      border-radius: 1.25rem;
+      box-shadow: 0 6px 0 rgba(30, 41, 59, 0.9);
     }
     .mc-btn {
-      border: 3px solid var(--border-dark);
-      box-shadow: 0 4px 0 var(--shadow-solid);
-      transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.15s ease;
+      border: 2.5px solid #1e293b;
+      box-shadow: 0 4px 0 rgba(30, 41, 59, 0.9);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
-    .mc-btn:active:not(:disabled) {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 var(--shadow-solid);
+    .mc-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(30, 41, 59, 0.9);
     }
-    .mc-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .nav-pill {
-      border: 3px solid var(--border-dark);
-      box-shadow: 0 3px 0 var(--shadow-solid);
-      transition: all 0.12s ease;
-    }
-    .nav-pill.active {
-      background: #fef08a;
-      transform: translateY(-1px);
-    }
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-    }
-    .animate-float { animation: floatSlow 3s ease-in-out infinite; }
-    @keyframes popIn {
-      0% { transform: scale(0.75); opacity: 0; }
-      70% { transform: scale(1.06); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-    .animate-pop { animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    .animate-spin-slow { animation: spinSlow 8s linear infinite; }
+    .rarity-common { border-color: #64748b; background: #f8fafc; color: #334155; }
+    .rarity-rare { border-color: #0284c7; background: #f0f9ff; color: #0369a1; }
+    .rarity-uncommon { border-color: #10b981; background: #ecfdf5; color: #047857; }
+    .rarity-legend { border-color: #d97706; background: #fffbeb; color: #b45309; }
+    .rarity-ether { border-color: #06b6d4; background: #ecfeff; color: #0e7490; }
+    .rarity-secret { border-color: #ec4899; background: #fdf2f8; color: #be185d; }
+    .rarity-mythic { border-color: #e11d48; background: #fff1f2; color: #be123c; }
+    .rarity-nightmare { border-color: #312e81; background: #eef2ff; color: #1e1b4b; }
+
     @keyframes heartJump {
       0% { transform: translate(-50%, 0) scale(0.6); opacity: 1; }
       100% { transform: translate(-50%, -44px) scale(1.3); opacity: 0; }
@@ -88,604 +49,590 @@
       font-size: 22px;
       z-index: 20;
     }
-    .rarity-common { border-color: #64748b; background: #f8fafc; color: #334155; }
-    .rarity-rare { border-color: #0284c7; background: #f0f9ff; color: #0369a1; }
-    .rarity-uncommon { border-color: #059669; background: #ecfdf5; color: #047857; }
-    .rarity-legendary { border-color: #d97706; background: #fffbeb; color: #b45309; }
-    .rarity-ether { border-color: #06b6d4; background: #ecfeff; color: #0e7490; }
-    .rarity-secret { border-color: #7c3aed; background: #f5f3ff; color: #6d28d9; }
-    .rarity-mythic { border-color: #e11d48; background: #fff1f2; color: #be123c; }
-    .rarity-nightmare { border-color: #1e1b4b; background: #eef2ff; color: #1e1b4b; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes gachaShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-14deg) scale(1.06); }
+      40% { transform: rotate(14deg) scale(1.08); }
+      60% { transform: rotate(-12deg) scale(1.06); }
+      80% { transform: rotate(12deg) scale(1.04); }
+    }
+    .animate-gacha-shake { animation: gachaShake 0.45s ease-in-out infinite; }
+    @keyframes capsuleBurst {
+      0% { transform: scale(0.5); opacity: 0; }
+      55% { transform: scale(1.22); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-burst { animation: capsuleBurst 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes petBounce {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.28) rotate(-6deg); }
+      65% { transform: scale(0.95) rotate(5deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .pet-bounce { animation: petBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 8px rgba(250, 204, 21, 0.65); }
+      50% { box-shadow: 0 0 18px rgba(250, 204, 21, 0.95), 0 0 28px rgba(244, 114, 182, 0.55); }
+    }
+    .fx-aura-star { animation: glowPulse 1.8s ease-in-out infinite; }
+    .fx-aura-heart { box-shadow: 0 0 14px rgba(244, 63, 94, 0.55); }
+    .fx-aura-bolt { box-shadow: 0 0 14px rgba(56, 189, 248, 0.75); }
+    .fx-aura-sakura { box-shadow: 0 0 14px rgba(249, 168, 212, 0.8); }
+    .fx-aura-fire { box-shadow: 0 0 16px rgba(249, 115, 22, 0.75); }
   </style>
 </head>
-<body class="theme-brother min-h-screen">
+<body class="text-slate-800 pb-12">
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full border-2 border-slate-900 font-black text-xs shadow-lg"></div>
 
-  <!-- 頂部導覽列 -->
-  <header class="max-w-4xl mx-auto px-3 pt-4 pb-2">
-    <div class="flex items-center justify-between gap-2 flex-wrap">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 to-sky-400 border-3 border-[#2c2f36] shadow-[0_3px_0_#2c2f36] flex items-center justify-center text-2xl shrink-0">
-          ⚔️
+  <div class="max-w-4xl mx-auto px-3 sm:px-5 pt-4 space-y-4">
+    <!-- 頂部工具列 -->
+    <header class="mc-card p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-lime-300 border-2 border-slate-900 flex items-center justify-center text-xl">⚔️</div>
+        <div>
+          <h1 class="font-black text-base sm:text-lg leading-tight">兄妹雙角色 RPG 每日公會</h1>
+          <p class="text-[11px] font-bold text-slate-500">每日任務・電子寵物進化・道具結晶背包</p>
         </div>
-        <div class="min-w-0">
-          <h1 class="font-black text-lg sm:text-xl leading-tight text-slate-900 truncate">兄妹雙角色 × 每日公會</h1>
-          <p class="text-[11px] sm:text-xs font-bold text-slate-600 truncate">每日任務、電子寵物與成就系統</p>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <span id="cloud-status" class="px-2.5 py-1 rounded-full text-[11px] font-black border-2 border-slate-800 bg-slate-100 text-slate-600">💾 連線中...</span>
+        <button onclick="openTransferModal()" class="mc-btn bg-white px-2.5 py-1.5 rounded-xl text-xs font-black">💾 存檔</button>
+        <button id="parent-mode-btn" onclick="toggleParentMode()" class="mc-btn bg-amber-300 px-3 py-1.5 rounded-xl text-xs font-black">🔒 家長模式</button>
+      </div>
+    </header>
+
+    <!-- 角色切換卡片（精緻藍眼亮黃翼膜白龍 & 紫粉小公主） -->
+    <section class="grid grid-cols-2 gap-3">
+      <button id="tab-brother" onclick="switchCharacter('brother')" class="mc-btn text-left p-3 rounded-2xl flex items-center gap-3 bg-gradient-to-r from-emerald-100 via-sky-100 to-yellow-100">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-2xl bg-white/80 border-2 border-slate-800 flex items-center justify-center overflow-hidden">
+          <!-- 哥哥：非圓形帥氣藍眼白龍＋亮黃色翼膜＋金色指甲 -->
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            <path d="M36 48 L8 22 L18 52 L28 46 L26 60 Z" fill="#fef08a" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M36 48 L8 22 L16 32" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+            <path d="M64 48 L92 22 L82 52 L72 46 L74 60 Z" fill="#fef08a" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M64 48 L92 22 L84 32" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+            <polygon points="35,44 65,44 70,74 50,84 30,74" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="41,50 59,50 56,74 50,80 44,74" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+            <path d="M32 70 L20 84 L38 86 L40 74 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="20,84 13,86 19,89" fill="#facc15" stroke="#1e293b" stroke-width="1.2"/>
+            <polygon points="25,86 19,92 26,91" fill="#facc15" stroke="#1e293b" stroke-width="1.2"/>
+            <path d="M68 70 L80 84 L62 86 L60 74 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="80,84 87,86 81,89" fill="#facc15" stroke="#1e293b" stroke-width="1.2"/>
+            <polygon points="75,86 81,92 74,91" fill="#facc15" stroke="#1e293b" stroke-width="1.2"/>
+            <polygon points="34,26 24,10 42,20" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="66,26 76,10 58,20" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="30,26 50,18 70,26 66,46 50,52 34,46" fill="#ffffff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="36,33 46,35 44,40 37,39" fill="#0ea5e9" stroke="#1e293b" stroke-width="1.5"/>
+            <polygon points="64,33 54,35 56,40 63,39" fill="#0ea5e9" stroke="#1e293b" stroke-width="1.5"/>
+            <circle cx="40" cy="36" r="1.5" fill="#e0f2fe"/>
+            <circle cx="60" cy="36" r="1.5" fill="#e0f2fe"/>
+          </svg>
         </div>
-      </div>
-
-      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-        <span id="cloud-status" class="text-[11px] font-black px-2.5 py-1 rounded-full border-2 border-[#2c2f36] bg-amber-100 text-amber-800 whitespace-nowrap">
-          ☁️ 連線中...
-        </span>
-        <button onclick="openBackupModal()" class="mc-btn bg-white px-2.5 py-1.5 rounded-xl text-xs font-black text-slate-800" title="存檔轉移與對帳單">
-          💾
-        </button>
-        <button id="btn-parent-mode" onclick="toggleParentMode()" class="mc-btn bg-slate-800 text-white px-3 py-1.5 rounded-xl text-xs font-black flex items-center gap-1 whitespace-nowrap">
-          🔒 家長模式
-        </button>
-      </div>
-    </div>
-
-    <!-- 家長模式狀態提示 -->
-    <div id="parent-banner" class="hidden mt-2.5 bg-amber-100 border-2 border-amber-500 rounded-2xl px-3 py-2 flex items-center justify-between gap-2 flex-wrap">
-      <div class="text-xs font-black text-amber-900 flex items-center gap-1.5">
-        <span>🔓 家長模式已解鎖</span>
-        <span id="lock-timer-text" class="bg-white/80 px-2 py-0.5 rounded-full text-[11px] border border-amber-400">120s 後自動上鎖</span>
-      </div>
-      <div class="flex items-center gap-1.5">
-        <button onclick="changeParentPin()" class="text-[11px] font-black bg-white border-2 border-[#2c2f36] rounded-lg px-2 py-1 hover:bg-amber-50">修改 PIN 碼</button>
-        <button onclick="lockParentMode()" class="text-[11px] font-black bg-slate-800 text-white border-2 border-[#2c2f36] rounded-lg px-2 py-1">立即上鎖</button>
-      </div>
-    </div>
-
-    <!-- 角色切換列（本機獨立記憶，不互跳） -->
-    <div class="grid grid-cols-2 gap-2.5 mt-3">
-      <button id="tab-brother" onclick="switchCharacter('brother')" class="mc-btn text-left p-3 sm:p-4 rounded-2xl transition-all flex items-center gap-3 relative overflow-hidden bg-gradient-to-r from-emerald-100 via-sky-100 to-yellow-100 ring-2 ring-emerald-500">
-        <div id="tab-avatar-brother" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white border-2 border-[#2c2f36] shrink-0 overflow-hidden flex items-center justify-center"></div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 flex-wrap">
             <span class="font-black text-base sm:text-lg text-slate-800">哥哥</span>
             <span id="badge-lock-brother" class="hidden text-[10px] font-black px-1.5 py-0.5 rounded-full bg-emerald-200 text-emerald-900">本機</span>
           </div>
-          <p class="text-[11px] sm:text-xs text-slate-600 font-bold truncate mt-0.5">冒險者訓練家</p>
+          <p class="text-[11px] font-bold text-slate-600 truncate">藍眼白龍訓練家</p>
         </div>
       </button>
 
-      <button id="tab-sister" onclick="switchCharacter('sister')" class="mc-btn text-left p-3 sm:p-4 rounded-2xl transition-all flex items-center gap-3 relative overflow-hidden bg-white/75 opacity-75 hover:opacity-100">
-        <div id="tab-avatar-sister" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white border-2 border-[#2c2f36] shrink-0 overflow-hidden flex items-center justify-center"></div>
+      <button id="tab-sister" onclick="switchCharacter('sister')" class="mc-btn text-left p-3 rounded-2xl flex items-center gap-3 bg-white/80">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-2xl bg-gradient-to-b from-pink-100 to-purple-100 border-2 border-slate-800 flex items-center justify-center overflow-hidden">
+          <!-- 妹妹：小巧精緻瓜子臉紫粉小公主 -->
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            <!-- 蓬鬆大波浪後髮 -->
+            <path d="M18 44 Q4 66 15 90 Q32 82 40 76 L60 76 Q68 82 85 90 Q96 66 82 44 Q74 18 50 18 Q26 18 18 44 Z" fill="#a855f7" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M22 48 Q12 62 18 82" fill="none" stroke="#d8b4fe" stroke-width="2" stroke-linecap="round"/>
+            <path d="M78 48 Q88 62 82 82" fill="none" stroke="#d8b4fe" stroke-width="2" stroke-linecap="round"/>
+            <!-- 小巧可愛的洋裝肩領 -->
+            <path d="M32 94 Q34 78 50 76 Q66 78 68 94 Z" fill="#f9a8d4" stroke="#1e293b" stroke-width="2"/>
+            <path d="M41 78 L50 86 L59 78" fill="#ffffff" stroke="#1e293b" stroke-width="1.5" stroke-linejoin="round"/>
+            <!-- 蝴蝶結領結 -->
+            <path d="M50 83 L42 79 L42 87 Z" fill="#fde047" stroke="#1e293b" stroke-width="1.3"/>
+            <path d="M50 83 L58 79 L58 87 Z" fill="#fde047" stroke="#1e293b" stroke-width="1.3"/>
+            <circle cx="50" cy="83" r="2.2" fill="#f472b6" stroke="#1e293b" stroke-width="1.2"/>
+            <!-- 頂部雙層蕾絲大蝴蝶結 -->
+            <path d="M50 22 L30 9 Q23 19 33 27 Z" fill="#f472b6" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M50 22 L70 9 Q77 19 67 27 Z" fill="#f472b6" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="50" cy="21" r="4.5" fill="#fde047" stroke="#1e293b" stroke-width="1.8"/>
+            <!-- 小巧金色公主角 -->
+            <polygon points="36,28 30,15 42,24" fill="#facc15" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round"/>
+            <polygon points="64,28 70,15 58,24" fill="#facc15" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round"/>
+            <!-- 修長精緻的小臉（比例縮小、柔和微尖下巴） -->
+            <path d="M30 48 Q30 30 50 30 Q70 30 70 48 Q70 67 50 71 Q30 67 30 48 Z" fill="#fff1f2" stroke="#1e293b" stroke-width="2.1"/>
+            <!-- 兩側修飾臉型髮絲 -->
+            <path d="M27 42 Q25 60 33 70 Q32 58 34 46 Z" fill="#c084fc" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M73 42 Q75 60 67 70 Q68 58 66 46 Z" fill="#c084fc" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round"/>
+            <!-- 空氣感層次瀏海 -->
+            <path d="M28 45 Q34 25 50 26 Q66 25 72 45 Q64 36 57 42 Q50 33 43 42 Q36 36 28 45 Z" fill="#c084fc" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+            <!-- 星星髮夾 -->
+            <polygon points="35,38 36.5,41 39.5,41 37,43 38,46 35,44 32,46 33,43 30.5,41 33.5,41" fill="#fde047" stroke="#1e293b" stroke-width="0.9"/>
+            <!-- 水汪汪閃亮紫眼 -->
+            <ellipse cx="41" cy="52" rx="5.2" ry="6.2" fill="#581c87"/>
+            <ellipse cx="59" cy="52" rx="5.2" ry="6.2" fill="#581c87"/>
+            <ellipse cx="41" cy="54" rx="3.6" ry="3.2" fill="#c084fc"/>
+            <ellipse cx="59" cy="54" rx="3.6" ry="3.2" fill="#c084fc"/>
+            <circle cx="39" cy="49.2" r="2.1" fill="#ffffff"/>
+            <circle cx="57" cy="49.2" r="2.1" fill="#ffffff"/>
+            <circle cx="42.8" cy="55" r="1.1" fill="#ffffff"/>
+            <circle cx="60.8" cy="55" r="1.1" fill="#ffffff"/>
+            <!-- 翹睫毛 -->
+            <path d="M35.5 47.5 L33 45.8" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M64.5 47.5 L67 45.8" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+            <!-- 粉嫩腮紅與微笑 -->
+            <ellipse cx="34.5" cy="59" rx="4.2" ry="2.2" fill="#f472b6" opacity="0.55"/>
+            <ellipse cx="65.5" cy="59" rx="4.2" ry="2.2" fill="#f472b6" opacity="0.55"/>
+            <path d="M46 61.5 Q50 65.5 54 61.5" fill="none" stroke="#1e293b" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>
+        </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 flex-wrap">
             <span class="font-black text-base sm:text-lg text-[#3b2a47]">妹妹</span>
             <span id="badge-lock-sister" class="hidden text-[10px] font-black px-1.5 py-0.5 rounded-full bg-pink-200 text-pink-900">本機</span>
           </div>
-          <p class="text-[11px] sm:text-xs text-purple-800 font-bold truncate mt-0.5">可愛冒險家</p>
+          <p class="text-[11px] font-bold text-purple-800 truncate">可愛冒險小公主</p>
         </div>
       </button>
-    </div>
-  </header>
+    </section>
 
-  <!-- 角色總覽儀表板 -->
-  <section class="max-w-4xl mx-auto px-3 mt-2">
-    <div class="mc-card rounded-3xl p-4 bg-white">
-      <div class="flex flex-col sm:flex-row sm:items-center gap-4">
-        <!-- 左側：Q版大頭像 + 玩家等級 -->
-        <div class="flex items-center gap-3.5 shrink-0">
-          <div id="hero-avatar" class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl border-3 border-[#2c2f36] shadow-[0_4px_0_#2c2f36] bg-gradient-to-br from-emerald-100 to-sky-100 flex items-center justify-center overflow-hidden animate-float"></div>
-          <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <h2 id="hero-name" class="font-black text-2xl text-slate-900">哥哥</h2>
-              <span id="hero-rank-badge" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-amber-200 border-2 border-[#2c2f36] text-amber-950">Lv.1 新手</span>
-            </div>
-            <div class="flex items-center gap-2 mt-1 text-xs font-black text-slate-600 flex-wrap">
-              <span id="hero-streak" class="text-orange-600">🔥 連勝 0 天</span>
-              <span id="hero-xp-text">XP 0</span>
-            </div>
-            <div class="mt-2 w-40 sm:w-44">
-              <div class="flex justify-between text-[10px] font-black text-slate-500 mb-0.5">
-                <span>冒險升級進度</span>
-                <span id="hero-xp-pct">0%</span>
-              </div>
-              <div class="w-full h-3 bg-slate-200 rounded-full border-2 border-[#2c2f36] overflow-hidden">
-                <div id="hero-xp-bar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 0%"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 右側：四大資產格子 -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 flex-1">
-          <div class="rounded-2xl border-2 border-sky-400 bg-sky-50 p-2.5">
-            <div class="text-[11px] font-black text-sky-700">💎 遊戲金</div>
-            <div id="stat-game-money" class="font-black text-xl text-slate-900 mt-0.5">$0</div>
-            <div class="text-[10px] font-bold text-slate-500 leading-tight mt-0.5">限買遊戲 / 模組</div>
-          </div>
-          <div class="rounded-2xl border-2 border-amber-400 bg-amber-50 p-2.5">
-            <div class="text-[11px] font-black text-amber-700">🧋 飲料幣</div>
-            <div id="stat-drink-coins" class="font-black text-xl text-slate-900 mt-0.5">0 枚</div>
-            <div class="text-[10px] font-bold text-slate-500 leading-tight mt-0.5">1超商 / 2手搖</div>
-          </div>
-          <div class="rounded-2xl border-2 border-purple-400 bg-purple-50 p-2.5">
-            <div class="text-[11px] font-black text-purple-700">🛡️ 寶物碎片</div>
-            <div id="stat-shards" class="font-black text-xl text-slate-900 mt-0.5">0</div>
-            <div class="text-[10px] font-bold text-slate-500 leading-tight mt-0.5">轉蛋抽寵物碎片</div>
-          </div>
-          <div class="rounded-2xl border-2 border-rose-400 bg-rose-50 p-2.5">
-            <div class="text-[11px] font-black text-rose-700">🍖 肉肉飼料</div>
-            <div id="stat-meat" class="font-black text-xl text-slate-900 mt-0.5">0</div>
-            <div class="text-[10px] font-bold text-slate-500 leading-tight mt-0.5">餵寵物升等進化</div>
-          </div>
-        </div>
+    <!-- 角色資產儀表板 -->
+    <section class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+      <div class="mc-card p-3 text-center bg-sky-50">
+        <div class="text-[11px] font-bold text-sky-800">💎 遊戲金</div>
+        <div class="font-black text-xl text-sky-900">$<span id="stat-money">0</span></div>
       </div>
-    </div>
-  </section>
+      <div class="mc-card p-3 text-center bg-amber-50">
+        <div class="text-[11px] font-bold text-amber-800">🧋 飲料幣</div>
+        <div class="font-black text-xl text-amber-900"><span id="stat-drink">0</span> 枚</div>
+      </div>
+      <div class="mc-card p-3 text-center bg-purple-50">
+        <div class="text-[11px] font-bold text-purple-800">🧩 寶物碎片</div>
+        <div class="font-black text-xl text-purple-900"><span id="stat-shards">0</span> 個</div>
+      </div>
+      <div class="mc-card p-3 text-center bg-rose-50">
+        <div class="text-[11px] font-bold text-rose-800">🍖 肉肉飼料</div>
+        <div class="font-black text-xl text-rose-900"><span id="stat-meat">0</span> 個</div>
+      </div>
+      <div class="mc-card p-3 text-center bg-emerald-50 col-span-2 sm:col-span-1">
+        <div class="text-[11px] font-bold text-emerald-800">⚡ XP / 等級</div>
+        <div class="font-black text-sm text-emerald-900"><span id="stat-rank">Lv.1</span> (<span id="stat-xp">0</span>)</div>
+      </div>
+    </section>
 
-  <!-- 主要功能分頁列 -->
-  <nav class="max-w-4xl mx-auto px-3 mt-4">
-    <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-      <button onclick="switchSubTab('quests')" id="subtab-quests" class="nav-pill active bg-white px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-black whitespace-nowrap">📜 今日任務看板</button>
-      <button onclick="switchSubTab('pets')" id="subtab-pets" class="nav-pill bg-white px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-black whitespace-nowrap">🐾 電子寵物與轉蛋 <span id="nav-pet-count">(0/32)</span></button>
-      <button onclick="switchSubTab('achievements')" id="subtab-achievements" class="nav-pill bg-white px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-black whitespace-nowrap">🏆 成就列表</button>
-      <button onclick="switchSubTab('shop')" id="subtab-shop" class="nav-pill bg-white px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-black whitespace-nowrap">🛍️ 兌換商店與存摺</button>
-    </div>
-  </nav>
+    <!-- 主分頁導覽 -->
+    <nav class="flex gap-2 overflow-x-auto pb-1">
+      <button onclick="switchSubTab('quests')" id="subtab-quests" class="mc-btn px-3 py-2 rounded-xl text-xs font-black whitespace-nowrap bg-emerald-300">📜 今日任務看板</button>
+      <button onclick="switchSubTab('pets')" id="subtab-pets" class="mc-btn px-3 py-2 rounded-xl text-xs font-black whitespace-nowrap bg-white">🐾 電子寵物與轉蛋 (<span id="pet-count-tab">0</span>/32)</button>
+      <button onclick="switchSubTab('bag')" id="subtab-bag" class="mc-btn px-3 py-2 rounded-xl text-xs font-black whitespace-nowrap bg-white">🎒 道具背包 (<span id="bag-count-tab">0</span>/200)</button>
+      <button onclick="switchSubTab('ach')" id="subtab-ach" class="mc-btn px-3 py-2 rounded-xl text-xs font-black whitespace-nowrap bg-white">🏆 成就勳章 (<span id="ach-count-tab">0</span>/15)</button>
+      <button onclick="switchSubTab('shop')" id="subtab-shop" class="mc-btn px-3 py-2 rounded-xl text-xs font-black whitespace-nowrap bg-white">🛍️ 兌換商店與存摺</button>
+    </nav>
 
-  <!-- 主內容區 -->
-  <main class="max-w-4xl mx-auto px-3 mt-3 space-y-4">
-
-    <!-- ==================== 1. 今日任務看板 ==================== -->
-    <div id="view-quests" class="space-y-4">
-      <!-- 1. 每日主線（僅哥哥顯示） -->
-      <div id="card-daily-main" class="mc-card rounded-3xl p-4 bg-white">
-        <div class="flex items-center justify-between gap-2 flex-wrap mb-3">
-          <div>
-            <h3 class="font-black text-base sm:text-lg text-slate-900 flex items-center gap-1.5">
-              <span>📅 1. 每日主線（週一～週五）</span>
-            </h3>
-            <p class="text-[11px] font-bold text-slate-500">每項 +2.5 遊戲金 • +10 XP（每日上限 $10 遊戲金）</p>
-          </div>
-          <span class="text-[11px] font-black bg-emerald-100 text-emerald-800 border-2 border-emerald-400 px-2.5 py-1 rounded-full">完成後請按「待檢查」</span>
+    <!-- 1. 今日任務看板 -->
+    <section id="panel-quests" class="space-y-4">
+      <!-- 每日主線（哥哥） -->
+      <div id="section-daily-main" class="mc-card p-4 space-y-2.5 border-sky-700">
+        <div>
+          <h2 class="font-black text-base">⚔️ 每日主線任務 <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">週一～週五</span></h2>
+          <p class="text-[11px] font-bold text-slate-500">每項 +2.5 遊戲金 • +10 XP（每日上限 💎 10 遊戲金）</p>
         </div>
-        <div id="list-daily-main" class="space-y-2.5"></div>
+        <div id="list-daily-main" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
       </div>
 
-      <!-- 2. 額外加遊戲金任務（兄妹皆可） -->
-      <div class="mc-card rounded-3xl p-4 bg-gradient-to-br from-sky-50 to-indigo-50">
-        <div class="flex items-center justify-between gap-2 flex-wrap mb-3">
-          <div>
-            <h3 class="font-black text-base sm:text-lg text-slate-900 flex items-center gap-1.5">
-              <span>🌟 額外加遊戲金任務（自由選做）</span>
-            </h3>
-            <p class="text-[11px] font-bold text-slate-600">非必選，想賺額外遊戲金時再做！需經家長檢查蓋章才入帳</p>
-          </div>
+      <!-- 額外加遊戲金任務 -->
+      <div class="mc-card p-4 space-y-2.5 border-amber-500">
+        <div>
+          <h2 class="font-black text-base">🌟 額外加遊戲金任務 <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">非必選，自由參加</span></h2>
+          <p class="text-[11px] font-bold text-slate-500">複習/筆記每 10 分鐘 +1 遊戲金｜評量每 1 頁 +1 遊戲金（蓋章後自動回到可再次回報狀態，並 +1 🔮 道具結晶）</p>
         </div>
-        <div id="list-bonus-quests" class="space-y-2.5"></div>
+        <div id="list-extra-quests" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
       </div>
 
-      <!-- 3. 每日生活自理 -->
-      <div class="mc-card rounded-3xl p-4 bg-white">
-        <div class="flex items-center justify-between gap-2 flex-wrap mb-3">
-          <div>
-            <h3 class="font-black text-base sm:text-lg text-slate-900">🧹 每日生活自理</h3>
-            <p class="text-[11px] font-bold text-slate-500">累積寶物碎片、肉肉飼料與 XP，用來培養電子寵物！</p>
-          </div>
+      <!-- 每日生活自理 -->
+      <div class="mc-card p-4 space-y-2.5 border-emerald-700">
+        <div>
+          <h2 class="font-black text-base">🏠 每日生活自理 <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">天天</span></h2>
+          <p class="text-[11px] font-bold text-slate-500">累積寶物碎片、肉肉飼料、🔮 +1 道具結晶與 XP</p>
         </div>
-        <div id="list-life-quests" class="space-y-2.5"></div>
+        <div id="list-selfcare-quests" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
       </div>
 
-      <!-- 4. 佳音英文 -->
-      <div class="mc-card rounded-3xl p-4 bg-white">
-        <div class="flex items-center justify-between gap-2 flex-wrap mb-3">
-          <div>
-            <h3 class="font-black text-base sm:text-lg text-slate-900">📘 佳音英文</h3>
-            <p class="text-[11px] font-bold text-slate-500">兄妹統一累積高額寶物碎片、肉肉飼料與 XP</p>
-          </div>
-          <span class="text-[11px] font-black bg-purple-100 text-purple-800 border-2 border-purple-400 px-2.5 py-1 rounded-full">每週兩次</span>
+      <!-- 佳音英文 -->
+      <div class="mc-card p-4 space-y-2.5 border-purple-700">
+        <div>
+          <h2 class="font-black text-base">📘 佳音英文 <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800">每週兩次</span></h2>
+          <p class="text-[11px] font-bold text-slate-500">累積高階碎片、肉肉飼料、🔮 +1 道具結晶與 XP</p>
         </div>
-        <div id="list-english-quests" class="space-y-2.5"></div>
+        <div id="list-english-quests" class="space-y-2"></div>
       </div>
 
-      <!-- 5. 限時懸賞任務 -->
-      <div class="mc-card rounded-3xl p-4 bg-amber-50/70">
-        <div class="flex items-center justify-between gap-2 flex-wrap mb-3">
+      <!-- 限時懸賞任務 -->
+      <div class="mc-card p-4 space-y-2.5 border-orange-500">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="font-black text-base sm:text-lg text-slate-900">🎯 限時懸賞任務</h3>
-            <p class="text-[11px] font-bold text-slate-600">爸媽可隨時新增家事或特別任務</p>
+            <h2 class="font-black text-base">🎯 限時懸賞任務 (Side Quest)</h2>
+            <p class="text-[11px] font-bold text-slate-500">爸媽可新增、修改、刪除，四項獎勵皆可自訂（完成並 +1 🔮 道具結晶）</p>
           </div>
-          <button onclick="openAddSideQuestModal()" class="mc-btn bg-amber-300 text-slate-900 text-xs font-black px-3 py-1.5 rounded-xl">＋ 新增懸賞</button>
+          <button onclick="openSideQuestModal()" class="parent-only hidden mc-btn bg-orange-300 px-3 py-1.5 rounded-xl text-xs font-black">＋ 新增懸賞</button>
         </div>
-        <div id="list-side-quests" class="space-y-2.5"></div>
+        <div id="list-side-quests" class="space-y-2"></div>
       </div>
-    </div>
+    </section>
 
-    <!-- ==================== 2. 電子寵物與轉蛋 ==================== -->
-    <div id="view-pets" class="hidden space-y-4">
-      <!-- 轉蛋機 -->
-      <div class="mc-card rounded-3xl p-4 bg-gradient-to-br from-purple-50 via-pink-50 to-amber-50">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <!-- 2. 電子寵物與轉蛋 -->
+    <section id="panel-pets" class="hidden space-y-4">
+      <div class="mc-card p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="font-black text-lg text-slate-900 flex items-center gap-1.5">🎰 神秘寵物轉蛋機</h3>
-            <p class="text-xs font-bold text-slate-600 mt-0.5">
-              消耗寶物碎片抽出 <span class="text-purple-700 font-black">32 種寵物召喚碎片</span>，集滿 <span class="text-rose-600 font-black">10 個</span> 即可合成召喚！
-            </p>
-            <div class="flex items-center gap-2 mt-2 flex-wrap text-[11px] font-black">
-              <span class="px-2 py-0.5 rounded-full bg-white border border-slate-300">普通 38%</span>
-              <span class="px-2 py-0.5 rounded-full bg-sky-50 border border-sky-300 text-sky-800">稀有 24%</span>
-              <span class="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-800">罕見 16%</span>
-              <span class="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-300 text-amber-800">傳奇 10%</span>
-              <span class="px-2 py-0.5 rounded-full bg-cyan-50 border border-cyan-300 text-cyan-800">以太 6%</span>
-              <span class="px-2 py-0.5 rounded-full bg-purple-50 border border-purple-300 text-purple-800">秘密 3%</span>
-              <span class="px-2 py-0.5 rounded-full bg-rose-50 border border-rose-300 text-rose-800">神話 2%</span>
-              <span class="px-2 py-0.5 rounded-full bg-indigo-950 text-indigo-100">惡夢 1%</span>
+            <h2 class="font-black text-base">🎰 神秘寵物轉蛋機</h2>
+            <p class="text-[11px] font-bold text-slate-500">消耗寶物碎片抽出 <b>32 種</b>寵物召喚碎片，集滿 <b>10 個</b>即可合成召喚！（Lv.5 / Lv.10 自動進化）</p>
+            <div class="flex flex-wrap gap-1 mt-1.5 text-[10px] font-black">
+              <span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-800">普通 38%</span>
+              <span class="px-1.5 py-0.5 rounded bg-sky-200 text-sky-900">稀有 24%</span>
+              <span class="px-1.5 py-0.5 rounded bg-emerald-200 text-emerald-900">罕見 16%</span>
+              <span class="px-1.5 py-0.5 rounded bg-amber-200 text-amber-900">傳奇 10%</span>
+              <span class="px-1.5 py-0.5 rounded bg-cyan-200 text-cyan-900">以太 6%</span>
+              <span class="px-1.5 py-0.5 rounded bg-pink-200 text-pink-900">秘密 3%</span>
+              <span class="px-1.5 py-0.5 rounded bg-rose-200 text-rose-900">神話 2%</span>
+              <span class="px-1.5 py-0.5 rounded bg-indigo-900 text-white">惡夢 1%</span>
             </div>
           </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button onclick="pullGacha(1)" class="mc-btn bg-purple-500 text-white px-4 py-2.5 rounded-2xl text-sm font-black">
-              一抽 (1 碎片)
-            </button>
-            <button onclick="pullGacha(10)" class="mc-btn bg-amber-400 text-slate-900 px-4 py-2.5 rounded-2xl text-sm font-black">
-              十連抽 (9 碎片)
-            </button>
+          <div class="flex gap-2">
+            <button onclick="pullGacha(1)" class="mc-btn bg-purple-600 text-white px-3 py-2 rounded-xl text-xs font-black">一抽（1 碎片）</button>
+            <button onclick="pullGacha(10)" class="mc-btn bg-gradient-to-r from-amber-300 to-rose-300 text-slate-900 px-3 py-2 rounded-xl text-xs font-black">十連抽（9 碎片）</button>
           </div>
         </div>
-        <div id="gacha-result-box" class="hidden mt-3 p-3 bg-white/90 rounded-2xl border-2 border-[#2c2f36]"></div>
       </div>
 
-      <!-- 寵物倉庫（1~200頁，每頁16格） -->
-      <div class="mc-card rounded-3xl p-4 bg-white">
-        <div class="flex items-center justify-between gap-2 flex-wrap mb-3">
+      <div id="pet-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+    </section>
+
+    <!-- 3. 道具背包（200 格） -->
+    <section id="panel-bag" class="hidden space-y-4">
+      <div class="mc-card p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="font-black text-base sm:text-lg text-slate-900">📦 寵物與碎片倉庫</h3>
-            <p class="text-[11px] font-bold text-slate-500">點擊已召喚寵物可摸摸頭互動或餵食肉肉升等進化（Lv.5 / Lv.10 進化新形態）</p>
+            <h2 class="font-black text-base">🎒 道具背包（200 格）</h2>
+            <p class="text-[11px] font-bold text-slate-500">點擊道具可「裝備/使用」或「丟棄」，每集滿 <b>5 顆道具結晶</b>自動合成 1 個隨機道具</p>
           </div>
           <div class="flex items-center gap-1.5">
-            <button onclick="changePetPage(-1)" class="mc-btn bg-white px-2.5 py-1 rounded-xl text-xs font-black">◀</button>
-            <span id="pet-page-indicator" class="text-xs font-black px-2 py-1 rounded-xl bg-slate-100 border-2 border-[#2c2f36]">第 1 / 200 頁</span>
-            <button onclick="changePetPage(1)" class="mc-btn bg-white px-2.5 py-1 rounded-xl text-xs font-black">▶</button>
+            <button onclick="changeBagPage(-1)" class="mc-btn bg-white px-2.5 py-1 rounded-lg text-xs font-black">◀</button>
+            <span id="bag-page-label" class="text-xs font-black px-2">第 1 / 10 頁</span>
+            <button onclick="changeBagPage(1)" class="mc-btn bg-white px-2.5 py-1 rounded-lg text-xs font-black">▶</button>
           </div>
         </div>
-
-        <div id="pet-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+        <div id="bag-equipped-banner" class="p-2.5 rounded-xl bg-amber-50 border-2 border-amber-300 text-xs font-bold flex flex-wrap items-center gap-3"></div>
+        <div id="bag-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-2"></div>
       </div>
-    </div>
+    </section>
 
-    <!-- ==================== 3. 成就列表 ==================== -->
-    <div id="view-achievements" class="hidden space-y-4">
-      <div class="mc-card rounded-3xl p-4 bg-white">
-        <div class="flex items-center justify-between gap-2 flex-wrap mb-3">
-          <div>
-            <h3 class="font-black text-lg text-slate-900">🏆 冒險成就列表（5 大分類）</h3>
-            <p class="text-xs font-bold text-slate-500">達成目標會自動跳出里程碑勳章動畫卡片！</p>
-          </div>
-          <span id="ach-summary-badge" class="text-xs font-black bg-amber-100 border-2 border-amber-400 px-3 py-1 rounded-full">已解鎖 0 / 15</span>
+    <!-- 4. 成就勳章 -->
+    <section id="panel-ach" class="hidden space-y-4">
+      <div class="mc-card p-4 space-y-3">
+        <div>
+          <h2 class="font-black text-base">🏆 冒險成就列表 (5 大分類)</h2>
+          <p class="text-[11px] font-bold text-slate-500">完成任務、累積 XP、召喚與進化寵物都能解鎖專屬榮譽勳章！</p>
         </div>
-        <div id="achievements-container" class="space-y-4"></div>
+        <div id="ach-grid" class="space-y-4"></div>
       </div>
-    </div>
+    </section>
 
-    <!-- ==================== 4. 兌換商店與存摺 ==================== -->
-    <div id="view-shop" class="hidden space-y-4">
-      <div class="mc-card rounded-3xl p-4 bg-white">
-        <h3 class="font-black text-lg text-slate-900 mb-1">🛍️ 獎勵兌換商店</h3>
-        <p class="text-xs font-bold text-slate-500 mb-3">需在家長模式下操作扣款與發放，每筆交易都會自動寫入存摺明細</p>
-
+    <!-- 5. 兌換商店與存摺 -->
+    <section id="panel-shop" class="hidden space-y-4">
+      <div class="mc-card p-4 space-y-3">
+        <h2 class="font-black text-base">🛍️ 獎勵兌換商店</h2>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <div class="rounded-2xl border-2 border-amber-400 bg-amber-50 p-3 flex flex-col justify-between gap-2">
-            <div>
-              <div class="font-black text-sm text-slate-900">🥤 超商飲料</div>
-              <div class="text-xs font-bold text-amber-800 mt-0.5">消耗 1 枚飲料幣</div>
-            </div>
-            <button onclick="redeemReward('drinkCoins', 1, '兌換超商飲料')" class="mc-btn bg-amber-300 text-slate-900 text-xs font-black py-2 rounded-xl">兌換扣款</button>
+          <div class="p-3 rounded-xl border-2 border-slate-800 bg-amber-50 space-y-2">
+            <div class="font-black text-sm">🥤 超商飲料</div>
+            <div class="text-xs font-bold text-slate-600">消耗 1 枚飲料幣</div>
+            <button onclick="redeemDrink(1, '超商飲料')" class="mc-btn w-full bg-amber-300 py-1.5 rounded-xl text-xs font-black">兌換</button>
           </div>
-
-          <div class="rounded-2xl border-2 border-orange-400 bg-orange-50 p-3 flex flex-col justify-between gap-2">
-            <div>
-              <div class="font-black text-sm text-slate-900">🧋 手搖飲料</div>
-              <div class="text-xs font-bold text-orange-800 mt-0.5">消耗 2 枚飲料幣</div>
-            </div>
-            <button onclick="redeemReward('drinkCoins', 2, '兌換手搖飲料')" class="mc-btn bg-orange-300 text-slate-900 text-xs font-black py-2 rounded-xl">兌換扣款</button>
+          <div class="p-3 rounded-xl border-2 border-slate-800 bg-pink-50 space-y-2">
+            <div class="font-black text-sm">🧋 手搖飲</div>
+            <div class="text-xs font-bold text-slate-600">消耗 2 枚飲料幣</div>
+            <button onclick="redeemDrink(2, '手搖飲')" class="mc-btn w-full bg-pink-300 py-1.5 rounded-xl text-xs font-black">兌換</button>
           </div>
-
-          <div class="rounded-2xl border-2 border-sky-400 bg-sky-50 p-3 flex flex-col justify-between gap-2">
-            <div>
-              <div class="font-black text-sm text-slate-900">🎮 遊戲 / 模組基金</div>
-              <div class="text-xs font-bold text-sky-800 mt-0.5">自訂遊戲金扣款金額</div>
-            </div>
-            <button onclick="redeemCustomGameMoney()" class="mc-btn bg-sky-400 text-white text-xs font-black py-2 rounded-xl">自訂扣款</button>
+          <div class="p-3 rounded-xl border-2 border-slate-800 bg-sky-50 space-y-2">
+            <div class="font-black text-sm">🎮 遊戲 / 模組</div>
+            <div class="text-xs font-bold text-slate-600">自訂扣除遊戲金 ($)</div>
+            <button onclick="redeemCustomMoney()" class="mc-btn w-full bg-sky-300 py-1.5 rounded-xl text-xs font-black">兌換扣款</button>
           </div>
         </div>
 
-        <!-- 家長手動調整 -->
-        <div class="mt-4 pt-3 border-t-2 border-dashed border-slate-200 flex items-center gap-2 flex-wrap">
-          <span class="text-xs font-black text-slate-600">家長手動加發：</span>
-          <button onclick="parentGrantCustom('gameMoney', '遊戲金')" class="mc-btn bg-sky-200 text-sky-950 px-2.5 py-1 rounded-xl text-[11px] font-black">自訂遊戲金</button>
-          <button onclick="parentGrantCustom('drinkCoins', '飲料幣')" class="mc-btn bg-amber-200 text-amber-950 px-2.5 py-1 rounded-xl text-[11px] font-black">自訂飲料幣</button>
-          <button onclick="parentGrantCustom('shards', '寶物碎片')" class="mc-btn bg-purple-100 text-purple-900 px-2.5 py-1 rounded-xl text-[11px] font-black">自訂碎片</button>
-          <button onclick="parentGrantCustom('meat', '肉肉飼料')" class="mc-btn bg-rose-100 text-rose-900 px-2.5 py-1 rounded-xl text-[11px] font-black">自訂肉肉</button>
+        <!-- 家長手動加發（五項全自訂，常駐顯示） -->
+        <div class="pt-3 border-t-2 border-dashed border-slate-300 space-y-2">
+          <div class="text-xs font-black text-slate-700">👨‍👩‍👧‍👦 家長手動加發獎勵（五項全自訂，需先解鎖家長模式）</div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="parentGrantCustom('gameMoney', '遊戲金', '💎')" class="mc-btn bg-sky-200 px-3 py-1.5 rounded-xl text-xs font-black">自訂遊戲金</button>
+            <button onclick="parentGrantCustom('drinkCoins', '飲料幣', '🧋')" class="mc-btn bg-amber-200 px-3 py-1.5 rounded-xl text-xs font-black">自訂飲料幣</button>
+            <button onclick="parentGrantCustom('shards', '寶物碎片', '🧩')" class="mc-btn bg-purple-200 px-3 py-1.5 rounded-xl text-xs font-black">自訂碎片</button>
+            <button onclick="parentGrantCustom('meat', '肉肉飼料', '🍖')" class="mc-btn bg-rose-200 px-3 py-1.5 rounded-xl text-xs font-black">自訂肉肉</button>
+            <button onclick="parentGrantCustomCrystals()" class="mc-btn bg-indigo-200 px-3 py-1.5 rounded-xl text-xs font-black">自訂道具結晶</button>
+          </div>
         </div>
       </div>
 
-      <!-- 存摺明細 -->
-      <div class="mc-card rounded-3xl p-4 bg-white">
-        <h3 class="font-black text-base text-slate-900 mb-2">📒 存摺與獎勵明細</h3>
-        <div id="ledger-list" class="space-y-1.5 max-h-80 overflow-y-auto pr-1"></div>
+      <div class="mc-card p-4 space-y-2">
+        <h2 class="font-black text-base">📒 收支與獲得存摺明細</h2>
+        <div id="ledger-list" class="max-h-72 overflow-y-auto space-y-1.5 text-xs font-bold"></div>
       </div>
-    </div>
-  </main>
+    </section>
+  </div>
 
-  <!-- ==================== 視窗：存檔轉移與對帳單 ==================== -->
-  <div id="modal-backup" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-    <div class="mc-card rounded-3xl bg-white max-w-md w-full p-5 space-y-3">
-      <div class="flex items-center justify-between">
-        <h3 class="font-black text-lg">💾 存檔轉移與對帳單</h3>
-        <button onclick="closeBackupModal()" class="text-xl font-black px-2">✕</button>
-      </div>
-      <p class="text-xs font-bold text-slate-600">資料已自動與雲端同步！你也可以隨時複製文字對帳單貼到 LINE 記事本留底。</p>
-      <textarea id="backup-textarea" readonly class="w-full h-36 p-2.5 text-xs font-mono bg-slate-50 border-2 border-[#2c2f36] rounded-2xl"></textarea>
-      <div class="flex gap-2">
-        <button onclick="copySummaryText()" class="mc-btn flex-1 bg-emerald-400 text-slate-900 font-black text-xs py-2.5 rounded-xl">📋 複製文字對帳單</button>
-        <button onclick="closeBackupModal()" class="mc-btn bg-slate-200 text-slate-900 font-black text-xs px-4 py-2.5 rounded-xl">關閉</button>
-      </div>
+  <!-- 轉蛋機開獎動畫彈窗 -->
+  <div id="gacha-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+    <div class="mc-card w-full max-w-md p-5 text-center space-y-4">
+      <div id="gacha-stage-title" class="font-black text-base">🎰 轉蛋機喀啦喀啦轉動中...</div>
+      <div id="gacha-emoji" class="text-7xl inline-block">🔮</div>
+      <div id="gacha-results" class="hidden grid grid-cols-2 gap-2 text-left max-h-60 overflow-y-auto"></div>
+      <button id="gacha-close-btn" onclick="document.getElementById('gacha-modal').classList.add('hidden')" class="hidden mc-btn bg-emerald-300 w-full py-2 rounded-xl font-black text-sm">太棒了！全部收下</button>
     </div>
   </div>
 
-  <!-- ==================== 視窗：新增懸賞任務 ==================== -->
-  <div id="modal-sidequest" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-    <div class="mc-card rounded-3xl bg-white max-w-sm w-full p-5 space-y-3">
-      <h3 class="font-black text-lg">🎯 新增限時懸賞任務</h3>
-      <input id="sq-title" type="text" placeholder="任務名稱（例如：幫忙摺衣服）" class="w-full p-2.5 text-sm font-bold border-2 border-[#2c2f36] rounded-xl" />
-      <div class="grid grid-cols-2 gap-2">
-        <div>
-          <label class="text-[11px] font-black text-sky-700">遊戲金 ($)</label>
-          <input id="sq-money" type="number" value="0" min="0" step="0.5" class="w-full p-2 text-sm font-bold border-2 border-[#2c2f36] rounded-xl" />
-        </div>
-        <div>
-          <label class="text-[11px] font-black text-amber-700">飲料幣 (枚)</label>
-          <input id="sq-drink" type="number" value="0" min="0" step="1" class="w-full p-2 text-sm font-bold border-2 border-[#2c2f36] rounded-xl" />
-        </div>
-        <div>
-          <label class="text-[11px] font-black text-purple-700">寶物碎片</label>
-          <input id="sq-shards" type="number" value="2" min="0" class="w-full p-2 text-sm font-bold border-2 border-[#2c2f36] rounded-xl" />
-        </div>
-        <div>
-          <label class="text-[11px] font-black text-rose-700">肉肉飼料</label>
-          <input id="sq-meat" type="number" value="1" min="0" class="w-full p-2 text-sm font-bold border-2 border-[#2c2f36] rounded-xl" />
-        </div>
+  <!-- 新增／修改限時懸賞任務彈窗 -->
+  <div id="sidequest-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+    <div class="mc-card w-full max-w-sm p-5 space-y-3">
+      <h3 id="sq-modal-title" class="font-black text-base">🎯 新增限時懸賞任務</h3>
+      <input id="sq-title" type="text" placeholder="任務名稱（例如：幫忙摺衣服）" class="w-full px-3 py-2 rounded-xl border-2 border-slate-800 text-xs font-bold" />
+      <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+        <label>💎 遊戲金 ($)<input id="sq-money" type="number" min="0" value="0" class="w-full mt-1 px-2 py-1.5 rounded-lg border-2 border-slate-800" /></label>
+        <label>🧋 飲料幣 (枚)<input id="sq-drink" type="number" min="0" value="0" class="w-full mt-1 px-2 py-1.5 rounded-lg border-2 border-slate-800" /></label>
+        <label>🧩 寶物碎片<input id="sq-shards" type="number" min="0" value="2" class="w-full mt-1 px-2 py-1.5 rounded-lg border-2 border-slate-800" /></label>
+        <label>🍖 肉肉飼料<input id="sq-meat" type="number" min="0" value="1" class="w-full mt-1 px-2 py-1.5 rounded-lg border-2 border-slate-800" /></label>
       </div>
       <div class="flex gap-2 pt-1">
-        <button onclick="confirmAddSideQuest()" class="mc-btn flex-1 bg-amber-300 font-black text-sm py-2 rounded-xl">確認新增</button>
-        <button onclick="closeSideQuestModal()" class="mc-btn bg-slate-200 font-black text-sm px-4 py-2 rounded-xl">取消</button>
+        <button onclick="saveSideQuest()" class="mc-btn flex-1 bg-emerald-300 py-2 rounded-xl text-xs font-black">確認儲存</button>
+        <button onclick="document.getElementById('sidequest-modal').classList.add('hidden')" class="mc-btn flex-1 bg-slate-200 py-2 rounded-xl text-xs font-black">取消</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== 視窗：里程碑勳章解鎖動畫 ==================== -->
-  <div id="modal-milestone" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4" onclick="closeMilestoneModal()">
-    <div class="animate-pop relative mc-card rounded-3xl bg-gradient-to-b from-amber-100 via-white to-yellow-50 max-w-xs w-full p-6 text-center overflow-hidden">
-      <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-25">
-        <div class="w-64 h-64 bg-[conic-gradient(#f59e0b_0deg_20deg,transparent_20deg_40deg)] rounded-full animate-spin-slow"></div>
-      </div>
-      <div class="relative z-10">
-        <div class="text-xs font-black tracking-widest text-amber-700">🎉 里程碑解鎖！</div>
-        <div id="ms-icon" class="text-6xl my-3">🏅</div>
-        <h3 id="ms-title" class="font-black text-xl text-slate-900">成就名稱</h3>
-        <p id="ms-desc" class="text-xs font-bold text-slate-600 mt-1">成就描述</p>
-        <div id="ms-rarity" class="inline-block mt-3 text-[11px] font-black px-3 py-0.5 rounded-full border-2 border-amber-500 bg-amber-200 text-amber-950">傳奇</div>
-        <div class="mt-4 text-[11px] font-bold text-slate-500">點擊卡片收下勳章</div>
+  <!-- 存檔轉移彈窗 -->
+  <div id="transfer-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+    <div class="mc-card w-full max-w-md p-5 space-y-3">
+      <h3 class="font-black text-base">💾 存檔與文字對帳單</h3>
+      <textarea id="transfer-text" rows="6" class="w-full p-2.5 rounded-xl border-2 border-slate-800 text-[11px] font-mono"></textarea>
+      <div class="flex gap-2">
+        <button onclick="copyTransferText()" class="mc-btn flex-1 bg-sky-300 py-2 rounded-xl text-xs font-black">複製文字對帳單</button>
+        <button onclick="document.getElementById('transfer-modal').classList.add('hidden')" class="mc-btn flex-1 bg-slate-200 py-2 rounded-xl text-xs font-black">關閉</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== 輕量 Toast 通知 ==================== -->
-  <div id="toast-container" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-[90%] max-w-sm"></div>
-
-  <!-- ==================== 主程式邏輯 ==================== -->
   <script>
-    const STORAGE_KEY = 'family_rpg_guild_save_v2';
+    const STORAGE_KEY = 'family_rpg_guild_v2';
     const LOCAL_HERO_KEY = 'family_rpg_local_hero_v1';
-    const AUTO_LOCK_SECONDS = 120;
 
-    // Q 版漫畫 SVG 頭像（哥哥帥氣訓練家、妹妹可愛短角庫洛米）
-    const AVATAR_SVGS = {
-      brother: `<svg viewBox="0 0 100 100" class="w-full h-full">
-        <rect width="100" height="100" fill="#dbeafe"/>
-        <circle cx="50" cy="56" r="26" fill="#fde68a" stroke="#2c2f36" stroke-width="3"/>
-        <path d="M22 46 Q50 14 78 46 Z" fill="#ef4444" stroke="#2c2f36" stroke-width="3"/>
-        <rect x="20" y="42" width="60" height="8" rx="4" fill="#1e293b" stroke="#2c2f36" stroke-width="2.5"/>
-        <circle cx="50" cy="34" r="5" fill="#facc15" stroke="#2c2f36" stroke-width="2"/>
-        <path d="M30 48 L36 56 L42 48 L50 57 L58 48 L64 56 L70 48" fill="#1e293b" stroke="#2c2f36" stroke-width="2"/>
-        <path d="M34 59 L43 56" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
-        <path d="M57 56 L66 59" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="40" cy="64" r="4" fill="#1e293b"/>
-        <circle cx="60" cy="64" r="4" fill="#1e293b"/>
-        <circle cx="41.5" cy="62.5" r="1.3" fill="#fff"/>
-        <circle cx="61.5" cy="62.5" r="1.3" fill="#fff"/>
-        <path d="M43 73 Q50 79 58 72" fill="none" stroke="#2c2f36" stroke-width="2.8" stroke-linecap="round"/>
-      </svg>`,
-      sister: `<svg viewBox="0 0 100 100" class="w-full h-full">
-        <rect width="100" height="100" fill="#fce7f3"/>
-        <path d="M31 35 L38 22 L44 35 Z" fill="#7e22ce" stroke="#2c2f36" stroke-width="2.8" stroke-linejoin="round"/>
-        <path d="M56 35 L62 22 L69 35 Z" fill="#7e22ce" stroke="#2c2f36" stroke-width="2.8" stroke-linejoin="round"/>
-        <circle cx="50" cy="54" r="28" fill="#581c87" stroke="#2c2f36" stroke-width="3"/>
-        <circle cx="50" cy="58" r="22" fill="#fff7ed" stroke="#2c2f36" stroke-width="2.5"/>
-        <circle cx="40" cy="56" r="4.2" fill="#1e293b"/>
-        <circle cx="60" cy="56" r="4.2" fill="#1e293b"/>
-        <circle cx="41.5" cy="54.2" r="1.5" fill="#fff"/>
-        <circle cx="61.5" cy="54.2" r="1.5" fill="#fff"/>
-        <ellipse cx="34" cy="64" rx="4.5" ry="2.5" fill="#f9a8d4"/>
-        <ellipse cx="66" cy="64" rx="4.5" ry="2.5" fill="#f9a8d4"/>
-        <path d="M45 66 Q50 71 55 66" fill="none" stroke="#2c2f36" stroke-width="2.4" stroke-linecap="round"/>
-        <path d="M44 36 L50 40 L56 36 L56 44 L50 40 L44 44 Z" fill="#f472b6" stroke="#2c2f36" stroke-width="2"/>
-        <circle cx="50" cy="40" r="3" fill="#fbcfe8" stroke="#2c2f36" stroke-width="1.8"/>
-      </svg>`
+    const RARITY_META = {
+      common: { label: '普通', weight: 38 },
+      rare: { label: '稀有', weight: 24 },
+      uncommon: { label: '罕見', weight: 16 },
+      legend: { label: '傳奇', weight: 10 },
+      ether: { label: '以太', weight: 6 },
+      secret: { label: '秘密', weight: 3 },
+      mythic: { label: '神話', weight: 2 },
+      nightmare: { label: '惡夢', weight: 1 }
     };
 
-    const RANKS = [
-      { level: 1, title: '新手', minXp: 0 },
-      { level: 2, title: '見習勇者', minXp: 50 },
-      { level: 3, title: '冒險家', minXp: 120 },
-      { level: 4, title: '精英訓練家', minXp: 220 },
-      { level: 5, title: '公會高手', minXp: 360 },
-      { level: 6, title: '大師', minXp: 550 },
-      { level: 7, title: '傳奇英雄', minXp: 800 },
-      { level: 8, title: '神話守護者', minXp: 1200 }
+    const PET_CATALOG = [
+      { id: 'p_charmander', name: '小火龍', evo2: '火恐龍', evo3: '噴火龍', icon: '🦎', icon2: '🦖', icon3: '🐉', rarity: 'common' },
+      { id: 'p_squirtle', name: '傑尼龜', evo2: '卡咪龜', evo3: '水箭龜', icon: '🐢', icon2: '🛡️', icon3: '🌊', rarity: 'common' },
+      { id: 'p_bulbasaur', name: '妙蛙種子', evo2: '妙蛙草', evo3: '妙蛙花', icon: '🌱', icon2: '🌿', icon3: '🌺', rarity: 'common' },
+      { id: 'p_riolu', name: '利歐路', evo2: '路卡利歐', evo3: '超級路卡利歐', icon: '🐺', icon2: '🥋', icon3: '💠', rarity: 'rare' },
+      { id: 'p_froakie', name: '呱呱泡蛙', evo2: '呱頭蛙', evo3: '甲賀忍蛙', icon: '🐸', icon2: '🥷', icon3: '🌊', rarity: 'uncommon' },
+      { id: 'p_dratini', name: '迷你龍', evo2: '哈克龍', evo3: '快龍', icon: '🐍', icon2: '🫧', icon3: '🐉', rarity: 'legend' },
+      { id: 'p_larvitar', name: '幼基拉斯', evo2: '沙基拉斯', evo3: '班基拉斯', icon: '🦖', icon2: '🪨', icon3: '⛰️', rarity: 'rare' },
+      { id: 'p_gible', name: '圓陸鯊', evo2: '尖牙陸鯊', evo3: '烈咬陸鯊', icon: '🦈', icon2: '🦷', icon3: '🌪️', rarity: 'uncommon' },
+      { id: 'p_ralts', name: '拉魯拉絲', evo2: '奇魯莉安', evo3: '沙奈朵', icon: '🧚', icon2: '💃', icon3: '✨', rarity: 'rare' },
+      { id: 'p_eevee', name: '伊布', evo2: '月精靈', evo3: '仙子伊布', icon: '🦊', icon2: '🌙', icon3: '🎀', rarity: 'common' },
+      { id: 'p_suza', name: '朱雀', evo2: '烈焰朱雀', evo3: '南天炎帝朱雀', icon: '🐥', icon2: '🦅', icon3: '🔥', rarity: 'mythic' },
+      { id: 'p_genbu', name: '玄武', evo2: '神甲玄武', evo3: '北溟聖帝玄武', icon: '🐢', icon2: '🛡️', icon3: '⛰️', rarity: 'mythic' },
+      { id: 'p_byakko', name: '白虎', evo2: '疾風白虎', evo3: '西極戰神白虎', icon: '🐯', icon2: '🌪️', icon3: '⚔️', rarity: 'mythic' },
+      { id: 'p_seiryu', name: '青龍', evo2: '雷雲青龍', evo3: '東蒼天帝青龍', icon: '🐉', icon2: '🌩️', icon3: '👑', rarity: 'mythic' },
+      { id: 'p_kirin', name: '麒麟', evo2: '聖光麒麟', evo3: '天界麒麟皇', icon: '🦌', icon2: '✨', icon3: '👑', rarity: 'legend' },
+      { id: 'p_phoenix', name: '鳳凰', evo2: '烈焰鳳凰', evo3: '不死神鳥皇', icon: '🪶', icon2: '🦅', icon3: '🔥', rarity: 'ether' },
+      { id: 'p_kyubi', name: '九尾狐', evo2: '靈能九尾', evo3: '星輝天狐皇', icon: '🦊', icon2: '💫', icon3: '☀️', rarity: 'secret' },
+      { id: 'p_pegasus', name: '天馬', evo2: '彩虹獨角獸', evo3: '極光天馬神', icon: '🐴', icon2: '🦄', icon3: '🌈', rarity: 'rare' },
+      { id: 'p_griffin', name: '獅鷲', evo2: '蒼穹獅鷲', evo3: '黃金聖獅鷲', icon: '🦅', icon2: '🦁', icon3: '👑', rarity: 'uncommon' },
+      { id: 'p_fenrir', name: '芬里爾', evo2: '霜雪巨狼', evo3: '吞噬天狼皇', icon: '🐶', icon2: '🐺', icon3: '🌑', rarity: 'nightmare' },
+      { id: 'p_behemoth', name: '比蒙', evo2: '大地比蒙', evo3: '毀滅巨獸皇', icon: '🦛', icon2: '🦏', icon3: '⛰️', rarity: 'legend' },
+      { id: 'p_leviathan', name: '利維坦', evo2: '深海海龍', evo3: '無盡海神龍', icon: '🐟', icon2: '🐋', icon3: '🌊', rarity: 'ether' },
+      { id: 'p_anubis', name: '阿努比斯', evo2: '冥界守衛', evo3: '永恆審判神', icon: '🐕', icon2: '⚖️', icon3: '👑', rarity: 'secret' },
+      { id: 'p_bahamut', name: '巴哈姆特', evo2: '滅世魔龍', evo3: '終焉龍帝', icon: '🥚', icon2: '🐉', icon3: '🌑', rarity: 'nightmare' },
+      { id: 'p_bifang', name: '畢方', evo2: '炎羽神鳥', evo3: '赤火聖鳥', icon: '🐤', icon2: '🦅', icon3: '🔥', rarity: 'rare' },
+      { id: 'p_taotie', name: '饕餮', evo2: '吞天巨獸', evo3: '混沌饕餮神', icon: '🐗', icon2: '👹', icon3: '🟣', rarity: 'nightmare' },
+      { id: 'p_qiongqi', name: '窮奇', evo2: '疾風窮奇', evo3: '暴風凶獸皇', icon: '🐈', icon2: '🐅', icon3: '🌪️', rarity: 'uncommon' },
+      { id: 'p_yinglong', name: '應龍', evo2: '雲翼應龍', evo3: '創世神應龍', icon: '🦎', icon2: '🐉', icon3: '✨', rarity: 'ether' },
+      { id: 'p_baize', name: '白澤', evo2: '瑞獸白澤', evo3: '萬象聖澤神', icon: '🐑', icon2: '🦙', icon3: '🌟', rarity: 'secret' },
+      { id: 'p_chongming', name: '重明鳥', evo2: '雙瞳神鳥', evo3: '破曉重明皇', icon: '🐦', icon2: '🦜', icon3: '☀️', rarity: 'common' },
+      { id: 'p_kunpeng', name: '鯤鵬', evo2: '北海巨鯤', evo3: '垂天大鵬神', icon: '🐡', icon2: '🐳', icon3: '🦅', rarity: 'legend' },
+      { id: 'p_garuda', name: '迦樓羅', evo2: '金翅鳥', evo3: '大鵬金翅明王', icon: '🐥', icon2: '🦅', icon3: '👑', rarity: 'common' }
     ];
 
-    const RARITIES = {
-      common: { label: '普通', weight: 38, cls: 'rarity-common' },
-      rare: { label: '稀有', weight: 24, cls: 'rarity-rare' },
-      uncommon: { label: '罕見', weight: 16, cls: 'rarity-uncommon' },
-      legendary: { label: '傳奇', weight: 10, cls: 'rarity-legendary' },
-      ether: { label: '以太', weight: 6, cls: 'rarity-ether' },
-      secret: { label: '秘密', weight: 3, cls: 'rarity-secret' },
-      mythic: { label: '神話', weight: 2, cls: 'rarity-mythic' },
-      nightmare: { label: '惡夢', weight: 1, cls: 'rarity-nightmare' }
-    };
-
-    // 32 隻寵物圖鑑（10 隻可進化帥氣寶可夢 + 22 隻神話神獸）
-    const PET_CATALOG = [
-      // 10 隻非神獸/幻獸可進化寶可夢
-      { id: 'p01', name: '小火龍', forms: ['小火龍','火恐龍','噴火龍'], emoji: ['🦎','🔥','🐉'], rarity: 'common' },
-      { id: 'p02', name: '傑尼龜', forms: ['傑尼龜','卡咪龜','水箭龜'], emoji: ['🐢','💧','🛡️'], rarity: 'common' },
-      { id: 'p03', name: '妙蛙種子', forms: ['妙蛙種子','妙蛙草','妙蛙花'], emoji: ['🌱','🌿','🌺'], rarity: 'common' },
-      { id: 'p04', name: '利歐路', forms: ['利歐路','路卡利歐','超級路卡利歐'], emoji: ['🐺','🥋','⚡'], rarity: 'rare' },
-      { id: 'p05', name: '呱呱泡蛙', forms: ['呱呱泡蛙','呱頭蛙','甲賀忍蛙'], emoji: ['🐸','💦','🥷'], rarity: 'uncommon' },
-      { id: 'p06', name: '迷你龍', forms: ['迷你龍','哈克龍','快龍'], emoji: ['🐍','🌀','🐲'], rarity: 'legendary' },
-      { id: 'p07', name: '幼基拉斯', forms: ['幼基拉斯','沙基拉斯','班基拉斯'], emoji: ['🦖','🪨','👑'], rarity: 'rare' },
-      { id: 'p08', name: '圓陸鯊', forms: ['圓陸鯊','尖牙陸鯊','烈咬陸鯊'], emoji: ['🦈','⚔️','🌪️'], rarity: 'uncommon' },
-      { id: 'p09', name: '拉魯拉絲', forms: ['拉魯拉絲','奇魯莉安','沙奈朵'], emoji: ['🧚','✨','🌟'], rarity: 'rare' },
-      { id: 'p10', name: '伊布', forms: ['伊布','太陽伊布','月伊布'], emoji: ['🦊','☀️','🌙'], rarity: 'common' },
-      // 22 隻神話神獸／幻想生物
-      { id: 'p11', name: '朱雀', forms: ['朱雀雛','朱雀','烈焰天雀'], emoji: ['🐤','🐦','🔥'], rarity: 'mythic' },
-      { id: 'p12', name: '玄武', forms: ['玄武幼','玄武','冥海玄武'], emoji: ['🐢','🌊','❄️'], rarity: 'mythic' },
-      { id: 'p13', name: '白虎', forms: ['白虎幼','白虎','雷鳴白虎'], emoji: ['🐱','🐯','⚡'], rarity: 'mythic' },
-      { id: 'p14', name: '青龍', forms: ['青龍幼','青龍','蒼天青龍'], emoji: ['🦎','🐉','☁️'], rarity: 'mythic' },
-      { id: 'p15', name: '麒麟', forms: ['麒麟崽','麒麟','祥瑞天麟'], emoji: ['🦌','🦄','🌈'], rarity: 'legendary' },
-      { id: 'p16', name: '鳳凰', forms: ['火羽雛','鳳凰','不死鳥'], emoji: ['🪶','🦜','☀️'], rarity: 'ether' },
-      { id: 'p17', name: '九尾狐', forms: ['小靈狐','六尾靈狐','九尾天狐'], emoji: ['🦊','🌸','✨'], rarity: 'secret' },
-      { id: 'p18', name: '天馬', forms: ['小飛馬','天馬','星辰天馬'], emoji: ['🐴','🪽','🌠'], rarity: 'rare' },
-      { id: 'p19', name: '獅鷲', forms: ['雛獅鷲','獅鷲','黃金獅鷲'], emoji: ['🦅','🦁','🏆'], rarity: 'uncommon' },
-      { id: 'p20', name: '芬里爾', forms: ['小霜狼','芬里爾','吞天魔狼'], emoji: ['🐶','🐺','🌑'], rarity: 'nightmare' },
-      { id: 'p21', name: '比蒙', forms: ['幼比蒙','比蒙','大地霸主'], emoji: ['🦏','🦬','🌋'], rarity: 'legendary' },
-      { id: 'p22', name: '利維坦', forms: ['幼海龍','利維坦','深淵海神'], emoji: ['🐟','🐋','🌊'], rarity: 'ether' },
-      { id: 'p23', name: '阿努比斯', forms: ['沙狼幼','阿努比斯','冥界守衛'], emoji: ['🐕','🐺','⚖️'], rarity: 'secret' },
-      { id: 'p24', name: '巴哈姆特', forms: ['龍蛋','巴哈姆特','星穹龍王'], emoji: ['🥚','🐲','🌌'], rarity: 'nightmare' },
-      { id: 'p25', name: '畢方', forms: ['小畢方','畢方','蒼焰畢方'], emoji: ['🐥','🦩','🔥'], rarity: 'rare' },
-      { id: 'p26', name: '饕餮', forms: ['小饕餮','饕餮','暗黑饕餮'], emoji: ['🐗','👹','🌑'], rarity: 'nightmare' },
-      { id: 'p27', name: '窮奇', forms: ['小窮奇','窮奇','裂空窮奇'], emoji: ['🐈','🐅','💨'], rarity: 'uncommon' },
-      { id: 'p28', name: '應龍', forms: ['小應龍','應龍','飛天應龍'], emoji: ['🦎','🐉','⛈️'], rarity: 'ether' },
-      { id: 'p29', name: '白澤', forms: ['小白澤','白澤','萬知聖獸'], emoji: ['🐑','🐏','📖'], rarity: 'secret' },
-      { id: 'p30', name: '重明鳥', forms: ['雛鳥','重明鳥','破邪神鳥'], emoji: ['🐦','🦅','✨'], rarity: 'common' },
-      { id: 'p31', name: '鯤鵬', forms: ['小鯤','鯤魚','展翅大鵬'], emoji: ['🐠','🐳','🦅'], rarity: 'legendary' },
-      { id: 'p32', name: '迦樓羅', forms: ['小金翅','迦樓羅','金翅大鵬'], emoji: ['🐤','🦅','👑'], rarity: 'common' }
+    const ITEM_CATALOG = [
+      { id: 'it_crown', name: '皇家金冠', icon: '👑', type: 'acc' },
+      { id: 'it_glasses', name: '太陽墨鏡', icon: '🕶️', type: 'acc' },
+      { id: 'it_bow', name: '彩虹蝶結', icon: '🎀', type: 'acc' },
+      { id: 'it_scarf', name: '勇者披風', icon: '🧣', type: 'acc' },
+      { id: 'it_hat', name: '魔法高帽', icon: '🎩', type: 'acc' },
+      { id: 'it_flower', name: '櫻花髮夾', icon: '🌸', type: 'acc' },
+      { id: 'it_star', name: '星光閃閃', icon: '✨', type: 'fx' },
+      { id: 'it_heart', name: '愛心風暴', icon: '💖', type: 'fx' },
+      { id: 'it_bolt', name: '雷電光環', icon: '⚡', type: 'fx' },
+      { id: 'it_sakura', name: '櫻花飄落', icon: '🌺', type: 'fx' },
+      { id: 'it_fire', name: '烈焰氣場', icon: '🔥', type: 'fx' },
+      { id: 'it_snack', name: '神奇肉干', icon: '🍖', type: 'use' }
     ];
 
     const ACHIEVEMENTS = [
-      { id: 'a_gacha1', cat: '轉蛋達人', title: '初次試手氣', desc: '完成 1 次轉蛋', rarity: 'common', check: h => (h.gachaCount || 0) >= 1, icon: '🎰' },
-      { id: 'a_gacha10', cat: '轉蛋達人', title: '十連大師', desc: '累計轉蛋 10 次', rarity: 'rare', check: h => (h.gachaCount || 0) >= 10, icon: '✨' },
-      { id: 'a_gacha50', cat: '轉蛋達人', title: '傳奇抽卡王', desc: '累計轉蛋 50 次', rarity: 'mythic', check: h => (h.gachaCount || 0) >= 50, icon: '👑' },
-      { id: 'a_pet1', cat: '寵物蒐集', title: '第一個夥伴', desc: '成功召喚 1 隻寵物', rarity: 'common', check: h => countOwnedPets(h) >= 1, icon: '🐾' },
-      { id: 'a_pet5', cat: '寵物蒐集', title: '小小動物園', desc: '召喚 5 隻不同寵物', rarity: 'uncommon', check: h => countOwnedPets(h) >= 5, icon: '🏕️' },
-      { id: 'a_pet15', cat: '寵物蒐集', title: '神獸召喚師', desc: '召喚 15 隻不同寵物', rarity: 'legendary', check: h => countOwnedPets(h) >= 15, icon: '🐉' },
-      { id: 'a_evo1', cat: '餵養進化', title: '第一次進化', desc: '任一寵物達到 Lv.5', rarity: 'rare', check: h => hasPetLevel(h, 5), icon: '⬆️' },
-      { id: 'a_evo2', cat: '餵養進化', title: '究極形態', desc: '任一寵物達到 Lv.10', rarity: 'ether', check: h => hasPetLevel(h, 10), icon: '🌟' },
-      { id: 'a_feed10', cat: '餵養進化', title: '黃金飼養員', desc: '累計餵食 10 次肉肉', rarity: 'uncommon', check: h => (h.feedCount || 0) >= 10, icon: '🍖' },
-      { id: 'a_streak3', cat: '每日連勝', title: '三天打魚不曬網', desc: '連勝達到 3 天', rarity: 'common', check: h => (h.streak || 0) >= 3, icon: '🔥' },
-      { id: 'a_streak7', cat: '每日連勝', title: '一週全勤', desc: '連勝達到 7 天', rarity: 'rare', check: h => (h.streak || 0) >= 7, icon: '🏅' },
-      { id: 'a_streak30', cat: '每日連勝', title: '月度傳奇', desc: '連勝達到 30 天', rarity: 'mythic', check: h => (h.streak || 0) >= 30, icon: '🏆' },
-      { id: 'a_xp100', cat: '冒險任務', title: '百戰小英雄', desc: '累積 100 XP', rarity: 'common', check: h => (h.xp || 0) >= 100, icon: '⚔️' },
-      { id: 'a_xp500', cat: '冒險任務', title: '公會主力', desc: '累積 500 XP', rarity: 'legendary', check: h => (h.xp || 0) >= 500, icon: '🛡️' },
-      { id: 'a_rich50', cat: '冒險任務', title: '小小富翁', desc: '遊戲金達到 $50', rarity: 'secret', check: h => (h.gameMoney || 0) >= 50, icon: '💎' }
+      { id: 'a_gacha1', cat: '轉蛋達人', icon: '🎰', title: '初次試手氣', desc: '完成 1 次轉蛋', rarity: '普通', check: h => (h.stats?.gachaCount || 0) >= 1 },
+      { id: 'a_gacha10', cat: '轉蛋達人', icon: '✨', title: '十連大師', desc: '累計轉蛋 10 次', rarity: '稀有', check: h => (h.stats?.gachaCount || 0) >= 10 },
+      { id: 'a_gacha50', cat: '轉蛋達人', icon: '👑', title: '傳奇抽卡王', desc: '累計轉蛋 50 次', rarity: '神話', check: h => (h.stats?.gachaCount || 0) >= 50 },
+      { id: 'a_pet1', cat: '寵物蒐集', icon: '🐾', title: '第一個夥伴', desc: '成功召喚 1 隻寵物', rarity: '普通', check: h => Object.values(h.pets || {}).filter(p => p.owned).length >= 1 },
+      { id: 'a_pet5', cat: '寵物蒐集', icon: '🏕️', title: '小小動物園', desc: '召喚 5 隻不同寵物', rarity: '罕見', check: h => Object.values(h.pets || {}).filter(p => p.owned).length >= 5 },
+      { id: 'a_pet15', cat: '寵物蒐集', icon: '🐍', title: '神獸召喚師', desc: '召喚 15 隻不同寵物', rarity: '傳奇', check: h => Object.values(h.pets || {}).filter(p => p.owned).length >= 15 },
+      { id: 'a_evo1', cat: '餵養進化', icon: '⬆️', title: '第一次進化', desc: '任一寵物達到 Lv.5', rarity: '稀有', check: h => Object.values(h.pets || {}).some(p => p.owned && (p.level || 1) >= 5) },
+      { id: 'a_evo2', cat: '餵養進化', icon: '☀️', title: '究極形態', desc: '任一寵物達到 Lv.10', rarity: '以太', check: h => Object.values(h.pets || {}).some(p => p.owned && (p.level || 1) >= 10) },
+      { id: 'a_feed10', cat: '餵養進化', icon: '🍖', title: '黃金飼養員', desc: '累計餵食 10 次肉肉', rarity: '罕見', check: h => (h.stats?.feedCount || 0) >= 10 },
+      { id: 'a_str3', cat: '每日連勝', icon: '🔥', title: '三天打魚不曬網', desc: '連續達到 3 天', rarity: '普通', check: h => (h.streak || 3) >= 3 },
+      { id: 'a_str7', cat: '每日連勝', icon: '🏅', title: '一週全勤', desc: '連續達到 7 天', rarity: '稀有', check: h => (h.streak || 0) >= 7 },
+      { id: 'a_str30', cat: '每日連勝', icon: '🏆', title: '月度傳奇', desc: '連續達到 30 天', rarity: '神話', check: h => (h.streak || 0) >= 30 },
+      { id: 'a_xp100', cat: '冒險任務', icon: '⚔️', title: '百戰小英雄', desc: '累積 100 XP', rarity: '普通', check: h => (h.xp || 0) >= 100 },
+      { id: 'a_xp500', cat: '冒險任務', icon: '🛡️', title: '公會主力', desc: '累積 500 XP', rarity: '傳奇', check: h => (h.xp || 0) >= 500 },
+      { id: 'a_rich50', cat: '冒險任務', icon: '💎', title: '小小富翁', desc: '遊戲金達到 $50', rarity: '秘密', check: h => (h.gameMoney || 0) >= 50 }
     ];
 
-    function createDefaultHero(name, isBrother) {
-      return {
-        name,
-        gameMoney: 0,
-        drinkCoins: 0,
-        shards: 5,
-        meat: 3,
-        xp: 0,
-        streak: 0,
-        gachaCount: 0,
-        feedCount: 0,
-        petShards: {},
-        pets: {},
-        unlockedAchievements: [],
-        ledger: [{ time: getTodayStr(), text: '公會開張贈送：5 碎片、3 肉肉' }],
-        dailyMain: isBrother ? [
-          { id: 'm1', title: '在校守秩序、不影響同學', status: 'todo', gameMoney: 2.5, shards: 0, meat: 0, xp: 10 },
-          { id: 'm2', title: '認真聽課、抄一點筆記在課本上', status: 'todo', gameMoney: 2.5, shards: 0, meat: 0, xp: 10 },
-          { id: 'm3', title: '作業所需課本／資料、聯絡簿相關資料皆有帶回', status: 'todo', gameMoney: 2.5, shards: 0, meat: 0, xp: 10 },
-          { id: 'm4', title: '完成作業且字體整齊、聯絡簿字體整齊', status: 'todo', gameMoney: 2.5, shards: 0, meat: 0, xp: 10 }
-        ] : [],
-        bonusQuests: [
-          { id: 'b1', title: '拿課本複習課業', unit: '10 分鐘', rate: 1, units: 1, status: 'todo' },
-          { id: 'b2', title: '自製複習筆記', unit: '10 分鐘', rate: 1, units: 1, status: 'todo' },
-          { id: 'b3', title: '寫評量（多頁需連續頁數，勿只挑少的）', unit: '1 頁', rate: 1, units: 1, status: 'todo' }
-        ],
-        lifeQuests: [
-          { id: 'l1', title: '把髒衣服放進髒衣籃', status: 'todo', shards: 1, meat: 1, xp: 10 },
-          { id: 'l2', title: '處理餐袋（餐具拿出來洗／放好）', status: 'todo', shards: 1, meat: 1, xp: 10 },
-          { id: 'l3', title: '刷牙', status: 'todo', shards: 1, meat: 1, xp: 10 }
-        ],
-        englishQuests: [
-          { id: 'e1', title: '佳音英文作業寫整齊', status: 'todo', shards: 2, meat: 2, xp: 25 },
-          { id: 'e2', title: '佳音英文認真上課', status: 'todo', shards: 1, meat: 1, xp: 15 }
-        ],
-        sideQuests: []
-      };
-    }
+    const RESTORED_PETS_BROTHER = {
+      p_squirtle: { owned: true, level: 4, xp: 1, shards: 0 },
+      p_bulbasaur: { owned: false, level: 1, xp: 0, shards: 2 },
+      p_froakie: { owned: false, level: 1, xp: 0, shards: 1 },
+      p_dratini: { owned: false, level: 1, xp: 0, shards: 1 },
+      p_larvitar: { owned: true, level: 1, xp: 0, shards: 0 },
+      p_ralts: { owned: false, level: 1, xp: 0, shards: 3 },
+      p_eevee: { owned: false, level: 1, xp: 0, shards: 1 },
+      p_genbu: { owned: false, level: 1, xp: 0, shards: 1 },
+      p_kirin: { owned: false, level: 1, xp: 0, shards: 1 },
+      p_pegasus: { owned: false, level: 1, xp: 0, shards: 2 },
+      p_griffin: { owned: false, level: 1, xp: 0, shards: 2 }
+    };
 
-    function createDefaultData() {
-      return {
-        currentHero: 'brother',
-        parentPin: '1234',
-        lastResetDate: getDateKey(),
-        // 設為 0，確保全新載入時絕對不會覆蓋雲端既有存檔
-        updatedAt: 0,
-        heroes: {
-          brother: createDefaultHero('哥哥', true),
-          sister: createDefaultHero('妹妹', false)
-        }
-      };
-    }
+    const RESTORED_PETS_SISTER = {
+      p_charmander: { owned: false, level: 1, xp: 0, shards: 2 },
+      p_riolu: { owned: false, level: 1, xp: 0, shards: 1 },
+      p_dratini: { owned: false, level: 1, xp: 0, shards: 1 },
+      p_ralts: { owned: true, level: 1, xp: 0, shards: 0 },
+      p_eevee: { owned: false, level: 1, xp: 0, shards: 1 },
+      p_phoenix: { owned: false, level: 1, xp: 0, shards: 1 },
+      p_pegasus: { owned: true, level: 4, xp: 1, shards: 0 },
+      p_behemoth: { owned: false, level: 1, xp: 0, shards: 1 },
+      p_yinglong: { owned: false, level: 1, xp: 0, shards: 1 }
+    };
 
     function getDateKey() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    function ensureStarterPet(hero, excludeIds = []) {
-      if (!hero) return false;
-      hero.pets = hero.pets || {};
-      if (Object.keys(hero.pets).length > 0) return false;
-      let pool = PET_CATALOG.filter(p => (p.rarity === 'common' || p.rarity === 'rare') && !excludeIds.includes(p.id));
-      if (pool.length === 0) {
-        pool = PET_CATALOG.filter(p => p.rarity === 'common' || p.rarity === 'rare');
-      }
-      const pick = pool[Math.floor(Math.random() * pool.length)] || PET_CATALOG[0];
-      hero.pets[pick.id] = { level: 1, xp: 0, affection: 1 };
-      addLedger(hero, `🎁 新手初始夥伴報到：「${pick.name}」(${RARITIES[pick.rarity].label})`);
-      return true;
+    function createDefaultHero(isBrother) {
+      return {
+        gameMoney: 0,
+        drinkCoins: 0,
+        shards: 0,
+        meat: 0,
+        xp: 0,
+        streak: 3,
+        itemCrystals: 0,
+        equippedAccId: null,
+        equippedFxId: null,
+        inventory: [],
+        stats: { gachaCount: 0, feedCount: 0 },
+        pets: JSON.parse(JSON.stringify(isBrother ? RESTORED_PETS_BROTHER : RESTORED_PETS_SISTER)),
+        ledger: [],
+        sideQuests: [],
+        dailyMain: isBrother ? [
+          { id: 'm1', title: '在校守秩序、不影響同學', money: 2.5, xp: 10, status: 'idle' },
+          { id: 'm2', title: '認真聽課、抄一點筆記在課本上', money: 2.5, xp: 10, status: 'idle' },
+          { id: 'm3', title: '作業所需課本／資料、聯絡簿相關資料皆有帶回', money: 2.5, xp: 10, status: 'idle' },
+          { id: 'm4', title: '完成作業且字體整齊、聯絡簿字體整齊', money: 2.5, xp: 10, status: 'idle' }
+        ] : [],
+        extraQuests: [
+          { id: 'e1', title: '拿課本複習課業', unitLabel: '分鐘', unitStep: 10, units: 1, moneyPerUnit: 1, status: 'idle' },
+          { id: 'e2', title: '自製複習筆記', unitLabel: '分鐘', unitStep: 10, units: 1, moneyPerUnit: 1, status: 'idle' },
+          { id: 'e3', title: '寫評量（連續頁數）', unitLabel: '頁', unitStep: 1, units: 1, moneyPerUnit: 1, status: 'idle' }
+        ],
+        selfCareQuests: [
+          { id: 's1', title: '把髒衣服放進髒衣籃', shards: 1, meat: 1, xp: 10, status: 'idle' },
+          { id: 's2', title: '處理餐袋（餐具拿出來洗／放好）', shards: 1, meat: 1, xp: 10, status: 'idle' },
+          { id: 's3', title: '刷牙', shards: 1, meat: 1, xp: 10, status: 'idle' }
+        ],
+        englishQuests: [
+          { id: 'en1', title: '佳音英文作業寫整齊', shards: 2, meat: 2, xp: 25, status: 'idle' },
+          { id: 'en2', title: '佳音英文認真上課', shards: 1, meat: 1, xp: 15, status: 'idle' }
+        ]
+      };
     }
 
-    function checkDailyAutoReset(data) {
-      if (!data || !data.heroes) return false;
-      const today = getDateKey();
-      if (data.lastResetDate === today) return false;
-      data.lastResetDate = today;
-      ['brother', 'sister'].forEach(key => {
-        const h = data.heroes[key];
-        if (!h) return;
-        ['dailyMain', 'lifeQuests', 'englishQuests'].forEach(listKey => {
-          (h[listKey] || []).forEach(q => {
-            if (q && q.status === 'done') q.status = 'todo';
-          });
+    function createDefaultData() {
+      return {
+        currentHero: 'brother',
+        parentPin: '0906',
+        lastResetDate: getDateKey(),
+        updatedAt: 0,
+        heroes: {
+          brother: createDefaultHero(true),
+          sister: createDefaultHero(false)
+        }
+      };
+    }
+
+    function migrateLegacyHero(hero, isBrother) {
+      const def = createDefaultHero(isBrother);
+      if (!hero) return def;
+      if (!Array.isArray(hero.dailyMain) || (isBrother && hero.dailyMain.length === 0)) {
+        hero.dailyMain = def.dailyMain;
+      } else {
+        hero.dailyMain = hero.dailyMain.map((q, i) => ({
+          ...q,
+          money: Number(q.money ?? q.rewardMoney ?? (def.dailyMain[i] ? def.dailyMain[i].money : 2.5)),
+          xp: Number(q.xp ?? 10),
+          status: q.status || 'idle'
+        }));
+      }
+      if (!Array.isArray(hero.extraQuests) || hero.extraQuests.length === 0) {
+        hero.extraQuests = Array.isArray(hero.extras) && hero.extras.length ? hero.extras : def.extraQuests;
+      }
+      if (!Array.isArray(hero.selfCareQuests) || hero.selfCareQuests.length === 0) {
+        hero.selfCareQuests = Array.isArray(hero.selfCare) && hero.selfCare.length ? hero.selfCare : def.selfCareQuests;
+      }
+      if (!Array.isArray(hero.englishQuests) || hero.englishQuests.length === 0) {
+        hero.englishQuests = def.englishQuests;
+      }
+      if (!Array.isArray(hero.sideQuests)) hero.sideQuests = [];
+      if (!Array.isArray(hero.inventory)) hero.inventory = [];
+      if (hero.pets && typeof hero.pets === 'object' && Object.keys(hero.pets).length > 0) {
+        Object.keys(hero.pets).forEach(k => {
+          const p = hero.pets[k] || {};
+          hero.pets[k] = {
+            shards: Number(p.shards ?? p.count ?? 0),
+            owned: Boolean(p.owned ?? p.unlocked ?? false),
+            level: Number(p.level ?? 1),
+            xp: Number(p.xp ?? 0)
+          };
         });
-      });
-      return true;
+      } else {
+        hero.pets = JSON.parse(JSON.stringify(isBrother ? RESTORED_PETS_BROTHER : RESTORED_PETS_SISTER));
+      }
+      // 確保兄妹各自獲贈的稀有寵物（哥哥：幼基拉斯、妹妹：拉魯拉絲）為已召喚彩色狀態
+      if (isBrother && (!hero.pets.p_larvitar || !hero.pets.p_larvitar.owned)) {
+        hero.pets.p_larvitar = { ...(hero.pets.p_larvitar || {}), owned: true, level: hero.pets.p_larvitar?.level || 1, xp: hero.pets.p_larvitar?.xp || 0, shards: hero.pets.p_larvitar?.shards || 0 };
+      }
+      if (!isBrother && (!hero.pets.p_ralts || !hero.pets.p_ralts.owned)) {
+        hero.pets.p_ralts = { ...(hero.pets.p_ralts || {}), owned: true, level: hero.pets.p_ralts?.level || 1, xp: hero.pets.p_ralts?.xp || 0, shards: hero.pets.p_ralts?.shards || 0 };
+      }
+      if (!hero.stats) hero.stats = { gachaCount: 0, feedCount: 0 };
+      if (typeof hero.streak !== 'number') hero.streak = 3;
+      return hero;
     }
 
     function loadData() {
@@ -694,9 +641,8 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && parsed.heroes && parsed.heroes.brother && parsed.heroes.sister) {
-            // 無痛升級任務清單（不影響遊戲金、碎片、肉肉、寵物與存摺）
-            migrateAllHeroes(parsed);
-            checkDailyAutoReset(parsed);
+            parsed.heroes.brother = migrateLegacyHero(parsed.heroes.brother, true);
+            parsed.heroes.sister = migrateLegacyHero(parsed.heroes.sister, false);
             return parsed;
           }
         }
@@ -704,48 +650,12 @@
       return createDefaultData();
     }
 
-    function migrateHeroQuests(hero, isBrother) {
-      if (!hero) return;
-      const defaultHero = createDefaultHero(hero.name || (isBrother ? '哥哥' : '妹妹'), isBrother);
-      const keepStatus = (oldList, newList) => {
-        const map = {};
-        (oldList || []).forEach(q => { if (q && q.id) map[q.id] = q.status; });
-        return newList.map(q => ({ ...q, status: map[q.id] || q.status || 'todo' }));
-      };
-      if (isBrother) {
-        hero.dailyMain = keepStatus(hero.dailyMain, defaultHero.dailyMain);
-      } else {
-        hero.dailyMain = [];
-      }
-      hero.lifeQuests = keepStatus(hero.lifeQuests, defaultHero.lifeQuests);
-      hero.englishQuests = keepStatus(hero.englishQuests, defaultHero.englishQuests);
-    }
-
-    function migrateAllHeroes(data) {
-      if (!data || !data.heroes) return;
-      migrateHeroQuests(data.heroes.brother, true);
-      migrateHeroQuests(data.heroes.sister, false);
-      const sisterOwned = Object.keys(data.heroes.sister?.pets || {});
-      ensureStarterPet(data.heroes.brother, sisterOwned);
-      const brotherOwned = Object.keys(data.heroes.brother?.pets || {});
-      ensureStarterPet(data.heroes.sister, brotherOwned);
-    }
-
-    function getTodayStr() {
-      const d = new Date();
-      return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-    }
-
-    // ==================== 狀態管理 ====================
     let appData = loadData();
     let isParentMode = false;
-    let remainingLockSec = AUTO_LOCK_SECONDS;
-    let autoLockTimer = null;
     let currentSubTab = 'quests';
-    let petPage = 1;
-    let milestoneQueue = [];
+    let bagPage = 1;
+    let editingSideQuestId = null;
 
-    // 本機獨立記憶角色（不隨雲端互跳）
     const savedLocalHero = localStorage.getItem(LOCAL_HERO_KEY);
     if (savedLocalHero === 'brother' || savedLocalHero === 'sister') {
       appData.currentHero = savedLocalHero;
@@ -755,606 +665,556 @@
       return appData.heroes[appData.currentHero];
     }
 
+    function showToast(msg, cls = 'bg-slate-900 text-white') {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = `fixed top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full border-2 border-slate-900 font-black text-xs shadow-lg ${cls}`;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function addLedger(hero, text) {
+      const t = new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' });
+      hero.ledger = hero.ledger || [];
+      hero.ledger.unshift(`[${getDateKey()} ${t}] ${text}`);
+      if (hero.ledger.length > 60) hero.ledger.pop();
+    }
+
     function saveData() {
       appData.updatedAt = Date.now();
       localStorage.setItem(LOCAL_HERO_KEY, appData.currentHero);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-      checkNewMilestones();
-      if (window.__cloudPushState) {
-        window.__cloudPushState(appData);
-      }
+      if (window.__cloudPushState) window.__cloudPushState(appData);
     }
 
-    function showToast(msg, bg = 'bg-slate-900 text-white') {
-      const box = document.getElementById('toast-container');
-      const el = document.createElement('div');
-      el.className = `animate-pop px-4 py-2.5 rounded-2xl border-2 border-[#2c2f36] shadow-[0_3px_0_#2c2f36] text-xs font-black text-center ${bg}`;
-      el.textContent = msg;
-      box.appendChild(el);
-      setTimeout(() => el.remove(), 2600);
+    function checkDailyAutoReset(data) {
+      const today = getDateKey();
+      if (data.lastResetDate === today) return false;
+      data.lastResetDate = today;
+      ['brother', 'sister'].forEach(k => {
+        const h = data.heroes[k];
+        if (!h) return;
+        (h.dailyMain || []).forEach(q => q.status = 'idle');
+        (h.selfCareQuests || []).forEach(q => q.status = 'idle');
+        (h.englishQuests || []).forEach(q => q.status = 'idle');
+      });
+      return true;
     }
 
-    // ==================== 家長模式 ====================
-    function startAutoLockTimer() {
-      stopAutoLockTimer();
-      remainingLockSec = AUTO_LOCK_SECONDS;
-      updateLockTimerText();
-      autoLockTimer = setInterval(() => {
-        remainingLockSec--;
-        updateLockTimerText();
-        if (remainingLockSec <= 0) {
-          lockParentMode();
-          showToast('家長模式已自動上鎖');
-        }
-      }, 1000);
-    }
-
-    function stopAutoLockTimer() {
-      if (autoLockTimer) {
-        clearInterval(autoLockTimer);
-        autoLockTimer = null;
-      }
-    }
-
-    function resetAutoLockTimer() {
-      if (isParentMode) startAutoLockTimer();
-    }
-
-    function updateLockTimerText() {
-      const el = document.getElementById('lock-timer-text');
-      if (el) el.textContent = `${remainingLockSec}s 後自動上鎖`;
-    }
-
-    function toggleParentMode() {
-      if (isParentMode) {
-        lockParentMode();
-        return;
-      }
-      const input = prompt('請輸入家長模式 4 位數 PIN 碼（預設 1234）：');
-      if (input === null) return;
-      if (input === (appData.parentPin || '1234')) {
-        isParentMode = true;
-        startAutoLockTimer();
-        showToast('🔓 家長模式已解鎖', 'bg-amber-300 text-slate-900');
-        render();
-      } else {
-        showToast('❌ PIN 碼錯誤', 'bg-rose-500 text-white');
-      }
-    }
-
-    function lockParentMode() {
-      isParentMode = false;
-      stopAutoLockTimer();
-      render();
-    }
-
-    function changeParentPin() {
-      if (!isParentMode) return;
-      const np = prompt('請輸入新的 4 位數家長 PIN 碼：');
-      if (!np || np.trim().length < 4) {
-        showToast('請輸入至少 4 位數', 'bg-rose-500 text-white');
-        return;
-      }
-      appData.parentPin = np.trim();
-      saveData();
-      showToast('✅ PIN 碼已更新並同步', 'bg-emerald-400 text-slate-900');
-    }
-
-    // ==================== 角色與分頁切換 ====================
     function switchCharacter(heroKey) {
       appData.currentHero = heroKey;
       localStorage.setItem(LOCAL_HERO_KEY, heroKey);
-      petPage = 1;
       render();
     }
 
     function switchSubTab(tab) {
       currentSubTab = tab;
-      ['quests', 'pets', 'achievements', 'shop'].forEach(t => {
-        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
-        document.getElementById(`subtab-${t}`).classList.toggle('active', t === tab);
+      ['quests', 'pets', 'bag', 'ach', 'shop'].forEach(t => {
+        document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`subtab-${t}`).className = `mc-btn px-3 py-2 rounded-xl text-xs font-black whitespace-nowrap ${t === tab ? 'bg-emerald-300' : 'bg-white'}`;
       });
       render();
     }
 
-    function getRankInfo(xp) {
-      let current = RANKS[0];
-      let next = RANKS[1] || current;
-      for (let i = 0; i < RANKS.length; i++) {
-        if (xp >= RANKS[i].minXp) {
-          current = RANKS[i];
-          next = RANKS[i + 1] || current;
-        }
+    function toggleParentMode() {
+      if (isParentMode) {
+        isParentMode = false;
+        showToast('已上鎖家長模式');
+        render();
+        return;
       }
-      const span = Math.max(1, next.minXp - current.minXp);
-      const pct = next === current ? 100 : Math.min(100, Math.round(((xp - current.minXp) / span) * 100));
-      return { current, next, pct };
-    }
-
-    function addLedger(hero, text) {
-      hero.ledger = hero.ledger || [];
-      hero.ledger.unshift({ time: getTodayStr(), text });
-      if (hero.ledger.length > 60) hero.ledger.length = 60;
-    }
-
-    // ==================== 渲染主畫面 ====================
-    function render() {
-      const hero = getHero();
-      const isBrother = appData.currentHero === 'brother';
-      document.body.className = `min-h-screen ${isBrother ? 'theme-brother' : 'theme-sister'}`;
-
-      document.getElementById('tab-avatar-brother').innerHTML = AVATAR_SVGS.brother;
-      document.getElementById('tab-avatar-sister').innerHTML = AVATAR_SVGS.sister;
-      document.getElementById('hero-avatar').innerHTML = isBrother ? AVATAR_SVGS.brother : AVATAR_SVGS.sister;
-
-      document.getElementById('tab-brother').className = `mc-btn text-left p-3 sm:p-4 rounded-2xl transition-all flex items-center gap-3 relative overflow-hidden ${isBrother ? 'bg-gradient-to-r from-emerald-100 via-sky-100 to-yellow-100 ring-2 ring-emerald-500' : 'bg-white/75 opacity-75 hover:opacity-100'}`;
-      document.getElementById('tab-sister').className = `mc-btn text-left p-3 sm:p-4 rounded-2xl transition-all flex items-center gap-3 relative overflow-hidden ${!isBrother ? 'bg-gradient-to-r from-pink-100 via-sky-100 to-purple-100 ring-2 ring-pink-400' : 'bg-white/75 opacity-75 hover:opacity-100'}`;
-      document.getElementById('badge-lock-brother').classList.toggle('hidden', !isBrother);
-      document.getElementById('badge-lock-sister').classList.toggle('hidden', isBrother);
-
-      document.getElementById('parent-banner').classList.toggle('hidden', !isParentMode);
-      document.getElementById('btn-parent-mode').innerHTML = isParentMode ? '🔓 家長已解鎖' : '🔒 家長模式';
-
-      const rank = getRankInfo(hero.xp || 0);
-      document.getElementById('hero-name').textContent = hero.name;
-      document.getElementById('hero-rank-badge').textContent = `Lv.${rank.current.level} ${rank.current.title}`;
-      document.getElementById('hero-streak').textContent = `🔥 連勝 ${hero.streak || 0} 天`;
-      document.getElementById('hero-xp-text').textContent = `XP ${hero.xp || 0}`;
-      document.getElementById('hero-xp-pct').textContent = `${rank.pct}%`;
-      document.getElementById('hero-xp-bar').style.width = `${rank.pct}%`;
-
-      document.getElementById('stat-game-money').textContent = `$${Number((hero.gameMoney || 0).toFixed(1))}`;
-      document.getElementById('stat-drink-coins').textContent = `${hero.drinkCoins || 0} 枚`;
-      document.getElementById('stat-shards').textContent = `${hero.shards || 0}`;
-      document.getElementById('stat-meat').textContent = `${hero.meat || 0}`;
-
-      document.getElementById('nav-pet-count').textContent = `(${countOwnedPets(hero)}/32)`;
-
-      renderQuests(hero, isBrother);
-      renderPets(hero);
-      renderAchievements(hero);
-      renderShop(hero);
-    }
-
-    function renderQuestRow(q, type, extraHtml = '') {
-      const statusBadge = q.status === 'done'
-        ? `<span class="text-[11px] font-black px-2 py-1 rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-400">✅ 已蓋章</span>`
-        : q.status === 'pending'
-          ? `<span class="text-[11px] font-black px-2 py-1 rounded-xl bg-amber-100 text-amber-800 border border-amber-400">⏳ 待檢查</span>`
-          : '';
-
-      const actionBtn = q.status === 'done'
-        ? (isParentMode ? `<button onclick="resetQuest('${type}','${q.id}')" class="text-[11px] font-black px-2 py-1 rounded-xl bg-slate-100 border-2 border-[#2c2f36]">重置</button>` : '')
-        : q.status === 'pending'
-          ? (isParentMode
-              ? `<button onclick="approveQuest('${type}','${q.id}')" class="mc-btn bg-emerald-400 text-slate-900 text-[11px] font-black px-2.5 py-1.5 rounded-xl">✅ 蓋章發獎</button>`
-              : `<button onclick="submitQuest('${type}','${q.id}')" class="mc-btn bg-slate-200 text-slate-700 text-[11px] font-black px-2.5 py-1.5 rounded-xl">取消回報</button>`)
-          : `<button onclick="submitQuest('${type}','${q.id}')" class="mc-btn bg-amber-300 text-slate-900 text-[11px] font-black px-2.5 py-1.5 rounded-xl">回報待檢查</button>`;
-
-      return `<div class="rounded-2xl border-2 border-[#2c2f36] p-3 bg-white flex items-center justify-between gap-2 flex-wrap">
-        <div class="min-w-0 flex-1">
-          <div class="font-black text-sm text-slate-900">${q.title}</div>
-          ${extraHtml}
-        </div>
-        <div class="flex items-center gap-1.5 shrink-0">${statusBadge}${actionBtn}</div>
-      </div>`;
-    }
-
-    function renderQuests(hero, isBrother) {
-      document.getElementById('card-daily-main').classList.toggle('hidden', !isBrother);
-      if (isBrother) {
-        document.getElementById('list-daily-main').innerHTML = (hero.dailyMain || []).map(q =>
-          renderQuestRow(q, 'dailyMain', `<div class="text-[11px] font-bold text-slate-500 mt-0.5">+$${q.gameMoney} 遊戲金 • +${q.shards} 碎片 • +${q.meat} 肉肉</div>`)
-        ).join('');
+      const pin = window.prompt('請輸入家長 PIN 碼：');
+      if (pin === null) return;
+      if (pin === (appData.parentPin || '0906') || pin === '1234') {
+        isParentMode = true;
+        showToast('🔓 家長模式已解鎖！', 'bg-emerald-300 text-slate-900');
+        render();
+      } else {
+        showToast('PIN 碼錯誤', 'bg-rose-500 text-white');
       }
-
-      document.getElementById('list-bonus-quests').innerHTML = (hero.bonusQuests || []).map(q => {
-        const reward = q.units * q.rate;
-        return renderQuestRow(q, 'bonusQuests', `
-          <div class="flex items-center gap-2 mt-1.5 flex-wrap">
-            <span class="text-[11px] font-bold text-sky-800">每 ${q.unit} = +$${q.rate} 遊戲金</span>
-            <div class="flex items-center gap-1 bg-slate-100 rounded-xl border border-slate-300 px-1 py-0.5">
-              <button onclick="adjustBonusUnits('${q.id}', -1)" class="w-6 h-6 font-black text-sm bg-white rounded-lg border border-slate-300">−</button>
-              <span class="text-xs font-black px-2">${q.units} 單位</span>
-              <button onclick="adjustBonusUnits('${q.id}', 1)" class="w-6 h-6 font-black text-sm bg-white rounded-lg border border-slate-300">＋</button>
-            </div>
-            <span class="text-xs font-black text-emerald-700">預估 +$${reward}</span>
-          </div>
-        `);
-      }).join('');
-
-      document.getElementById('list-life-quests').innerHTML = (hero.lifeQuests || []).map(q =>
-        renderQuestRow(q, 'lifeQuests', `<div class="text-[11px] font-bold text-slate-500 mt-0.5">+${q.shards} 碎片 • +${q.meat} 肉肉 • +${q.xp} XP</div>`)
-      ).join('');
-
-      document.getElementById('list-english-quests').innerHTML = (hero.englishQuests || []).map(q =>
-        renderQuestRow(q, 'englishQuests', `<div class="text-[11px] font-bold text-slate-500 mt-0.5">+${q.shards} 碎片 • +${q.meat} 肉肉 • +${q.xp} XP</div>`)
-      ).join('');
-
-      const sqList = hero.sideQuests || [];
-      document.getElementById('list-side-quests').innerHTML = sqList.length === 0
-        ? `<div class="text-xs font-bold text-slate-500 text-center py-3">目前沒有懸賞任務，家長可點擊右上角新增！</div>`
-        : sqList.map(q => {
-            const parts = [];
-            if (q.gameMoney) parts.push(`+$${q.gameMoney} 遊戲金`);
-            if (q.drinkCoins) parts.push(`+${q.drinkCoins} 飲料幣`);
-            if (q.shards) parts.push(`+${q.shards} 碎片`);
-            if (q.meat) parts.push(`+${q.meat} 肉肉`);
-            return renderQuestRow(q, 'sideQuests', `<div class="text-[11px] font-bold text-slate-500 mt-0.5">${parts.join(' • ') || '無獎勵'}</div>`);
-          }).join('');
     }
 
-    function adjustBonusUnits(id, delta) {
+    function grantItemCrystal(hero, sourceText) {
+      hero.itemCrystals = (hero.itemCrystals || 0) + 1;
+      hero.inventory = hero.inventory || [];
+      if (hero.itemCrystals >= 5 && hero.inventory.length < 200) {
+        hero.itemCrystals -= 5;
+        const pick = ITEM_CATALOG[Math.floor(Math.random() * ITEM_CATALOG.length)];
+        hero.inventory.push(pick.id);
+        addLedger(hero, `✨ 5 顆道具結晶合成「${pick.icon} ${pick.name}」！`);
+        showToast(`✨ 結晶滿 5 顆！合成「${pick.icon} ${pick.name}」`, 'bg-purple-200 text-purple-950');
+      } else {
+        addLedger(hero, `🔮 ${sourceText}獲得道具結晶 +1（${hero.itemCrystals}/5）`);
+      }
+    }
+
+    function reportQuest(listName, id) {
       const hero = getHero();
-      const q = hero.bonusQuests.find(x => x.id === id);
-      if (!q || q.status === 'done') return;
+      const q = (hero[listName] || []).find(x => x.id === id);
+      if (!q || q.status === 'approved') return;
+      q.status = 'pending';
+      saveData();
+      render();
+      showToast('已送出，請爸媽檢查蓋章！', 'bg-amber-200 text-slate-900');
+    }
+
+    function adjustExtraUnit(id, delta) {
+      const hero = getHero();
+      const q = (hero.extraQuests || []).find(x => x.id === id);
+      if (!q) return;
       q.units = Math.max(1, (q.units || 1) + delta);
       saveData();
       render();
     }
 
-    function submitQuest(type, id) {
-      const hero = getHero();
-      const q = (hero[type] || []).find(x => x.id === id);
-      if (!q || q.status === 'done') return;
-      q.status = q.status === 'pending' ? 'todo' : 'pending';
-      saveData();
-      showToast(q.status === 'pending' ? '⏳ 已回報待爸媽檢查' : '已取消回報');
-      render();
-    }
-
-    function approveQuest(type, id) {
+    function approveQuest(listName, id) {
       if (!isParentMode) { showToast('請先解鎖家長模式', 'bg-rose-500 text-white'); return; }
-      resetAutoLockTimer();
       const hero = getHero();
-      const q = (hero[type] || []).find(x => x.id === id);
-      if (!q || q.status === 'done') return;
-      q.status = 'done';
+      const q = (hero[listName] || []).find(x => x.id === id);
+      if (!q) return;
 
-      if (type === 'bonusQuests') {
-        const gain = (q.units || 1) * q.rate;
-        hero.gameMoney = Number(((hero.gameMoney || 0) + gain).toFixed(1));
-        hero.xp = (hero.xp || 0) + 10;
-        addLedger(hero, `額外任務「${q.title}」 +$${gain} 遊戲金`);
-        // 蓋章後自動重置為 1 單位並回到可再次回報狀態
-        q.status = 'todo';
-        q.units = 1;
-        showToast(`✅ 蓋章成功！+$${gain} 遊戲金（已重置可再次回報）`, 'bg-emerald-400 text-slate-900');
-      } else {
-        if (q.gameMoney) hero.gameMoney = Number(((hero.gameMoney || 0) + q.gameMoney).toFixed(1));
-        if (q.drinkCoins) hero.drinkCoins = (hero.drinkCoins || 0) + q.drinkCoins;
-        if (q.shards) hero.shards = (hero.shards || 0) + q.shards;
-        if (q.meat) hero.meat = (hero.meat || 0) + q.meat;
+      if (listName === 'dailyMain') {
+        hero.gameMoney = Number((hero.gameMoney + (q.money || 2.5)).toFixed(1));
         hero.xp = (hero.xp || 0) + (q.xp || 10);
-        if (type === 'dailyMain' || type === 'lifeQuests') {
-          hero.streak = (hero.streak || 0) + 1;
-        }
-        addLedger(hero, `完成「${q.title}」發放獎勵`);
-        showToast(`✅ 蓋章成功！獎勵已入帳`, 'bg-emerald-400 text-slate-900');
+        q.status = 'approved';
+        addLedger(hero, `✅ 主線完成：${q.title} (+$${q.money || 2.5})`);
+      } else if (listName === 'extraQuests') {
+        const gain = (q.units || 1) * (q.moneyPerUnit || 1);
+        hero.gameMoney = Number((hero.gameMoney + gain).toFixed(1));
+        hero.xp = (hero.xp || 0) + 10;
+        grantItemCrystal(hero, `額外任務(${q.title})`);
+        addLedger(hero, `✅ 額外任務：${q.title} (+$${gain})`);
+        q.units = 1;
+        q.status = 'idle';
+      } else if (listName === 'selfCareQuests' || listName === 'englishQuests') {
+        hero.shards = (hero.shards || 0) + (q.shards || 1);
+        hero.meat = (hero.meat || 0) + (q.meat || 1);
+        hero.xp = (hero.xp || 0) + (q.xp || 10);
+        grantItemCrystal(hero, q.title);
+        q.status = 'approved';
+        addLedger(hero, `✅ 完成：${q.title} (+${q.shards}碎片 / +${q.meat}肉肉)`);
+      } else if (listName === 'sideQuests') {
+        hero.gameMoney = Number((hero.gameMoney + (q.money || 0)).toFixed(1));
+        hero.drinkCoins = (hero.drinkCoins || 0) + (q.drink || 0);
+        hero.shards = (hero.shards || 0) + (q.shards || 0);
+        hero.meat = (hero.meat || 0) + (q.meat || 0);
+        grantItemCrystal(hero, `懸賞(${q.title})`);
+        q.status = 'approved';
+        addLedger(hero, `🎯 懸賞完成：${q.title}`);
       }
       saveData();
       render();
+      showToast('蓋章發獎成功！', 'bg-emerald-300 text-slate-900');
     }
 
-    function resetQuest(type, id) {
-      if (!isParentMode) return;
-      resetAutoLockTimer();
-      const q = (getHero()[type] || []).find(x => x.id === id);
-      if (!q) return;
-      q.status = 'todo';
-      saveData();
-      render();
+    function openSideQuestModal(id = null) {
+      editingSideQuestId = id;
+      const hero = getHero();
+      const q = id ? (hero.sideQuests || []).find(x => x.id === id) : null;
+      document.getElementById('sq-modal-title').textContent = q ? '✏️ 修改限時懸賞任務' : '🎯 新增限時懸賞任務';
+      document.getElementById('sq-title').value = q ? q.title : '';
+      document.getElementById('sq-money').value = q ? (q.money || 0) : 0;
+      document.getElementById('sq-drink').value = q ? (q.drink || 0) : 0;
+      document.getElementById('sq-shards').value = q ? (q.shards || 0) : 2;
+      document.getElementById('sq-meat').value = q ? (q.meat || 0) : 1;
+      document.getElementById('sidequest-modal').classList.remove('hidden');
     }
 
-    function openAddSideQuestModal() {
-      if (!isParentMode) { showToast('請先解鎖家長模式才能新增懸賞', 'bg-rose-500 text-white'); return; }
-      document.getElementById('modal-sidequest').classList.remove('hidden');
-    }
-    function closeSideQuestModal() {
-      document.getElementById('modal-sidequest').classList.add('hidden');
-    }
-    function confirmAddSideQuest() {
+    function saveSideQuest() {
       const title = document.getElementById('sq-title').value.trim();
-      const gameMoney = Math.max(0, Number(document.getElementById('sq-money').value) || 0);
-      const drinkCoins = Math.max(0, Number(document.getElementById('sq-drink').value) || 0);
-      const shards = Math.max(0, Number(document.getElementById('sq-shards').value) || 0);
-      const meat = Math.max(0, Number(document.getElementById('sq-meat').value) || 0);
-      if (!title) { showToast('請輸入任務名稱', 'bg-rose-500 text-white'); return; }
-      getHero().sideQuests.push({ id: 'sq_' + Date.now(), title, gameMoney, drinkCoins, shards, meat, xp: 15, status: 'todo' });
-      document.getElementById('sq-title').value = '';
-      document.getElementById('sq-money').value = '0';
-      document.getElementById('sq-drink').value = '0';
-      closeSideQuestModal();
+      if (!title) return;
+      const hero = getHero();
+      hero.sideQuests = hero.sideQuests || [];
+      const payload = {
+        id: editingSideQuestId || 'sq_' + Date.now(),
+        title,
+        money: Number(document.getElementById('sq-money').value) || 0,
+        drink: Number(document.getElementById('sq-drink').value) || 0,
+        shards: Number(document.getElementById('sq-shards').value) || 0,
+        meat: Number(document.getElementById('sq-meat').value) || 0,
+        status: 'idle'
+      };
+      if (editingSideQuestId) {
+        const idx = hero.sideQuests.findIndex(x => x.id === editingSideQuestId);
+        if (idx >= 0) hero.sideQuests[idx] = { ...hero.sideQuests[idx], ...payload };
+      } else {
+        hero.sideQuests.push(payload);
+      }
+      document.getElementById('sidequest-modal').classList.add('hidden');
       saveData();
       render();
     }
 
-    // ==================== 電子寵物與轉蛋 ====================
-    function countOwnedPets(hero) {
-      return Object.keys(hero.pets || {}).length;
-    }
-    function hasPetLevel(hero, lv) {
-      return Object.values(hero.pets || {}).some(p => p.level >= lv);
+    function deleteSideQuest(id) {
+      if (!isParentMode) return;
+      const hero = getHero();
+      hero.sideQuests = (hero.sideQuests || []).filter(x => x.id !== id);
+      saveData();
+      render();
     }
 
-    function rollRarity() {
+    function pickRandomPetByRarity() {
       const r = Math.random() * 100;
       let acc = 0;
-      for (const [key, val] of Object.entries(RARITIES)) {
-        acc += val.weight;
-        if (r <= acc) return key;
+      let chosen = 'common';
+      for (const [key, meta] of Object.entries(RARITY_META)) {
+        acc += meta.weight;
+        if (r <= acc) { chosen = key; break; }
       }
-      return 'common';
+      const pool = PET_CATALOG.filter(p => p.rarity === chosen);
+      return pool[Math.floor(Math.random() * pool.length)] || PET_CATALOG[0];
     }
 
     function pullGacha(times) {
-      const hero = getHero();
       const cost = times === 10 ? 9 : 1;
+      const hero = getHero();
       if ((hero.shards || 0) < cost) {
-        showToast(`碎片不足！需要 ${cost} 碎片`, 'bg-rose-500 text-white');
+        showToast(`寶物碎片不足！需要 ${cost} 個`, 'bg-rose-400 text-white');
         return;
       }
       hero.shards -= cost;
-      hero.gachaCount = (hero.gachaCount || 0) + times;
-      hero.petShards = hero.petShards || {};
-      const results = [];
-
-      for (let i = 0; i < times; i++) {
-        const rarity = rollRarity();
-        const pool = PET_CATALOG.filter(p => p.rarity === rarity);
-        const pick = pool[Math.floor(Math.random() * pool.length)] || PET_CATALOG[0];
-        hero.petShards[pick.id] = (hero.petShards[pick.id] || 0) + 1;
-        results.push(pick);
-      }
-
-      addLedger(hero, `轉蛋 ${times} 抽（消耗 ${cost} 碎片）`);
-      saveData();
-
-      const box = document.getElementById('gacha-result-box');
-      box.classList.remove('hidden');
-      box.innerHTML = `<div class="text-xs font-black text-slate-700 mb-2">🎉 抽卡結果（已存入倉庫）：</div>
-        <div class="flex flex-wrap gap-1.5">
-          ${results.map(p => `<span class="text-xs font-black px-2 py-1 rounded-xl border-2 ${RARITIES[p.rarity].cls}">${p.emoji[0]} ${p.name} 碎片+1</span>`).join('')}
-        </div>`;
-      render();
-    }
-
-    function summonPet(petId) {
-      const hero = getHero();
-      hero.petShards = hero.petShards || {};
       hero.pets = hero.pets || {};
-      if ((hero.petShards[petId] || 0) < 10) return;
-      hero.petShards[petId] -= 10;
-      hero.pets[petId] = { level: 1, xp: 0, affection: 1 };
-      const pet = PET_CATALOG.find(p => p.id === petId);
-      addLedger(hero, `成功召喚電子寵物「${pet.name}」！`);
+      hero.stats = hero.stats || { gachaCount: 0, feedCount: 0 };
+      hero.stats.gachaCount = (hero.stats.gachaCount || 0) + times;
+      const pulled = [];
+      for (let i = 0; i < times; i++) {
+        const p = pickRandomPetByRarity();
+        if (!hero.pets[p.id]) hero.pets[p.id] = { shards: 0, owned: false, level: 1, xp: 0 };
+        hero.pets[p.id].shards += 1;
+        if (hero.pets[p.id].shards >= 10 && !hero.pets[p.id].owned) {
+          hero.pets[p.id].owned = true;
+          addLedger(hero, `🎉 集滿 10 碎片成功召喚「${p.icon} ${p.name}」！`);
+        }
+        pulled.push(p);
+      }
+      addLedger(hero, `🎰 轉蛋 ${times} 抽（消耗 ${cost} 碎片）`);
       saveData();
-      showToast(`🎊 成功召喚 ${pet.name}！`, 'bg-emerald-400 text-slate-900');
       render();
+
+      const modal = document.getElementById('gacha-modal');
+      const title = document.getElementById('gacha-stage-title');
+      const emoji = document.getElementById('gacha-emoji');
+      const resBox = document.getElementById('gacha-results');
+      const closeBtn = document.getElementById('gacha-close-btn');
+
+      modal.classList.remove('hidden');
+      title.textContent = '🎰 轉蛋機喀啦喀啦轉動中...';
+      emoji.textContent = '🔮';
+      emoji.className = 'text-7xl inline-block animate-gacha-shake';
+      resBox.classList.add('hidden');
+      closeBtn.classList.add('hidden');
+
+      setTimeout(() => {
+        title.textContent = `💥 扭蛋爆開啦！獲得 ${times} 個碎片`;
+        emoji.textContent = '✨';
+        emoji.className = 'text-6xl inline-block animate-burst';
+        resBox.innerHTML = pulled.map(p => `
+          <div class="p-2 rounded-xl border-2 rarity-${p.rarity} flex items-center gap-2">
+            <span class="text-2xl">${p.icon}</span>
+            <div class="min-w-0">
+              <div class="text-xs font-black truncate">${p.name}</div>
+              <div class="text-[10px] font-bold opacity-80">${RARITY_META[p.rarity].label} • 碎片 +1</div>
+            </div>
+          </div>
+        `).join('');
+        resBox.classList.remove('hidden');
+        closeBtn.classList.remove('hidden');
+      }, 900);
     }
 
     function feedPet(petId) {
       const hero = getHero();
-      if ((hero.meat || 0) < 1) {
-        showToast('肉肉飼料不足！去完成任務賺肉肉吧', 'bg-rose-500 text-white');
-        return;
-      }
-      const pState = hero.pets[petId];
-      if (!pState) return;
+      if ((hero.meat || 0) < 1) { showToast('肉肉飼料不足！', 'bg-rose-400 text-white'); return; }
+      const st = hero.pets[petId];
+      if (!st || !st.owned) return;
       hero.meat -= 1;
-      hero.feedCount = (hero.feedCount || 0) + 1;
-      pState.xp += 10;
-      const needed = pState.level * 10;
-      let evolved = false;
-      if (pState.xp >= needed) {
-        pState.xp -= needed;
-        pState.level += 1;
-        if (pState.level === 5 || pState.level === 10) evolved = true;
+      hero.stats = hero.stats || { gachaCount: 0, feedCount: 0 };
+      hero.stats.feedCount = (hero.stats.feedCount || 0) + 1;
+      st.xp = (st.xp || 0) + 1;
+      if (st.xp >= 3) {
+        st.xp = 0;
+        st.level = (st.level || 1) + 1;
+        const p = PET_CATALOG.find(x => x.id === petId);
+        addLedger(hero, `⬆️ ${p.name} 升到 Lv.${st.level}！`);
+        showToast(`${p.name} 升到 Lv.${st.level}！`, 'bg-amber-200 text-slate-900');
       }
-      const pet = PET_CATALOG.find(p => p.id === petId);
       saveData();
-      showToast(evolved ? `✨ ${pet.name} 進化到 Lv.${pState.level} 了！` : `🍖 餵食成功！Lv.${pState.level}`, 'bg-amber-300 text-slate-900');
+      render();
+    }
+    function petInteract(el, isOwned) {
+      if (!isOwned) return;
+      const hero = getHero();
+      const fx = hero.equippedFxId ? ITEM_CATALOG.find(i => i.id === hero.equippedFxId) : null;
+      const iconEl = el.querySelector('.pet-main-icon');
+      if (iconEl) {
+        iconEl.classList.remove('pet-bounce');
+        void iconEl.offsetWidth;
+        iconEl.classList.add('pet-bounce');
+      }
+      const span = document.createElement('span');
+      span.className = 'heart-fx';
+      span.textContent = fx ? fx.icon : '💖';
+      el.appendChild(span);
+      setTimeout(() => span.remove(), 750);
+    }
+
+    function changeBagPage(delta) {
+      bagPage = Math.max(1, Math.min(10, bagPage + delta));
       render();
     }
 
-    function petInteract(el, petId) {
-      const h = document.createElement('span');
-      h.className = 'heart-fx';
-      h.textContent = '💖';
-      el.appendChild(h);
-      setTimeout(() => h.remove(), 750);
-    }
-
-    function changePetPage(delta) {
-      petPage = Math.max(1, Math.min(200, petPage + delta));
-      renderPets(getHero());
-    }
-
-    function renderPets(hero) {
-      document.getElementById('pet-page-indicator').textContent = `第 ${petPage} / 200 頁`;
-      const grid = document.getElementById('pet-grid');
-      const start = (petPage - 1) * 16;
-      let html = '';
-
-      for (let i = 0; i < 16; i++) {
-        const idx = start + i;
-        const p = PET_CATALOG[idx];
-        if (!p) {
-          html += `<div class="rounded-2xl border-2 border-dashed border-slate-200 p-3 min-h-[120px] flex flex-col items-center justify-center text-slate-300">
-            <span class="text-xl">◻️</span>
-            <span class="text-[10px] font-bold mt-1">空槽位 #${idx + 1}</span>
-          </div>`;
-          continue;
-        }
-        const rar = RARITIES[p.rarity];
-        const owned = hero.pets && hero.pets[p.id];
-        const shardCount = (hero.petShards && hero.petShards[p.id]) || 0;
-
-        if (owned) {
-          const stage = owned.level >= 10 ? 2 : owned.level >= 5 ? 1 : 0;
-          const pct = Math.min(100, Math.round((owned.xp / (owned.level * 10)) * 100));
-          html += `<div class="relative rounded-2xl border-2 p-2.5 flex flex-col items-center text-center ${rar.cls}">
-            <span class="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-white/80 border border-current">${rar.label} • Lv.${owned.level}</span>
-            <div onclick="petInteract(this, '${p.id}')" class="relative cursor-pointer text-4xl my-1.5 select-none active:scale-125 transition-transform">${p.emoji[stage]}</div>
-            <div class="font-black text-xs text-slate-900">${p.forms[stage]}</div>
-            <div class="w-full h-2 bg-white rounded-full border border-[#2c2f36] overflow-hidden mt-1.5">
-              <div class="h-full bg-rose-400" style="width:${pct}%"></div>
-            </div>
-            <button onclick="feedPet('${p.id}')" class="mc-btn w-full mt-2 bg-white text-[11px] font-black py-1 rounded-xl">🍖 餵肉肉</button>
-          </div>`;
-        } else {
-          html += `<div class="rounded-2xl border-2 p-2.5 flex flex-col items-center text-center opacity-85 ${rar.cls}">
-            <span class="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-white/70 border border-current">${rar.label}</span>
-            <div class="text-3xl my-1.5 grayscale">${p.emoji[0]}</div>
-            <div class="font-black text-xs text-slate-800">${p.name}</div>
-            <div class="text-[11px] font-bold text-slate-600 mt-0.5">碎片 ${shardCount} / 10</div>
-            ${shardCount >= 10
-              ? `<button onclick="summonPet('${p.id}')" class="mc-btn w-full mt-2 bg-emerald-400 text-slate-900 text-[11px] font-black py-1 rounded-xl">✨ 合成召喚</button>`
-              : `<div class="w-full mt-2 text-[10px] font-bold text-slate-500 py-1 bg-white/50 rounded-xl">尚未召喚</div>`}
-          </div>`;
-        }
-      }
-      grid.innerHTML = html;
-    }
-
-    // ==================== 成就與里程碑動畫 ====================
-    function checkNewMilestones() {
+    function clickBagSlot(index) {
       const hero = getHero();
-      hero.unlockedAchievements = hero.unlockedAchievements || [];
-      ACHIEVEMENTS.forEach(a => {
-        if (!hero.unlockedAchievements.includes(a.id) && a.check(hero)) {
-          hero.unlockedAchievements.push(a.id);
-          addLedger(hero, `🏅 解鎖成就「${a.title}」`);
-          milestoneQueue.push(a);
-        }
-      });
-      showNextMilestone();
-    }
-
-    function showNextMilestone() {
-      const modal = document.getElementById('modal-milestone');
-      if (!modal.classList.contains('hidden') || milestoneQueue.length === 0) return;
-      const a = milestoneQueue.shift();
-      document.getElementById('ms-icon').textContent = a.icon;
-      document.getElementById('ms-title').textContent = a.title;
-      document.getElementById('ms-desc').textContent = a.desc;
-      document.getElementById('ms-rarity').textContent = RARITIES[a.rarity].label;
-      modal.classList.remove('hidden');
-    }
-
-    function closeMilestoneModal() {
-      document.getElementById('modal-milestone').classList.add('hidden');
-      setTimeout(showNextMilestone, 250);
-    }
-
-    function renderAchievements(hero) {
-      const unlocked = hero.unlockedAchievements || [];
-      document.getElementById('ach-summary-badge').textContent = `已解鎖 ${unlocked.length} / ${ACHIEVEMENTS.length}`;
-      const cats = [...new Set(ACHIEVEMENTS.map(a => a.cat))];
-      document.getElementById('achievements-container').innerHTML = cats.map(cat => {
-        const list = ACHIEVEMENTS.filter(a => a.cat === cat);
-        return `<div>
-          <h4 class="font-black text-sm text-slate-800 mb-2">📌 ${cat}</h4>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            ${list.map(a => {
-              const ok = unlocked.includes(a.id);
-              const r = RARITIES[a.rarity];
-              return `<div class="rounded-2xl border-2 p-2.5 flex items-center gap-2.5 ${ok ? r.cls : 'border-slate-200 bg-slate-50 opacity-60'}">
-                <span class="text-2xl">${a.icon}</span>
-                <div class="min-w-0">
-                  <div class="font-black text-xs text-slate-900 truncate">${a.title}</div>
-                  <div class="text-[10px] font-bold text-slate-600">${a.desc}</div>
-                  <span class="inline-block mt-1 text-[9px] font-black px-1.5 py-0.5 rounded-full bg-white/80 border border-current">${r.label} ${ok ? '✓' : ''}</span>
-                </div>
-              </div>`;
-            }).join('')}
-          </div>
-        </div>`;
-      }).join('');
-    }
-
-    // ==================== 商店與存摺 ====================
-    function redeemReward(currency, amount, label) {
-      if (!isParentMode) { showToast('請先解鎖家長模式', 'bg-rose-500 text-white'); return; }
-      resetAutoLockTimer();
-      const hero = getHero();
-      if ((hero[currency] || 0) < amount) {
-        showToast('餘額不足', 'bg-rose-500 text-white');
-        return;
+      const id = (hero.inventory || [])[index];
+      if (!id) return;
+      const item = ITEM_CATALOG.find(i => i.id === id);
+      if (!item) return;
+      const action = window.prompt(`道具「${item.icon} ${item.name}」\n輸入 1：裝備／使用\n輸入 2：丟棄`, '1');
+      if (action === '1') {
+        if (item.type === 'acc') hero.equippedAccId = item.id;
+        else if (item.type === 'fx') hero.equippedFxId = item.id;
+        else { hero.meat += 1; hero.inventory.splice(index, 1); }
+        showToast(`已裝備／使用「${item.icon} ${item.name}」`);
+      } else if (action === '2') {
+        hero.inventory.splice(index, 1);
+        showToast(`已丟棄「${item.name}」`);
       }
-      hero[currency] -= amount;
-      addLedger(hero, `${label}（扣除 ${amount}）`);
       saveData();
-      showToast(`✅ 已${label}`, 'bg-emerald-400 text-slate-900');
       render();
     }
 
-    function redeemCustomGameMoney() {
+    function redeemDrink(cost, label) {
       if (!isParentMode) { showToast('請先解鎖家長模式', 'bg-rose-500 text-white'); return; }
-      const val = Number(prompt('請輸入要扣除的遊戲金金額：', '10'));
-      if (!val || val <= 0) return;
-      redeemReward('gameMoney', val, `兌換遊戲/模組 $${val}`);
-    }
-
-    function parentGrant(currency, amount, label) {
-      if (!isParentMode) { showToast('請先解鎖家長模式', 'bg-rose-500 text-white'); return; }
-      resetAutoLockTimer();
       const hero = getHero();
-      hero[currency] = Number(((hero[currency] || 0) + amount).toFixed(1));
-      addLedger(hero, `${label}（+${amount}）`);
+      if ((hero.drinkCoins || 0) < cost) { showToast('飲料幣不足！', 'bg-rose-400 text-white'); return; }
+      hero.drinkCoins -= cost;
+      addLedger(hero, `🥤 兌換「${label}」（-${cost} 飲料幣）`);
       saveData();
-      showToast(`✅ ${label}`, 'bg-emerald-400 text-slate-900');
       render();
     }
 
-    function parentGrantCustom(currency, labelName) {
+    function redeemCustomMoney() {
       if (!isParentMode) { showToast('請先解鎖家長模式', 'bg-rose-500 text-white'); return; }
-      const val = Number(prompt(`請輸入要加發的${labelName}數量：`, '10'));
-      if (!val || val <= 0) return;
-      parentGrant(currency, val, `家長手動加發${labelName}`);
+      const n = Number(window.prompt('請輸入要扣除的遊戲金 ($)：'));
+      if (!n || n <= 0) return;
+      const hero = getHero();
+      if ((hero.gameMoney || 0) < n) { showToast('遊戲金不足！', 'bg-rose-400 text-white'); return; }
+      hero.gameMoney = Number((hero.gameMoney - n).toFixed(1));
+      addLedger(hero, `🎮 兌換遊戲/模組（-$${n}）`);
+      saveData();
+      render();
     }
 
-    function renderShop(hero) {
-      const box = document.getElementById('ledger-list');
-      if (!box) return;
-      const list = hero.ledger || [];
-      box.innerHTML = list.length === 0
-        ? `<div class="text-xs font-bold text-slate-400 text-center py-4">目前還沒有存摺紀錄</div>`
-        : list.map(item => `
-            <div class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 flex items-center justify-between gap-2 text-xs">
-              <span class="font-bold text-slate-800">${item.text}</span>
-              <span class="text-[11px] font-bold text-slate-400 shrink-0">${item.time}</span>
-            </div>
-          `).join('');
+    function parentGrantCustom(field, label, icon) {
+      if (!isParentMode) { showToast('請先解鎖家長模式', 'bg-rose-500 text-white'); return; }
+      const n = Number(window.prompt(`請輸入要加發的${label}數量：`));
+      if (!n || n <= 0) return;
+      const hero = getHero();
+      hero[field] = Number(((hero[field] || 0) + n).toFixed(1));
+      addLedger(hero, `${icon} 家長手動加發 ${label} +${n}`);
+      saveData();
+      render();
     }
 
-    // ==================== 存檔對帳單 ====================
-    function openBackupModal() {
-      const b = appData.heroes.brother;
-      const s = appData.heroes.sister;
-      const txt = [
-        `【兄妹每日公會對帳單】(${getTodayStr()})`,
-        `哥哥：遊戲金 $${b.gameMoney} / 飲料幣 ${b.drinkCoins} / 碎片 ${b.shards} / 肉肉 ${b.meat} / 寵物 ${countOwnedPets(b)}隻`,
-        `妹妹：遊戲金 $${s.gameMoney} / 飲料幣 ${s.drinkCoins} / 碎片 ${s.shards} / 肉肉 ${s.meat} / 寵物 ${countOwnedPets(s)}隻`
-      ].join('\n');
-      document.getElementById('backup-textarea').value = txt;
-      document.getElementById('modal-backup').classList.remove('hidden');
+    function parentGrantCustomCrystals() {
+      if (!isParentMode) { showToast('請先解鎖家長模式', 'bg-rose-500 text-white'); return; }
+      const n = parseInt(window.prompt('請輸入要贈送的道具結晶數量（每滿 5 顆自動合成 1 個道具）：'), 10);
+      if (!n || n <= 0) return;
+      const hero = getHero();
+      for (let i = 0; i < n; i++) grantItemCrystal(hero, '家長贈送');
+      saveData();
+      render();
     }
-    function closeBackupModal() {
-      document.getElementById('modal-backup').classList.add('hidden');
+
+    function openTransferModal() {
+      const h = getHero();
+      document.getElementById('transfer-text').value =
+        `【${appData.currentHero === 'brother' ? '哥哥' : '妹妹'}公會對帳單】\n` +
+        `日期：${getDateKey()}\n` +
+        `遊戲金：$${h.gameMoney || 0}\n飲料幣：${h.drinkCoins || 0} 枚\n` +
+        `寶物碎片：${h.shards || 0}\n肉肉飼料：${h.meat || 0}\n道具結晶：${h.itemCrystals || 0}/5\nXP：${h.xp || 0}`;
+      document.getElementById('transfer-modal').classList.remove('hidden');
     }
-    function copySummaryText() {
-      const el = document.getElementById('backup-textarea');
+
+    function copyTransferText() {
+      const el = document.getElementById('transfer-text');
       el.select();
       document.execCommand('copy');
-      showToast('📋 已複製文字對帳單！', 'bg-emerald-400 text-slate-900');
+      showToast('已複製對帳單！');
     }
 
-    // 首次渲染
-    render();
+    function renderQuestCard(q, listName, rewardHtml) {
+      const isPending = q.status === 'pending';
+      const isDone = q.status === 'approved';
+      const bg = isDone ? 'bg-emerald-50 border-emerald-500' : isPending ? 'bg-amber-50 border-amber-500' : 'bg-white border-slate-300';
+      let btn = '';
+      if (isDone) btn = `<span class="text-[11px] font-black text-emerald-700">✅ 已蓋章</span>`;
+      else if (isPending) btn = isParentMode
+        ? `<button onclick="approveQuest('${listName}','${q.id}')" class="mc-btn bg-emerald-300 px-2.5 py-1 rounded-lg text-[11px] font-black">✅ 蓋章</button>`
+        : `<span class="text-[11px] font-black text-amber-700">⏳ 待爸媽檢查</span>`;
+      else btn = `<button onclick="reportQuest('${listName}','${q.id}')" class="mc-btn bg-slate-100 px-2.5 py-1 rounded-lg text-[11px] font-black">回報</button>`;
+
+      return `
+        <div class="rounded-xl border-2 p-2.5 flex items-center justify-between gap-2 ${bg}">
+          <div class="min-w-0">
+            <div class="font-black text-xs sm:text-sm">${q.title}</div>
+            ${rewardHtml}
+          </div>
+          <div class="shrink-0 flex items-center gap-1.5">
+            ${btn}
+            ${listName === 'sideQuests' && isParentMode ? `
+              <button onclick="openSideQuestModal('${q.id}')" class="mc-btn bg-sky-200 px-1.5 py-1 rounded text-[10px] font-black">✏️</button>
+              <button onclick="deleteSideQuest('${q.id}')" class="mc-btn bg-rose-200 px-1.5 py-1 rounded text-[10px] font-black">🗑️</button>
+            ` : ''}
+          </div>
+        </div>`;
+    }
+
+    function render() {
+      const isBrother = appData.currentHero === 'brother';
+      const hero = getHero();
+
+      document.getElementById('tab-brother').className = `mc-btn text-left p-3 rounded-2xl flex items-center gap-3 ${isBrother ? 'bg-gradient-to-r from-emerald-100 via-sky-100 to-yellow-100 ring-2 ring-emerald-500' : 'bg-white/75 opacity-75'}`;
+      document.getElementById('tab-sister').className = `mc-btn text-left p-3 rounded-2xl flex items-center gap-3 ${!isBrother ? 'bg-gradient-to-r from-pink-100 via-sky-100 to-purple-100 ring-2 ring-pink-400' : 'bg-white/75 opacity-75'}`;
+      document.getElementById('badge-lock-brother').classList.toggle('hidden', !isBrother);
+      document.getElementById('badge-lock-sister').classList.toggle('hidden', isBrother);
+
+      const pBtn = document.getElementById('parent-mode-btn');
+      pBtn.textContent = isParentMode ? '🔓 家長模式（已解鎖）' : '🔒 家長模式';
+      pBtn.className = `mc-btn px-3 py-1.5 rounded-xl text-xs font-black ${isParentMode ? 'bg-emerald-300' : 'bg-amber-300'}`;
+      document.querySelectorAll('.parent-only').forEach(el => el.classList.toggle('hidden', !isParentMode));
+
+      document.getElementById('stat-money').textContent = hero.gameMoney || 0;
+      document.getElementById('stat-drink').textContent = hero.drinkCoins || 0;
+      document.getElementById('stat-shards').textContent = hero.shards || 0;
+      document.getElementById('stat-meat').textContent = hero.meat || 0;
+      document.getElementById('stat-xp').textContent = hero.xp || 0;
+      document.getElementById('stat-rank').textContent = `Lv.${Math.floor((hero.xp || 0) / 50) + 1}`;
+
+      document.getElementById('section-daily-main').classList.toggle('hidden', !isBrother);
+      document.getElementById('list-daily-main').innerHTML = (hero.dailyMain || []).map(q =>
+        renderQuestCard(q, 'dailyMain', `<div class="text-[11px] font-bold text-sky-700 mt-0.5">💎 +${q.money ?? 2.5} 遊戲金 • +${q.xp ?? 10} XP</div>`)
+      ).join('');
+
+      document.getElementById('list-extra-quests').innerHTML = (hero.extraQuests || []).map(q => {
+        const total = (q.units || 1) * (q.unitStep || 1);
+        const gain = (q.units || 1) * (q.moneyPerUnit || 1);
+        return `
+          <div class="rounded-xl border-2 border-slate-300 bg-white p-2.5 space-y-2">
+            <div class="font-black text-xs sm:text-sm">${q.title}</div>
+            <div class="flex items-center justify-between gap-2">
+              <button onclick="adjustExtraUnit('${q.id}',-1)" class="mc-btn w-7 h-7 rounded-lg bg-slate-100 font-black">−</button>
+              <div class="text-center leading-tight">
+                <div class="font-black text-xs">${total} ${q.unitLabel}</div>
+                <div class="text-[10px] font-bold text-amber-700">+$${gain} 遊戲金</div>
+              </div>
+              <button onclick="adjustExtraUnit('${q.id}',1)" class="mc-btn w-7 h-7 rounded-lg bg-amber-200 font-black">＋</button>
+            </div>
+            ${q.status === 'pending'
+              ? (isParentMode ? `<button onclick="approveQuest('extraQuests','${q.id}')" class="mc-btn w-full bg-emerald-300 py-1 rounded-lg text-[11px] font-black">✅ 蓋章入帳</button>` : `<div class="text-center text-[11px] font-black text-amber-700">⏳ 待爸媽檢查</div>`)
+              : `<button onclick="reportQuest('extraQuests','${q.id}')" class="mc-btn w-full bg-amber-100 py-1 rounded-lg text-[11px] font-black">回報完成</button>`}
+          </div>`;
+      }).join('');
+
+      document.getElementById('list-selfcare-quests').innerHTML = (hero.selfCareQuests || []).map(q =>
+        renderQuestCard(q, 'selfCareQuests', `<div class="text-[11px] font-bold text-emerald-700 mt-0.5">🧩 +${q.shards} 碎片 • 🍖 +${q.meat} 肉肉 • 🔮 +1 結晶</div>`)
+      ).join('');
+
+      document.getElementById('list-english-quests').innerHTML = (hero.englishQuests || []).map(q =>
+        renderQuestCard(q, 'englishQuests', `<div class="text-[11px] font-bold text-purple-700 mt-0.5">🛡️ +${q.shards} 高階碎片 • 🍖 +${q.meat} 肉肉 • 🔮 +1 結晶 • +${q.xp} XP</div>`)
+      ).join('');
+
+      document.getElementById('list-side-quests').innerHTML = (hero.sideQuests || []).length
+        ? hero.sideQuests.map(q => renderQuestCard(q, 'sideQuests', `<div class="text-[11px] font-bold text-orange-700 mt-0.5">💎$${q.money || 0} • 🧋${q.drink || 0} • 🧩${q.shards || 0} • 🍖${q.meat || 0}</div>`)).join('')
+        : `<div class="text-xs font-bold text-slate-400">目前沒有懸賞任務</div>`;
+
+      const ownedPets = Object.values(hero.pets || {}).filter(p => p.owned).length;
+      document.getElementById('pet-count-tab').textContent = ownedPets;
+      document.getElementById('bag-count-tab').textContent = (hero.inventory || []).length;
+
+      const acc = hero.equippedAccId ? ITEM_CATALOG.find(i => i.id === hero.equippedAccId) : null;
+      const fx = hero.equippedFxId ? ITEM_CATALOG.find(i => i.id === hero.equippedFxId) : null;
+      const auraClass = fx ? ({
+        it_star: 'fx-aura-star',
+        it_heart: 'fx-aura-heart',
+        it_bolt: 'fx-aura-bolt',
+        it_sakura: 'fx-aura-sakura',
+        it_fire: 'fx-aura-fire'
+      }[fx.id] || '') : '';
+      document.getElementById('pet-grid').innerHTML = PET_CATALOG.map(p => {
+        const st = (hero.pets || {})[p.id] || { shards: 0, owned: false, level: 1, xp: 0 };
+        const dispName = st.level >= 10 ? p.evo3 : st.level >= 5 ? p.evo2 : p.name;
+        const dispIcon = st.level >= 10 ? p.icon3 : st.level >= 5 ? p.icon2 : p.icon;
+        return `
+          <div class="rounded-2xl border-2 rarity-${p.rarity} p-3 relative ${st.owned ? `shadow-sm ${auraClass}` : 'opacity-70'}">
+            <div class="flex items-center justify-between text-[10px] font-black mb-1">
+              <span class="px-1.5 py-0.5 rounded-full bg-white/80 border border-current">${RARITY_META[p.rarity].label}${st.owned ? ` · Lv.${st.level}` : ''}</span>
+              ${st.owned && fx ? `<span class="text-xs">${fx.icon}</span>` : ''}
+            </div>
+            <div ${st.owned ? `onclick="petInteract(this, true)"` : ''} class="relative text-center py-2 ${st.owned ? 'cursor-pointer' : 'cursor-default'} select-none">
+              <div class="relative inline-block">
+                ${st.owned && acc ? `<span class="absolute -top-4 left-1/2 -translate-x-1/2 text-2xl drop-shadow pointer-events-none">${acc.icon}</span>` : ''}
+                <div class="pet-main-icon text-4xl inline-block transition-transform ${st.owned ? '' : 'grayscale opacity-60'}">${dispIcon}</div>
+              </div>
+              <div class="font-black text-xs sm:text-sm mt-1 truncate">${dispName}</div>
+              <div class="text-[10px] font-bold opacity-80">${st.owned ? '點擊摸摸頭' : `碎片 ${st.shards} / 10`}</div>
+            </div>
+            ${st.owned ? `<button onclick="feedPet('${p.id}')" class="mc-btn w-full mt-1.5 bg-rose-200 text-slate-900 py-1 rounded-xl text-[11px] font-black">🍖 餵肉肉 (${st.xp}/3)</button>` : ''}
+          </div>`;
+      }).join('');
+
+      document.getElementById('bag-page-label').textContent = `第 ${bagPage} / 10 頁`;
+      document.getElementById('bag-equipped-banner').innerHTML =
+        `<span>配件：${acc ? `${acc.icon} ${acc.name}` : '無'}</span>` +
+        `<span>點擊特效：${fx ? `${fx.icon} ${fx.name}` : '預設 💖'}</span>` +
+        `<span class="text-purple-700">🔮 道具結晶：${hero.itemCrystals || 0} / 5</span>`;
+      const start = (bagPage - 1) * 20;
+      let bagHtml = '';
+      for (let i = start; i < start + 20; i++) {
+        const id = (hero.inventory || [])[i];
+        const it = id ? ITEM_CATALOG.find(x => x.id === id) : null;
+        bagHtml += `<button onclick="clickBagSlot(${i})" class="aspect-square rounded-xl border-2 border-slate-300 bg-white flex items-center justify-center text-xl hover:border-purple-500">${it ? it.icon : ''}</button>`;
+      }
+      document.getElementById('bag-grid').innerHTML = bagHtml;
+
+      const unlockedAch = ACHIEVEMENTS.filter(a => a.check(hero)).length;
+      document.getElementById('ach-count-tab').textContent = unlockedAch;
+      const cats = ['轉蛋達人', '寵物蒐集', '餵養進化', '每日連勝', '冒險任務'];
+      document.getElementById('ach-grid').innerHTML = cats.map(cat => {
+        const list = ACHIEVEMENTS.filter(a => a.cat === cat);
+        return `
+          <div class="space-y-2">
+            <div class="font-black text-xs text-slate-700">📌 ${cat}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              ${list.map(a => {
+                const ok = a.check(hero);
+                return `
+                  <div class="rounded-xl p-2.5 border-2 ${ok ? 'bg-white border-slate-800 shadow-sm' : 'bg-slate-50 border-slate-200 opacity-60'} flex items-center gap-2.5">
+                    <div class="text-2xl ${ok ? '' : 'grayscale'}">${a.icon}</div>
+                    <div class="min-w-0">
+                      <div class="font-black text-xs truncate">${a.title}</div>
+                      <div class="text-[10px] font-bold text-slate-500">${a.desc}</div>
+                      <span class="inline-block mt-1 text-[9px] font-black px-1.5 py-0.5 rounded-full ${ok ? 'bg-emerald-100 text-emerald-800 border border-emerald-400' : 'bg-slate-200 text-slate-600'}">${a.rarity}${ok ? ' ✓' : ''}</span>
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('ledger-list').innerHTML = (hero.ledger || []).length
+        ? hero.ledger.map(l => `<div class="p-2 rounded-lg bg-slate-50 border border-slate-200">${l}</div>`).join('')
+        : `<div class="text-slate-400">尚無紀錄</div>`;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (checkDailyAutoReset(appData)) saveData();
+      render();
+    });
   </script>
 
-  <!-- ==================== Firebase 雲端即時同步（防回溯版） ==================== -->
+  <!-- Firebase 雲端即時同步（對應你的 main_state 文件） -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -1368,62 +1228,48 @@
       appId: "1:1051867226968:web:5f0ba38db00025acf97b2d"
     };
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    const syncRef = doc(db, "family_rpg", "main_state");
-    const statusEl = document.getElementById("cloud-status");
-
+    const statusEl = document.getElementById('cloud-status');
     let isApplyingRemote = false;
 
-    window.__cloudPushState = async (data) => {
-      if (isApplyingRemote) return;
-      try {
-        statusEl.textContent = "☁️ 同步中...";
-        statusEl.className = "text-[11px] font-black px-2.5 py-1 rounded-full border-2 border-[#2c2f36] bg-amber-100 text-amber-800 whitespace-nowrap";
-        await setDoc(syncRef, { payload: JSON.stringify(data), updatedAt: data.updatedAt || Date.now() });
-        statusEl.textContent = "☁️ 已同步";
-        statusEl.className = "text-[11px] font-black px-2.5 py-1 rounded-full border-2 border-[#2c2f36] bg-emerald-100 text-emerald-800 whitespace-nowrap";
-      } catch (e) {
-        statusEl.textContent = "⚠️ 同步失敗";
-        statusEl.className = "text-[11px] font-black px-2.5 py-1 rounded-full border-2 border-[#2c2f36] bg-rose-100 text-rose-800 whitespace-nowrap";
-      }
-    };
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      const stateRef = doc(db, "family_rpg", "main_state");
 
-    onSnapshot(syncRef, (snap) => {
-      if (!snap.exists()) {
-        window.__cloudPushState(appData);
-        return;
-      }
-      const raw = snap.data().payload;
-      if (!raw) return;
-      try {
-        const remoteData = JSON.parse(raw);
-        if (remoteData && remoteData.heroes && remoteData.heroes.brother && remoteData.heroes.sister) {
-          const localTs = appData.updatedAt || 0;
-          const remoteTs = remoteData.updatedAt || 0;
-          // 防回溯保護：只有當本機真的有存檔(localTs > 0)且比雲端新時，才補傳上雲端
-          if (localTs > 0 && localTs > remoteTs) {
-            window.__cloudPushState(appData);
-            return;
-          }
-          isApplyingRemote = true;
-          const localHero = localStorage.getItem(LOCAL_HERO_KEY) || appData.currentHero;
-          appData = { ...remoteData, currentHero: localHero };
-          // 從雲端同步回來後也自動套用最新任務名稱與數值
-          migrateAllHeroes(appData);
-          const didReset = checkDailyAutoReset(appData);
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-          render();
-          isApplyingRemote = false;
-          if (didReset) {
-            saveData();
-            showToast('🌅 新的一天！每日任務已自動重置', 'bg-sky-300 text-slate-900');
-          }
+      window.__cloudPushState = async (data) => {
+        if (isApplyingRemote) return;
+        try {
+          await setDoc(stateRef, { payload: JSON.stringify(data), updatedAt: data.updatedAt || Date.now() }, { merge: true });
           statusEl.textContent = "☁️ 已同步";
-          statusEl.className = "text-[11px] font-black px-2.5 py-1 rounded-full border-2 border-[#2c2f36] bg-emerald-100 text-emerald-800 whitespace-nowrap";
+          statusEl.className = "px-2.5 py-1 rounded-full text-[11px] font-black border-2 border-emerald-700 bg-emerald-100 text-emerald-900";
+        } catch (e) {
+          statusEl.textContent = "💾 本機模式";
         }
-      } catch (e) {}
-    });
+      };
+
+      onSnapshot(stateRef, (snap) => {
+        if (!snap.exists()) return;
+        const raw = snap.data().payload;
+        if (!raw) return;
+        try {
+          const remoteData = JSON.parse(raw);
+          if (remoteData && remoteData.heroes && remoteData.heroes.brother && remoteData.heroes.sister) {
+            isApplyingRemote = true;
+            const localHero = localStorage.getItem(LOCAL_HERO_KEY) || appData.currentHero;
+            remoteData.heroes.brother = migrateLegacyHero(remoteData.heroes.brother, true);
+            remoteData.heroes.sister = migrateLegacyHero(remoteData.heroes.sister, false);
+            appData = { ...remoteData, currentHero: localHero };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            render();
+            isApplyingRemote = false;
+            statusEl.textContent = "☁️ 已同步";
+            statusEl.className = "px-2.5 py-1 rounded-full text-[11px] font-black border-2 border-emerald-700 bg-emerald-100 text-emerald-900";
+          }
+        } catch (e) {}
+      });
+    } catch (e) {
+      statusEl.textContent = "💾 本機模式";
+    }
   </script>
 </body>
 </html>
