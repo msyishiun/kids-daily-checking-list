@@ -1,0 +1,2422 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>兄妹雙角色 RPG 每日公會</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-grad-1: #dff7e6;
+      --bg-grad-2: #d8efff;
+      --bg-grad-3: #fff7d1;
+      --card-bg: #fffdf8;
+      --card-border: #3a4f41;
+      --card-shadow: #9ec9ac;
+      --accent-main: #22c55e;
+      --accent-main-dark: #15803d;
+      --accent-sub: #38bdf8;
+      --accent-pop: #facc15;
+      --text-main: #1f2937;
+      --text-muted: #5b6b63;
+      --inset-bg: #f1f8f3;
+      --header-bg: rgba(255, 253, 248, 0.92);
+      --grid-line: rgba(34, 197, 94, 0.08);
+      --chest-grad-1: #e0f2fe;
+      --chest-grad-2: #fef9c3;
+    }
+
+    body.theme-sister {
+      --bg-grad-1: #ffe4f1;
+      --bg-grad-2: #e3f3ff;
+      --bg-grad-3: #f0e6ff;
+      --card-bg: #fffdfd;
+      --card-border: #6d4c7d;
+      --card-shadow: #d8b4e2;
+      --accent-main: #f472b6;
+      --accent-main-dark: #be185d;
+      --accent-sub: #60a5fa;
+      --accent-pop: #a855f7;
+      --text-main: #3b2a47;
+      --text-muted: #7a6485;
+      --inset-bg: #fcf2fa;
+      --header-bg: rgba(255, 250, 253, 0.92);
+      --grid-line: rgba(168, 85, 247, 0.08);
+      --chest-grad-1: #f3e8ff;
+      --chest-grad-2: #fce7f3;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-grad-1);
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+        radial-gradient(circle at 15% 15%, var(--bg-grad-3) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, var(--bg-grad-2) 0%, transparent 45%),
+        linear-gradient(160deg, var(--bg-grad-1), var(--bg-grad-2), var(--bg-grad-3));
+      background-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%, 100% 100%;
+      background-attachment: fixed;
+      min-height: 100vh;
+      transition: background 0.35s ease, color 0.3s ease;
+    }
+
+    .font-pixel { font-family: 'Silkscreen', 'Noto Sans TC', monospace; }
+
+    .mc-card {
+      background-color: var(--card-bg);
+      border: 3px solid var(--card-border);
+      box-shadow: 0 6px 0 var(--card-shadow), 0 10px 20px rgba(0, 0, 0, 0.06);
+      border-radius: 1.25rem;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    }
+
+    .mc-btn {
+      border: 2.5px solid var(--card-border);
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.16), inset 0 2px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+    }
+
+    .mc-btn:hover:not(:disabled) { filter: brightness(1.03); }
+    .mc-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.16); }
+    .mc-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .mc-inset {
+      background-color: var(--inset-bg);
+      border: 2px solid var(--card-shadow);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .chest-hero-bg { background: linear-gradient(135deg, var(--chest-grad-1), var(--chest-grad-2)); }
+
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      70% { transform: scale(1.05); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes shakeChest {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-8deg) scale(1.06); }
+      40% { transform: rotate(8deg) scale(1.1); }
+      60% { transform: rotate(-6deg) scale(1.12); }
+      80% { transform: rotate(6deg) scale(1.08); }
+    }
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(240px) rotate(540deg); opacity: 0; }
+    }
+    @keyframes legendaryPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.75), 0 0 18px rgba(250, 204, 21, 0.5); }
+      50% { box-shadow: 0 0 0 8px rgba(250, 204, 21, 0), 0 0 28px rgba(250, 204, 21, 0.9); }
+    }
+    @keyframes epicPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(192, 132, 252, 0.65); }
+      50% { box-shadow: 0 0 0 6px rgba(192, 132, 252, 0); }
+    }
+    @keyframes spinRays {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .animate-pop { animation: popIn 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+    .animate-chest { animation: shakeChest 0.5s ease-in-out infinite; }
+    .animate-float { animation: floatBadge 2.5s ease-in-out infinite; }
+    .ring-legendary { animation: legendaryPulse 1.8s infinite; border-color: #f59e0b !important; }
+    .ring-epic { animation: epicPulse 2.2s infinite; border-color: #a855f7 !important; }
+    .ring-rare { border-color: #0ea5e9 !important; box-shadow: 0 0 12px rgba(56, 189, 248, 0.55); }
+    .chest-rays {
+      background: repeating-conic-gradient(from 0deg, rgba(250, 204, 21, 0.28) 0deg 15deg, transparent 15deg 30deg);
+      animation: spinRays 10s linear infinite;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: 0;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      animation: confettiFall 1.3s ease-out forwards;
+      pointer-events: none;
+    }
+
+    .rarity-common { border-color: #cbd5e1; background: linear-gradient(145deg, #ffffff, #f1f5f9); }
+    .rarity-rare { border-color: #38bdf8; background: linear-gradient(145deg, #f0f9ff, #e0f2fe); }
+    .rarity-epic { border-color: #c084fc; background: linear-gradient(145deg, #faf5ff, #f3e8ff); }
+    .rarity-legendary { border-color: #fbbf24; background: linear-gradient(145deg, #fffbeb, #fef3c7); }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.04); }
+    ::-webkit-scrollbar-thumb { background: var(--card-shadow); border-radius: 4px; }
+  </style>
+</head>
+<body class="pb-16">
+
+  <!-- Toast 通知容器 -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-[90vw] sm:max-w-xs pointer-events-none"></div>
+
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-30 backdrop-blur border-b-[3px] px-3 sm:px-6 py-3 transition-colors"
+    style="background-color: var(--header-bg); border-color: var(--card-border);">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5">
+        <div id="header-logo-icon" class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-300 to-yellow-200 border-2 border-[#3a4f41] flex items-center justify-center text-2xl shadow-sm">
+          ⛏️
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-black tracking-wide leading-tight">兄妹雙角色 RPG 每日公會</h1>
+          <p id="header-subtitle" class="text-[11px] sm:text-xs font-bold" style="color: var(--accent-main-dark);">
+            每日任務與電子寵物養成面板
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span id="cloud-status-badge" class="text-[11px] font-black px-2.5 py-1.5 rounded-xl bg-slate-100 border-2 border-slate-300 text-slate-600 flex items-center gap-1 whitespace-nowrap">
+          ☁️ 連線中...
+        </span>
+        <button onclick="openBackupModal()"
+          class="mc-btn bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold px-3 py-2 rounded-xl flex items-center gap-1.5">
+          <span>💾</span>
+          <span class="hidden sm:inline">存檔轉移</span>
+        </button>
+
+        <button id="btn-parent-toggle" onclick="handleParentToggle()"
+          class="mc-btn bg-amber-300 hover:bg-amber-200 text-amber-950 text-xs sm:text-sm font-black px-3 sm:px-4 py-2 rounded-xl flex items-center gap-1.5">
+          <span id="parent-lock-icon">🔒</span>
+          <span id="parent-btn-text">家長模式</span>
+          <span id="parent-timer-badge" class="hidden font-pixel text-[11px] bg-white/80 text-amber-900 px-1.5 py-0.5 rounded-lg">120s</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 家長模式橫幅（顯示待審核數量與一鍵蓋章發獎） -->
+  <div id="parent-banner" class="hidden bg-amber-200/95 border-b-2 border-amber-500/60 px-4 py-2.5">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-amber-950 font-bold">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span>🛡️ 家長管理模式已解鎖</span>
+        <span id="banner-pending-count" class="px-2.5 py-0.5 rounded-full bg-white text-amber-900 border border-amber-400 text-xs font-black">
+          待檢查：0 項
+        </span>
+        <button onclick="openPinSettingsModal()" class="underline text-amber-900 hover:text-black text-xs">修改 PIN 碼</button>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-approve-all" onclick="approveAllPending()"
+          class="mc-btn bg-emerald-400 hover:bg-emerald-300 text-emerald-950 text-xs sm:text-sm font-black px-3.5 py-1.5 rounded-xl">
+          ✅ 蓋章發放獎勵
+        </button>
+        <button onclick="lockParentMode('已手動鎖定回小孩模式')"
+          class="mc-btn bg-white hover:bg-slate-100 text-slate-700 text-xs font-black px-3 py-1.5 rounded-xl">
+          立即上鎖
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主內容區 -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 pt-5 space-y-5">
+
+    <!-- 雙角色切換區 -->
+    <section class="grid grid-cols-2 gap-3 sm:gap-4">
+      <button id="tab-brother" onclick="switchCharacter('brother')"
+        class="mc-btn text-left p-3 sm:p-4 rounded-2xl transition-all flex items-center gap-3 relative overflow-hidden">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-emerald-200 via-sky-200 to-yellow-200 border-2 border-[#3a4f41] flex items-center justify-center shrink-0 shadow-inner overflow-hidden p-1">
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            <circle cx="50" cy="57" r="27" fill="#ffe0c2" stroke="#2c3e50" stroke-width="4"/>
+            <path d="M18 52 L14 40 L26 44 L24 30 L38 38 L50 26 L62 38 L76 30 L74 44 L86 40 L82 52 Z" fill="#1e293b" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M22 40 C22 18, 78 18, 78 40 Z" fill="#ef4444" stroke="#2c3e50" stroke-width="4"/>
+            <path d="M37 22 H63 L67 40 H33 Z" fill="#0f172a" stroke="#2c3e50" stroke-width="3"/>
+            <rect x="20" y="37" width="60" height="8" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+            <circle cx="50" cy="30" r="5" fill="#facc15" stroke="#0f172a" stroke-width="2.5"/>
+            <path d="M31 53 L43 56" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M69 53 L57 56" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="38" cy="61" r="4.8" fill="#0f172a"/>
+            <circle cx="62" cy="61" r="4.8" fill="#0f172a"/>
+            <circle cx="36" cy="59" r="1.8" fill="#38bdf8"/>
+            <circle cx="60" cy="59" r="1.8" fill="#38bdf8"/>
+            <path d="M43 71 Q51 77 58 69" fill="none" stroke="#2c3e50" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="font-black text-base sm:text-lg text-slate-800">哥哥</span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-600 font-bold truncate mt-0.5">冒險者訓練家</p>
+        </div>
+      </button>
+
+      <button id="tab-sister" onclick="switchCharacter('sister')"
+        class="mc-btn text-left p-3 sm:p-4 rounded-2xl transition-all flex items-center gap-3 relative overflow-hidden">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-pink-200 via-sky-100 to-purple-200 border-2 border-[#6d4c7d] flex items-center justify-center shrink-0 shadow-inner overflow-hidden p-1">
+          <svg viewBox="0 0 100 100" class="w-full h-full">
+            <path d="M27 38 Q22 25 35 30 Z" fill="#a855f7" stroke="#6d4c7d" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M73 38 Q78 25 65 30 Z" fill="#a855f7" stroke="#6d4c7d" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M18 58 C18 28, 82 28, 82 58 L84 82 Q70 76 62 84 Q50 76 38 84 Q30 76 16 82 Z" fill="#5b3a29" stroke="#6d4c7d" stroke-width="4" stroke-linejoin="round"/>
+            <circle cx="50" cy="56" r="26" fill="#ffe6d5" stroke="#6d4c7d" stroke-width="4"/>
+            <path d="M24 50 C28 32, 72 32, 76 50 C66 42, 58 46, 50 38 C42 46, 34 42, 24 50 Z" fill="#5b3a29" stroke="#6d4c7d" stroke-width="3.5"/>
+            <g transform="translate(64,29) rotate(15)">
+              <ellipse cx="-8" cy="0" rx="8" ry="6" fill="#f472b6" stroke="#6d4c7d" stroke-width="3"/>
+              <ellipse cx="8" cy="0" rx="8" ry="6" fill="#f472b6" stroke="#6d4c7d" stroke-width="3"/>
+              <circle cx="0" cy="0" r="4.5" fill="#fb7185" stroke="#6d4c7d" stroke-width="2.5"/>
+            </g>
+            <circle cx="38" cy="59" r="5.2" fill="#3b2a47"/>
+            <circle cx="62" cy="59" r="5.2" fill="#3b2a47"/>
+            <circle cx="36" cy="57" r="2.2" fill="#ffffff"/>
+            <circle cx="60" cy="57" r="2.2" fill="#ffffff"/>
+            <circle cx="40" cy="61" r="1.2" fill="#f472b6"/>
+            <circle cx="64" cy="61" r="1.2" fill="#f472b6"/>
+            <ellipse cx="30" cy="66" rx="5.5" ry="3.2" fill="#fda4af" opacity="0.9"/>
+            <ellipse cx="70" cy="66" rx="5.5" ry="3.2" fill="#fda4af" opacity="0.9"/>
+            <path d="M44 68 Q50 74 56 68" fill="none" stroke="#6d4c7d" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="font-black text-base sm:text-lg text-[#3b2a47]">妹妹</span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-purple-800 font-bold truncate mt-0.5">可愛冒險家</p>
+        </div>
+      </button>
+    </section>
+
+    <!-- 角色狀態與資源儀表板 -->
+    <section class="mc-card p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b-2 border-dashed border-slate-200">
+        <div class="flex items-center gap-3">
+          <div id="hero-avatar-wrap" class="relative shrink-0">
+            <div id="hero-avatar" class="w-16 h-16 rounded-2xl bg-emerald-100 border-2 border-emerald-400 flex items-center justify-center shadow-inner animate-float overflow-hidden p-1"></div>
+            <div id="hero-equipped-badge" class="hidden absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-full bg-white border-2 border-amber-400 shadow flex items-center justify-center text-base" title="目前裝備的寶物"></div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 id="hero-name" class="text-xl font-black">哥哥</h2>
+              <span id="hero-rank-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
+                Lv.1 木劍新手
+              </span>
+              <span id="hero-equipped-title" class="hidden text-[11px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300"></span>
+            </div>
+            <div class="flex items-center gap-3 mt-1 text-xs font-bold" style="color: var(--text-muted);">
+              <span class="flex items-center gap-1 text-orange-500">
+                🔥 連勝 <span id="stat-streak" class="font-pixel text-sm">0</span> 天
+              </span>
+              <span class="opacity-40">|</span>
+              <span class="flex items-center gap-1 text-purple-600">
+                ✨ 總 XP <span id="stat-xp" class="font-pixel text-sm">0</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-full sm:w-56">
+          <div class="flex justify-between text-[11px] font-bold mb-1" style="color: var(--text-muted);">
+            <span>冒險升級進度</span>
+            <span id="xp-bar-text" class="font-pixel text-emerald-600">0 / 100 XP</span>
+          </div>
+          <div class="mc-inset h-4 rounded-full overflow-hidden p-0.5">
+            <div id="xp-bar-fill" class="h-full rounded-full transition-all duration-500" style="width: 0%; background: linear-gradient(90deg, var(--accent-main), var(--accent-sub));"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 錢包與碎片欄位 -->
+      <div id="wallets-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <!-- 遊戲金（僅哥哥顯示） -->
+        <div id="wallet-gamegold" class="mc-inset rounded-2xl p-3.5 flex items-center justify-between border-l-4 border-l-sky-400">
+          <div>
+            <p class="text-xs font-black text-sky-700 flex items-center gap-1"><span>💎</span> 遊戲金</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">限買 Switch / 麥塊模組</p>
+            <p class="text-2xl font-black font-pixel text-slate-800 mt-1">$<span id="stat-gamegold">0</span></p>
+          </div>
+          <button onclick="openRedeemModal('gameGold')" class="parent-only hidden mc-btn bg-sky-300 hover:bg-sky-200 text-sky-950 text-xs font-black px-2.5 py-1.5 rounded-xl">
+            兌換/調整
+          </button>
+        </div>
+
+        <!-- 飲料幣（兄妹皆有） -->
+        <div class="mc-inset rounded-2xl p-3.5 flex items-center justify-between border-l-4 border-l-amber-400">
+          <div>
+            <p class="text-xs font-black text-amber-700 flex items-center gap-1"><span>🧋</span> 飲料幣</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">2枚換手搖飲 · 1枚換超商飲料</p>
+            <p class="text-2xl font-black font-pixel text-slate-800 mt-1">
+              <span id="stat-drinkcoins">0</span> <span class="text-xs font-sans text-amber-700">枚</span>
+            </p>
+          </div>
+          <button onclick="openRedeemModal('drinkCoins')" class="parent-only hidden mc-btn bg-amber-300 hover:bg-amber-200 text-amber-950 text-xs font-black px-2.5 py-1.5 rounded-xl">
+            發放/兌換
+          </button>
+        </div>
+
+        <!-- 寶物碎片（兄妹皆有） -->
+        <div class="mc-inset rounded-2xl p-3.5 flex items-center justify-between border-l-4 border-l-purple-400">
+          <div>
+            <p class="text-xs font-black text-purple-700 flex items-center gap-1"><span>🛡️</span> 寶物碎片</p>
+            <p id="wallet-chest-label" class="text-[11px] text-slate-500 mt-0.5">集滿 9 個開專屬寶箱</p>
+            <p class="text-2xl font-black font-pixel text-slate-800 mt-1">
+              <span id="stat-shards">0</span> <span class="text-xs font-sans text-purple-600">/ 9</span>
+            </p>
+          </div>
+          <button onclick="openChestModal()"
+            class="mc-btn bg-purple-400 hover:bg-purple-300 text-white text-xs font-black px-3 py-2 rounded-xl">
+            開寶箱
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 頁籤切換 -->
+    <nav class="flex gap-2 overflow-x-auto pb-1">
+      <button id="subtab-quests" onclick="switchSubTab('quests')" class="mc-btn px-4 py-2 rounded-xl text-sm font-black whitespace-nowrap">
+        📜 今日任務看板
+      </button>
+      <button id="subtab-inventory" onclick="switchSubTab('inventory')" class="mc-btn px-4 py-2 rounded-xl text-sm font-black whitespace-nowrap">
+        🐾 電子寵物與轉蛋 (<span id="inv-count">0</span>/32)
+      </button>
+      <button id="subtab-achievements" onclick="switchSubTab('achievements')" class="mc-btn px-4 py-2 rounded-xl text-sm font-black whitespace-nowrap">
+        🏆 成就列表
+      </button>
+      <button id="subtab-logs" onclick="switchSubTab('logs')" class="mc-btn px-4 py-2 rounded-xl text-sm font-black whitespace-nowrap">
+        🛍️ 兌換商店與存摺
+      </button>
+    </nav>
+
+    <!-- 子頁面 1：任務看板 -->
+    <div id="view-quests" class="space-y-4">
+      <div class="mc-card p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">📅</span>
+          <div>
+            <p id="today-date-label" class="text-sm font-black">今日冒險進度</p>
+            <p id="flow-hint-text" class="text-xs font-medium" style="color: var(--text-muted);">
+              小孩點任務可回報「⏳ 待爸媽檢查」，由家長輸入 PIN 碼蓋章後獎勵才會入帳！
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="resetTodayChecklist()" class="parent-only hidden mc-btn bg-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold px-3 py-2 rounded-xl">
+            重置今日狀態
+          </button>
+          <button onclick="approveAllPending()"
+            class="parent-only hidden mc-btn bg-emerald-400 hover:bg-emerald-300 text-emerald-950 text-xs sm:text-sm font-black px-4 py-2 rounded-xl">
+            ✅ 蓋章發放獎勵
+          </button>
+        </div>
+      </div>
+
+      <!-- 1. 每日主線任務（僅哥哥顯示） -->
+      <section id="section-main-quests" class="mc-card p-4 sm:p-5 space-y-3 border-t-8 border-t-sky-400">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-sky-800 flex items-center gap-2">
+              <span>⚔️</span> 每日主線任務
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 border border-sky-300">週一～週五</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">每項 +2.5 遊戲金 · +10 XP（每日上限 💎 10 遊戲金）</p>
+          </div>
+          <div class="text-right">
+            <span class="text-[11px] font-bold text-slate-500">待核准預計獲得</span>
+            <p class="text-lg font-black font-pixel text-sky-600">+$<span id="preview-gamegold">0</span></p>
+          </div>
+        </div>
+        <div class="mc-inset h-3.5 rounded-full overflow-hidden p-0.5">
+          <div id="main-progress-bar" class="h-full rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div id="list-main-quests" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1"></div>
+      </section>
+
+      <!-- 1.5 額外加遊戲金任務（非必選，僅哥哥顯示） -->
+      <section id="section-bonus-quests" class="mc-card p-4 sm:p-5 space-y-3 border-t-8 border-t-yellow-400">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-amber-800 flex items-center gap-2">
+              <span>🌟</span> 額外加遊戲金任務
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-yellow-100 text-amber-800 border border-yellow-300">非必選 · 自由參加</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">複習/筆記每 10 分鐘 +1 遊戲金｜評量每 1 頁 +1 遊戲金（多頁需連續頁數，不可挑份量少的頁數）</p>
+          </div>
+          <div class="text-right">
+            <span class="text-[11px] font-bold text-slate-500">額外預計獲得</span>
+            <p class="text-lg font-black font-pixel text-amber-600">+$<span id="preview-bonus-gold">0</span></p>
+          </div>
+        </div>
+        <div id="list-bonus-quests" class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1"></div>
+      </section>
+
+      <!-- 2. 每日生活自理 -->
+      <section class="mc-card p-4 sm:p-5 space-y-3 border-t-8 border-t-emerald-400">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-emerald-800 flex items-center gap-2">
+              <span>🏠</span> 每日生活自理
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-300">天天</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">只累積寶物碎片、肉肉飼料與 XP（不發遊戲金與飲料幣）</p>
+          </div>
+          <div class="text-right">
+            <span class="text-[11px] font-bold text-slate-500">預計獲得</span>
+            <p class="text-sm font-black text-purple-600">+<span id="preview-life-shards">0</span> 碎片 · +<span id="preview-life-xp">0</span> XP</p>
+          </div>
+        </div>
+        <div id="list-life-quests" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1"></div>
+      </section>
+
+      <!-- 3. 佳音英文 -->
+      <section class="mc-card p-4 sm:p-5 space-y-3 border-t-8 border-t-purple-400">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-purple-800 flex items-center gap-2">
+              <span>📚</span> 佳音英文
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 border border-purple-300">每週兩次</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">兄妹統一只累積高階寶物碎片、肉肉飼料與 XP</p>
+          </div>
+        </div>
+        <div id="list-english-quests" class="space-y-2.5 pt-1"></div>
+      </section>
+
+      <!-- 4. 限時懸賞任務 -->
+      <section class="mc-card p-4 sm:p-5 space-y-3 border-t-8 border-t-amber-400">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-amber-800 flex items-center gap-2">
+              <span>🎯</span> 限時懸賞任務 (Side Quest)
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">臨時交辦任務，完成經家長確認即可領取獎勵</p>
+          </div>
+          <button onclick="openAddSideQuestModal()" class="parent-only hidden mc-btn bg-amber-300 hover:bg-amber-200 text-amber-950 text-xs font-black px-3 py-1.5 rounded-xl">
+            ＋ 新增臨時任務
+          </button>
+        </div>
+        <div id="list-side-quests" class="space-y-2.5 pt-1"></div>
+      </section>
+    </div>
+
+    <!-- 子頁面 2：電子寵物與轉蛋 -->
+    <div id="view-inventory" class="hidden space-y-4">
+      <!-- 頂部飼料 / 轉蛋機 -->
+      <section class="mc-card p-4 sm:p-5 chest-hero-bg space-y-4 border-t-8 border-t-purple-400">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-lg sm:text-xl font-black text-purple-900">🎰 神獸與寶可夢轉蛋機</h3>
+            <p class="text-xs font-bold text-slate-600 mt-0.5">消耗碎片轉蛋抽出「召喚碎片」，集滿 <b>10 個</b> 即可合成召喚電子寵物！（共 32 隻）</p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-3 py-1.5 rounded-xl bg-white/90 border-2 border-amber-300 text-xs font-black text-amber-800">
+              🍖 肉肉飼料：<span id="pet-meat-count" class="font-pixel text-sm">0</span>
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-white/90 border-2 border-purple-300 text-xs font-black text-purple-800">
+              🛡️ 寶物碎片：<span id="gacha-shard-count" class="font-pixel text-sm">0</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+          <button onclick="rollGacha(1)" class="mc-btn bg-purple-400 hover:bg-purple-300 text-white font-black px-5 py-2.5 rounded-2xl text-sm">
+            🎲 一抽（1 碎片）
+          </button>
+          <button onclick="rollGacha(10)" class="mc-btn bg-gradient-to-r from-amber-300 to-pink-300 hover:brightness-105 text-slate-900 font-black px-5 py-2.5 rounded-2xl text-sm">
+            ✨ 十連抽（10 碎片）
+          </button>
+          <button onclick="openOddsInfo()" class="mc-btn bg-white hover:bg-slate-50 text-slate-700 font-bold px-3.5 py-2.5 rounded-2xl text-xs">
+            📊 查看 8 階稀有度機率
+          </button>
+        </div>
+
+        <div id="gacha-result-box" class="hidden mc-inset bg-white/90 rounded-2xl p-3.5 space-y-2"></div>
+      </section>
+
+      <!-- 當前互動電子寵物區 -->
+      <section class="mc-card p-4 sm:p-5 space-y-3 border-t-8 border-t-emerald-400">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base sm:text-lg font-black text-emerald-800">🐾 我的主戰電子寵物（互動餵肉區）</h3>
+          <span class="text-xs font-bold text-slate-500">點擊寵物摸摸頭、餵肉肉升等進化！</span>
+        </div>
+        <div id="active-pet-panel" class="mc-inset rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4"></div>
+      </section>
+
+      <!-- 1~200 頁寵物倉庫（每頁 16 格） -->
+      <section class="mc-card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base sm:text-lg font-black">📦 電子寵物與碎片倉庫（每頁 16 格）</h3>
+          <div class="flex items-center gap-1.5">
+            <button onclick="changePetPage(-1)" class="mc-btn bg-white px-2.5 py-1 rounded-xl text-xs font-black">◀ 上頁</button>
+            <span class="text-xs font-black px-2 py-1 rounded-xl bg-slate-100">
+              第 <span id="pet-page-num" class="font-pixel">1</span> / 200 頁
+            </span>
+            <button onclick="changePetPage(1)" class="mc-btn bg-white px-2.5 py-1 rounded-xl text-xs font-black">下頁 ▶</button>
+          </div>
+        </div>
+        <div id="pet-warehouse-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+      </section>
+    </div>
+
+    <!-- 子頁面 2.5：成就列表（5 大分類） -->
+    <div id="view-achievements" class="hidden space-y-4">
+      <section class="mc-card p-4 sm:p-5 space-y-3 border-t-8 border-t-amber-400">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-amber-800">🏆 冒險成就列表（5 大分類）</h3>
+            <p class="text-xs text-slate-500 mt-0.5">每個成就都有標示稀有度，快來解鎖全部榮耀！</p>
+          </div>
+          <span id="ach-summary-badge" class="text-xs font-black px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300">已達成：0 / 15</span>
+        </div>
+        <div class="flex gap-2 overflow-x-auto pb-1" id="ach-cat-tabs"></div>
+        <div id="ach-list-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </section>
+    </div>
+
+    <!-- 子頁面 3：兌換商店與存摺明細 -->
+    <div id="view-logs" class="hidden space-y-4">
+      <section class="mc-card p-4 sm:p-5 space-y-3 border-t-8 border-t-amber-400">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-amber-800">🛍️ 兌換商店與錢包餘額</h3>
+            <p class="text-xs text-slate-500 mt-0.5">查看目前可兌換的獎勵，解鎖「家長模式」即可執行扣款兌換</p>
+          </div>
+          <span id="shop-parent-hint" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
+            🔒 兌換需家長解鎖
+          </span>
+        </div>
+
+        <div id="shop-balance-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div id="shop-bal-gamegold" class="mc-inset rounded-2xl p-3.5 flex items-center justify-between border-l-4 border-l-sky-400">
+            <div>
+              <p class="text-xs font-black text-sky-700">💎 遊戲金餘額</p>
+              <p class="text-[11px] text-slate-500">限買 Switch 遊戲 / 麥塊模組</p>
+            </div>
+            <p class="text-2xl font-black font-pixel text-slate-800">$<span id="shop-stat-gamegold">0</span></p>
+          </div>
+          <div class="mc-inset rounded-2xl p-3.5 flex items-center justify-between border-l-4 border-l-amber-400">
+            <div>
+              <p class="text-xs font-black text-amber-700">🧋 飲料幣餘額</p>
+              <p class="text-[11px] text-slate-500">2枚換一杯手搖飲 · 1枚換一杯超商飲料</p>
+            </div>
+            <p class="text-2xl font-black font-pixel text-slate-800"><span id="shop-stat-drinkcoins">0</span> <span class="text-xs font-sans text-amber-700">枚</span></p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div class="mc-inset rounded-2xl p-4 flex items-center justify-between gap-3 bg-amber-50/60">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-amber-200 border-2 border-amber-400 flex items-center justify-center text-2xl shrink-0">🥤</div>
+              <div>
+                <p class="text-sm font-black text-slate-800">超商飲料（1 杯）</p>
+                <p class="text-xs font-bold text-amber-700">扣除 1 枚飲料幣</p>
+              </div>
+            </div>
+            <button onclick="quickRedeemDrink(1, '超商飲料')"
+              class="mc-btn bg-amber-300 hover:bg-amber-200 text-amber-950 text-xs font-black px-3 py-2 rounded-xl shrink-0">
+              兌換 1 枚
+            </button>
+          </div>
+
+          <div class="mc-inset rounded-2xl p-4 flex items-center justify-between gap-3 bg-orange-50/60">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-orange-200 border-2 border-orange-400 flex items-center justify-center text-2xl shrink-0">🧋</div>
+              <div>
+                <p class="text-sm font-black text-slate-800">手搖飲（1 杯）</p>
+                <p class="text-xs font-bold text-orange-700">扣除 2 枚飲料幣</p>
+              </div>
+            </div>
+            <button onclick="quickRedeemDrink(2, '手搖飲')"
+              class="mc-btn bg-orange-300 hover:bg-orange-200 text-orange-950 text-xs font-black px-3 py-2 rounded-xl shrink-0">
+              兌換 2 枚
+            </button>
+          </div>
+
+          <div id="shop-item-switch" class="mc-inset rounded-2xl p-4 flex items-center justify-between gap-3 bg-sky-50/60">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-sky-200 border-2 border-sky-400 flex items-center justify-center text-2xl shrink-0">🎮</div>
+              <div>
+                <p class="text-sm font-black text-slate-800">Switch 遊戲 / 麥塊模組</p>
+                <p class="text-xs font-bold text-sky-700">自訂提領遊戲金</p>
+              </div>
+            </div>
+            <button onclick="openRedeemModal('gameGold', 'sub', '購買 Switch 遊戲 / 麥塊模組')"
+              class="mc-btn bg-sky-300 hover:bg-sky-200 text-sky-950 text-xs font-black px-3 py-2 rounded-xl shrink-0">
+              提領基金
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="parent-only hidden mc-card p-4 sm:p-5 space-y-3 border-t-8 border-t-rose-300">
+        <h3 class="text-base sm:text-lg font-black text-rose-800">🧾 家長專屬：自訂兌換 / 扣款</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">扣款幣別</label>
+            <select id="inline-redeem-currency" class="mc-inset w-full px-3 py-2 rounded-xl text-slate-800 text-sm font-bold">
+              <option value="drinkCoins">🧋 飲料幣</option>
+              <option value="gameGold">💎 遊戲金</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">扣除數量</label>
+            <input id="inline-redeem-amount" type="number" min="0.5" step="0.5" value="1"
+              class="mc-inset w-full px-3 py-2 rounded-xl text-slate-800 font-pixel text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">兌換備註</label>
+            <input id="inline-redeem-note" type="text" placeholder="例如：買五十嵐珍奶、麥塊新模組"
+              class="mc-inset w-full px-3 py-2 rounded-xl text-slate-800 text-sm" />
+          </div>
+        </div>
+        <div class="flex justify-end">
+          <button onclick="confirmInlineRedeem()"
+            class="mc-btn bg-rose-300 hover:bg-rose-200 text-rose-950 font-black text-xs sm:text-sm px-5 py-2.5 rounded-xl">
+            確認扣款兌換
+          </button>
+        </div>
+      </section>
+
+      <section class="mc-card p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base sm:text-lg font-black">📒 最近收支明細 / 存摺紀錄</h3>
+          <span class="text-xs text-slate-500">最近 40 筆</span>
+        </div>
+        <div id="logs-list" class="space-y-2 max-h-[60vh] overflow-y-auto pr-1"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- 1. 家長 PIN 碼驗證 Modal -->
+  <div id="modal-pin" class="fixed inset-0 z-50 hidden bg-black/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="mc-card w-full max-w-xs p-5 space-y-4 animate-pop">
+      <div class="text-center">
+        <div class="text-4xl mb-1">🔐</div>
+        <h3 class="text-lg font-black">輸入家長 PIN 碼</h3>
+        <p class="text-xs text-slate-500 mt-1">預設密碼：<span class="text-amber-600 font-pixel font-bold">1234</span>（解鎖後 2 分鐘自動上鎖）</p>
+      </div>
+      <input id="pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="輸入 4 位數密碼"
+        class="mc-inset w-full text-center text-2xl font-pixel tracking-[0.4em] text-slate-800 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-400" />
+      <p id="pin-error" class="hidden text-xs text-rose-500 text-center font-bold">密碼錯誤，請再試一次</p>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="closeModal('modal-pin')" class="mc-btn bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-sm">取消</button>
+        <button onclick="verifyParentPin()" class="mc-btn bg-amber-300 text-amber-950 font-black py-2.5 rounded-xl text-sm">解鎖</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 修改 PIN 碼 Modal -->
+  <div id="modal-pin-settings" class="fixed inset-0 z-50 hidden bg-black/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="mc-card w-full max-w-xs p-5 space-y-4 animate-pop">
+      <h3 class="text-lg font-black text-center">設定新的家長 PIN 碼</h3>
+      <input id="new-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="請輸入新密碼 (4~6碼)"
+        class="mc-inset w-full text-center text-xl font-pixel tracking-[0.3em] text-slate-800 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-400" />
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="closeModal('modal-pin-settings')" class="mc-btn bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-sm">取消</button>
+        <button onclick="saveNewPin()" class="mc-btn bg-emerald-400 text-emerald-950 font-black py-2.5 rounded-xl text-sm">儲存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 寶箱開箱動畫 Modal -->
+  <div id="modal-chest" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="chest-modal-card" class="mc-card w-full max-w-sm p-6 text-center space-y-4 animate-pop relative overflow-hidden">
+      <div id="chest-rays-layer" class="hidden absolute -inset-24 chest-rays pointer-events-none"></div>
+      <div id="confetti-layer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+      <h3 id="chest-modal-title" class="text-xl font-black text-purple-700 relative z-10">正在開啟專屬寶箱...</h3>
+      <div id="chest-modal-icon" class="text-7xl py-3 select-none animate-chest relative z-10">🎁</div>
+      <div id="chest-result-area" class="hidden space-y-2 relative z-10">
+        <span id="chest-result-rarity" class="inline-block text-xs font-black px-3 py-0.5 rounded-full"></span>
+        <p id="chest-result-name" class="text-2xl font-black"></p>
+        <p id="chest-result-desc" class="text-xs text-slate-600 font-medium"></p>
+        <div id="chest-surprise-box" class="hidden mt-2 rounded-xl border-2 border-amber-400 bg-amber-50/95 px-3 py-2 text-xs font-black text-amber-900"></div>
+      </div>
+      <button id="chest-close-btn" onclick="closeModal('modal-chest')" class="hidden mc-btn w-full bg-purple-400 hover:bg-purple-300 text-white font-black py-3 rounded-xl relative z-10">
+        太棒了！收進背包
+      </button>
+    </div>
+  </div>
+
+  <!-- 4. 發放 / 兌換幣別 Modal -->
+  <div id="modal-redeem" class="fixed inset-0 z-50 hidden bg-black/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="mc-card w-full max-w-sm p-5 space-y-4 animate-pop">
+      <h3 id="redeem-modal-title" class="text-lg font-black">調整錢包餘額</h3>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="redeem-type-add" onclick="setRedeemOp('add')" class="mc-btn py-2 rounded-xl text-sm font-black">＋ 發放獎勵</button>
+        <button id="redeem-type-sub" onclick="setRedeemOp('sub')" class="mc-btn py-2 rounded-xl text-sm font-black">－ 兌換扣款</button>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1">數量</label>
+        <input id="redeem-amount" type="number" min="0.5" step="0.5" value="1"
+          class="mc-inset w-full px-3 py-2.5 rounded-xl text-slate-800 font-pixel text-lg focus:outline-none focus:ring-2 focus:ring-amber-400" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1">備註原因</label>
+        <input id="redeem-note" type="text" placeholder="例如：買超商飲料、購買麥塊模組"
+          class="mc-inset w-full px-3 py-2.5 rounded-xl text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button onclick="closeModal('modal-redeem')" class="mc-btn bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-sm">取消</button>
+        <button onclick="confirmRedeem()" class="mc-btn bg-emerald-400 text-emerald-950 font-black py-2.5 rounded-xl text-sm">確認送出</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. 新增限時懸賞任務 Modal -->
+  <div id="modal-add-sidequest" class="fixed inset-0 z-50 hidden bg-black/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="mc-card w-full max-w-sm p-5 space-y-3.5 animate-pop">
+      <h3 class="text-lg font-black text-amber-800">🎯 新增限時懸賞任務</h3>
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1">任務內容</label>
+        <input id="sq-title" type="text" placeholder="例如：整理書桌並獲稱讚"
+          class="mc-inset w-full px-3 py-2 rounded-xl text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">獎勵類型</label>
+          <select id="sq-reward-type" class="mc-inset w-full px-2.5 py-2 rounded-xl text-slate-800 text-sm"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">獎勵數量</label>
+          <input id="sq-reward-amount" type="number" min="1" value="1"
+            class="mc-inset w-full px-3 py-2 rounded-xl text-slate-800 font-pixel text-sm" />
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-2">
+        <button onclick="closeModal('modal-add-sidequest')" class="mc-btn bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-sm">取消</button>
+        <button onclick="confirmAddSideQuest()" class="mc-btn bg-amber-300 text-amber-950 font-black py-2.5 rounded-xl text-sm">新增懸賞</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. 存檔轉移與備份 Modal -->
+  <div id="modal-backup" class="fixed inset-0 z-50 hidden bg-black/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="mc-card w-full max-w-md p-5 space-y-3.5 animate-pop">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-black">💾 存檔轉移與備份</h3>
+        <button onclick="closeModal('modal-backup')" class="mc-btn bg-slate-200 text-slate-700 font-bold px-2.5 py-1 rounded-xl text-xs">關閉</button>
+      </div>
+      <p class="text-xs text-slate-600 font-medium">
+        可隨時備份餘額對帳單到記事本／LINE、下載 CSV 用 Google 試算表打開，或產生「存檔碼」搬移至新手機！
+      </p>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="copyReadableSummary()" class="mc-btn bg-amber-300 hover:bg-amber-200 text-amber-950 font-black py-2 px-3 rounded-xl text-xs">
+          📋 複製文字對帳單
+        </button>
+        <button onclick="downloadCsvBackup()" class="mc-btn bg-purple-300 hover:bg-purple-200 text-purple-950 font-black py-2 px-3 rounded-xl text-xs">
+          📄 下載 CSV 試算表
+        </button>
+      </div>
+      <textarea id="backup-code-box" rows="5" placeholder="點「產生並複製存檔碼」匯出，或在此貼上存檔碼後按「讀取匯入」..."
+        class="mc-inset w-full p-3 rounded-xl text-xs font-mono text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-400"></textarea>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="exportSaveCode()" class="mc-btn bg-emerald-400 hover:bg-emerald-300 text-emerald-950 font-black py-2.5 rounded-xl text-xs sm:text-sm">
+          產生並複製存檔碼
+        </button>
+        <button onclick="importSaveCode()" class="mc-btn bg-sky-300 hover:bg-sky-200 text-sky-950 font-black py-2.5 rounded-xl text-xs sm:text-sm">
+          讀取並匯入存檔
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. 里程碑勳章解鎖動畫卡片 Modal -->
+  <div id="modal-milestone" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="mc-card w-full max-w-sm p-6 text-center space-y-4 animate-pop relative overflow-hidden">
+      <div class="absolute -inset-24 chest-rays pointer-events-none"></div>
+      <div id="milestone-confetti-layer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+      <div class="relative z-10 space-y-2">
+        <span class="inline-block text-xs font-black px-3 py-1 rounded-full bg-amber-300 text-amber-950 border border-amber-500">
+          🏅 里程碑勳章解鎖！
+        </span>
+        <div id="milestone-medal-icon" class="text-7xl py-2 select-none animate-float">🏆</div>
+        <div class="flex items-center justify-center gap-2 flex-wrap">
+          <span id="milestone-cat-badge" class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-white border border-slate-300 text-slate-700"></span>
+          <span id="milestone-rarity-badge" class="text-[11px] font-black px-2.5 py-0.5 rounded-full"></span>
+        </div>
+        <h3 id="milestone-title" class="text-2xl font-black text-slate-800"></h3>
+        <p id="milestone-desc" class="text-xs font-bold text-slate-600"></p>
+      </div>
+      <button onclick="closeMilestoneModal()"
+        class="relative z-10 mc-btn w-full bg-gradient-to-r from-amber-300 to-yellow-200 hover:brightness-105 text-amber-950 font-black py-3 rounded-xl text-sm">
+        太讚了！收下勳章 ✨
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'family_mc_rpg_guild_v4';
+    const AUTO_LOCK_SECONDS = 120;
+
+    const RANKS = [
+      { minXp: 0, title: '木劍新手' },
+      { minXp: 100, title: '石劍學徒' },
+      { minXp: 250, title: '鐵裝戰士' },
+      { minXp: 500, title: '鑽石冒險家' },
+      { minXp: 1000, title: '公會傳奇' }
+    ];
+
+    const AVATAR_SVGS = {
+      brother: `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="57" r="27" fill="#ffe0c2" stroke="#2c3e50" stroke-width="4"/><path d="M18 52 L14 40 L26 44 L24 30 L38 38 L50 26 L62 38 L76 30 L74 44 L86 40 L82 52 Z" fill="#1e293b" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round"/><path d="M22 40 C22 18, 78 18, 78 40 Z" fill="#ef4444" stroke="#2c3e50" stroke-width="4"/><path d="M37 22 H63 L67 40 H33 Z" fill="#0f172a" stroke="#2c3e50" stroke-width="3"/><rect x="20" y="37" width="60" height="8" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="3"/><circle cx="50" cy="30" r="5" fill="#facc15" stroke="#0f172a" stroke-width="2.5"/><path d="M31 53 L43 56" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/><path d="M69 53 L57 56" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/><circle cx="38" cy="61" r="4.8" fill="#0f172a"/><circle cx="62" cy="61" r="4.8" fill="#0f172a"/><circle cx="36" cy="59" r="1.8" fill="#38bdf8"/><circle cx="60" cy="59" r="1.8" fill="#38bdf8"/><path d="M43 71 Q51 77 58 69" fill="none" stroke="#2c3e50" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+      sister: `<svg viewBox="0 0 100 100" class="w-full h-full"><path d="M27 38 Q22 25 35 30 Z" fill="#a855f7" stroke="#6d4c7d" stroke-width="3.5" stroke-linejoin="round"/><path d="M73 38 Q78 25 65 30 Z" fill="#a855f7" stroke="#6d4c7d" stroke-width="3.5" stroke-linejoin="round"/><path d="M18 58 C18 28, 82 28, 82 58 L84 82 Q70 76 62 84 Q50 76 38 84 Q30 76 16 82 Z" fill="#5b3a29" stroke="#6d4c7d" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="56" r="26" fill="#ffe6d5" stroke="#6d4c7d" stroke-width="4"/><path d="M24 50 C28 32, 72 32, 76 50 C66 42, 58 46, 50 38 C42 46, 34 42, 24 50 Z" fill="#5b3a29" stroke="#6d4c7d" stroke-width="3.5"/><g transform="translate(64,29) rotate(15)"><ellipse cx="-8" cy="0" rx="8" ry="6" fill="#f472b6" stroke="#6d4c7d" stroke-width="3"/><ellipse cx="8" cy="0" rx="8" ry="6" fill="#f472b6" stroke="#6d4c7d" stroke-width="3"/><circle cx="0" cy="0" r="4.5" fill="#fb7185" stroke="#6d4c7d" stroke-width="2.5"/></g><circle cx="38" cy="59" r="5.2" fill="#3b2a47"/><circle cx="62" cy="59" r="5.2" fill="#3b2a47"/><circle cx="36" cy="57" r="2.2" fill="#ffffff"/><circle cx="60" cy="57" r="2.2" fill="#ffffff"/><circle cx="40" cy="61" r="1.2" fill="#f472b6"/><circle cx="64" cy="61" r="1.2" fill="#f472b6"/><ellipse cx="30" cy="66" rx="5.5" ry="3.2" fill="#fda4af" opacity="0.9"/><ellipse cx="70" cy="66" rx="5.5" ry="3.2" fill="#fda4af" opacity="0.9"/><path d="M44 68 Q50 74 56 68" fill="none" stroke="#6d4c7d" stroke-width="3.5" stroke-linecap="round"/></svg>`
+    };
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.heroes && parsed.heroes.brother && parsed.heroes.sister) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return createDefaultData();
+    }
+
+    // 8 階稀有度定義與轉蛋機率
+    const RARITIES = {
+      common:    { label: '普通', rate: 0.38,  badge: 'bg-slate-200 text-slate-800', border: 'border-slate-300 bg-white' },
+      rare:      { label: '稀有', rate: 0.25,  badge: 'bg-sky-200 text-sky-900',     border: 'border-sky-300 bg-sky-50/70' },
+      uncommon:  { label: '罕見', rate: 0.16,  badge: 'bg-emerald-200 text-emerald-900', border: 'border-emerald-300 bg-emerald-50/70' },
+      legendary: { label: '傳奇', rate: 0.10,  badge: 'bg-amber-200 text-amber-900', border: 'border-amber-400 bg-amber-50/70' },
+      aether:    { label: '以太', rate: 0.05,  badge: 'bg-cyan-200 text-cyan-900',   border: 'border-cyan-400 bg-cyan-50/70' },
+      secret:    { label: '秘密', rate: 0.03,  badge: 'bg-fuchsia-200 text-fuchsia-900', border: 'border-fuchsia-400 bg-fuchsia-50/70' },
+      mythic:    { label: '神話', rate: 0.02,  badge: 'bg-purple-300 text-purple-950', border: 'border-purple-500 bg-purple-50/70' },
+      nightmare: { label: '惡夢', rate: 0.01,  badge: 'bg-rose-800 text-white',      border: 'border-rose-700 bg-rose-50/80' }
+    };
+
+    // 32 隻專屬電子寵物（10 隻可進化帥氣寶可夢 + 22 隻神話神獸/幻想生物）
+    const PET_CATALOG = [
+      // 10 隻可進化帥氣寶可夢（非神獸/幻獸）
+      { id: 'pk_charmander', group: '寶可夢', rarity: 'rare',      stages: [{ n: '小火龍', i: '🦎' }, { n: '火恐龍', i: '🔥' }, { n: '噴火龍', i: '🐲' }] },
+      { id: 'pk_froakie',    group: '寶可夢', rarity: 'rare',      stages: [{ n: '呱呱泡蛙', i: '🐸' }, { n: '呱頭蛙', i: '💧' }, { n: '甲賀忍蛙', i: '🥷' }] },
+      { id: 'pk_riolu',      group: '寶可夢', rarity: 'uncommon',  stages: [{ n: '利歐路', i: '🐶' }, { n: '路卡利歐', i: '🐺' }, { n: '超級路卡利歐', i: '⚡' }] },
+      { id: 'pk_gible',      group: '寶可夢', rarity: 'legendary', stages: [{ n: '圓陸鯊', i: '🦈' }, { n: '尖牙陸鯊', i: '⚔️' }, { n: '烈咬陸鯊', i: '🐉' }] },
+      { id: 'pk_gastly',     group: '寶可夢', rarity: 'uncommon',  stages: [{ n: '鬼斯', i: '🟣' }, { n: '鬼斯通', i: '👻' }, { n: '耿鬼', i: '😈' }] },
+      { id: 'pk_beldum',     group: '寶可夢', rarity: 'legendary', stages: [{ n: '鐵啞鈴', i: '🔩' }, { n: '金屬怪', i: '🤖' }, { n: '巨金怪', i: '🛡️' }] },
+      { id: 'pk_dratini',    group: '寶可夢', rarity: 'legendary', stages: [{ n: '迷你龍', i: '🐍' }, { n: '哈克龍', i: '💙' }, { n: '快龍', i: '🧡' }] },
+      { id: 'pk_larvitar',   group: '寶可夢', rarity: 'uncommon',  stages: [{ n: '幼基拉斯', i: '🦖' }, { n: '沙基拉斯', i: '🪨' }, { n: '班基拉斯', i: '🌋' }] },
+      { id: 'pk_eevee',      group: '寶可夢', rarity: 'common',    stages: [{ n: '伊布', i: '🦊' }, { n: '月伊布', i: '🌙' }, { n: '仙子伊布', i: '🎀' }] },
+      { id: 'pk_scyther',    group: '寶可夢', rarity: 'rare',      stages: [{ n: '飛天螳螂', i: '🦗' }, { n: '巨鉗螳螂', i: '✂️' }, { n: '超級巨鉗螳螂', i: '🔴' }] },
+      // 22 隻神話神獸 / 幻想生物
+      { id: 'my_suzaku',     group: '神話神獸', rarity: 'mythic',    stages: [{ n: '朱雀雛鳥', i: '🐤' }, { n: '烈焰朱雀', i: '🦅' }, { n: '焚天朱雀', i: '🔥' }] },
+      { id: 'my_genbu',      group: '神話神獸', rarity: 'mythic',    stages: [{ n: '玄武小龜', i: '🐢' }, { n: '鎮水玄武', i: '🛡️' }, { n: '太古玄武', i: '🌊' }] },
+      { id: 'my_byakko',     group: '神話神獸', rarity: 'mythic',    stages: [{ n: '白虎幼崽', i: '🐱' }, { n: '疾風白虎', i: '🐯' }, { n: '西方白虎', i: '⚡' }] },
+      { id: 'my_seiryu',     group: '神話神獸', rarity: 'mythic',    stages: [{ n: '青龍幼體', i: '🦎' }, { n: '騰雲青龍', i: '🐲' }, { n: '東方青龍', i: '🐉' }] },
+      { id: 'my_qilin',      group: '神話神獸', rarity: 'legendary', stages: [{ n: '小麒麟', i: '🦌' }, { n: '瑞獸麒麟', i: '✨' }, { n: '聖光麒麟', i: '🌟' }] },
+      { id: 'my_fenrir',     group: '神話神獸', rarity: 'nightmare', stages: [{ n: '暗影小狼', i: '🐺' }, { n: '魔狼芬里爾', i: '🌑' }, { n: '滅世芬里爾', i: '👁️' }] },
+      { id: 'my_phoenix',    group: '神話神獸', rarity: 'aether',    stages: [{ n: '灰燼小鳥', i: '🐦' }, { n: '不死鳥', i: '🦚' }, { n: '涅槃鳳凰', i: '☀️' }] },
+      { id: 'my_pegasus',    group: '神話神獸', rarity: 'aether',    stages: [{ n: '雲朵小馬', i: '🐴' }, { n: '飛馬佩加索斯', i: '🦄' }, { n: '星界天馬', i: '🌌' }] },
+      { id: 'my_kraken',     group: '神話神獸', rarity: 'secret',    stages: [{ n: '深海小章魚', i: '🐙' }, { n: '海怪克拉肯', i: '🦑' }, { n: '深淵霸主', i: '🌊' }] },
+      { id: 'my_griffin',    group: '神話神獸', rarity: 'rare',      stages: [{ n: '小獅鷲', i: '🐥' }, { n: '皇家獅鷲', i: '🦅' }, { n: '黃金獅鷲', i: '👑' }] },
+      { id: 'my_cerberus',   group: '神話神獸', rarity: 'nightmare', stages: [{ n: '地獄小犬', i: '🐕' }, { n: '三頭犬刻耳柏洛斯', i: '🔥' }, { n: '冥界守門神', i: '💀' }] },
+      { id: 'my_unicorn',    group: '神話神獸', rarity: 'common',    stages: [{ n: '彩虹小馬', i: '🐎' }, { n: '純白獨角獸', i: '🦄' }, { n: '夢想獨角獸', i: '🌈' }] },
+      { id: 'my_slime',      group: '神話神獸', rarity: 'common',    stages: [{ n: '果凍史萊姆', i: '🫧' }, { n: '國王史萊姆', i: '👑' }, { n: '星辰史萊姆', i: '💎' }] },
+      { id: 'my_kitsune',    group: '神話神獸', rarity: 'secret',    stages: [{ n: '小妖狐', i: '🦊' }, { n: '靈狐玉藻', i: '🏮' }, { n: '九尾天狐', i: '🌸' }] },
+      { id: 'my_golem',      group: '神話神獸', rarity: 'common',    stages: [{ n: '小石人', i: '🪨' }, { n: '鐵魔像', i: '🗿' }, { n: '鑽石守護像', i: '💠' }] },
+      { id: 'my_siren',      group: '神話神獸', rarity: 'uncommon',  stages: [{ n: '珍珠小魚', i: '🐠' }, { n: '海歌塞壬', i: '🧜' }, { n: '潮汐女神', i: '🐚' }] },
+      { id: 'my_yeti',       group: '神話神獸', rarity: 'common',    stages: [{ n: '雪球怪', i: '⛄' }, { n: '雪人巨獸', i: '🐻‍❄️' }, { n: '極冰暴君', i: '❄️' }] },
+      { id: 'my_hydra',      group: '神話神獸', rarity: 'secret',    stages: [{ n: '雙頭小蛇', i: '🐍' }, { n: '九頭蛇海德拉', i: '🐲' }, { n: '毒沼龍王', i: '☠️' }] },
+      { id: 'my_thunderbird',group: '神話神獸', rarity: 'aether',    stages: [{ n: '雷羽雛鷹', i: '🐦' }, { n: '閃電雷鳥', i: '⚡' }, { n: '風暴雷神鳥', i: '⛈️' }] },
+      { id: 'my_basilisk',   group: '神話神獸', rarity: 'nightmare', stages: [{ n: '石化幼蛇', i: '🦎' }, { n: '蛇妖巴斯利斯克', i: '👁️' }, { n: '暗夜凝視者', i: '🌑' }] },
+      { id: 'my_bunny',      group: '神話神獸', rarity: 'common',    stages: [{ n: '月亮小兔', i: '🐰' }, { n: '玉兔仙子', i: '🌙' }, { n: '星月守護兔', i: '✨' }] },
+      { id: 'my_scarab',     group: '神話神獸', rarity: 'uncommon',  stages: [{ n: '黃金小甲蟲', i: '🪲' }, { n: '聖甲蟲', i: '🛡️' }, { n: '太陽神甲蟲', i: '🌞' }] }
+    ];
+
+    // 5 大成就列表（含稀有度）
+    const ACH_CATEGORIES = ['蒐集', '養成', '任務', '轉蛋', '連勝'];
+    const ACHIEVEMENTS = [
+      { id: 'ac_col_1', cat: '蒐集', title: '初次召喚', desc: '合成並擁有第 1 隻電子寵物', rarity: 'common', check: h => Object.keys(h.pets || {}).length >= 1 },
+      { id: 'ac_col_5', cat: '蒐集', title: '小小馴獸師', desc: '擁有 5 隻不同的電子寵物', rarity: 'rare', check: h => Object.keys(h.pets || {}).length >= 5 },
+      { id: 'ac_col_16', cat: '蒐集', title: '半數圖鑑制霸', desc: '擁有 16 隻不同的電子寵物', rarity: 'legendary', check: h => Object.keys(h.pets || {}).length >= 16 },
+      { id: 'ac_pet_lv5', cat: '養成', title: '首次進化', desc: '任一隻電子寵物升到 Lv.5 進化', rarity: 'rare', check: h => Object.values(h.pets || {}).some(p => p.level >= 5) },
+      { id: 'ac_pet_lv10', cat: '養成', title: '究極型態', desc: '任一隻電子寵物升到 Lv.10 最終進化', rarity: 'mythic', check: h => Object.values(h.pets || {}).some(p => p.level >= 10) },
+      { id: 'ac_feed_5', cat: '養成', title: '愛心飼主', desc: '累計餵食肉肉 5 次', rarity: 'common', check: h => (h.totalFeeds || 0) >= 5 },
+      { id: 'ac_xp_100', cat: '任務', title: '公會新星', desc: '玩家總 XP 達到 100', rarity: 'common', check: h => h.xp >= 100 },
+      { id: 'ac_xp_500', cat: '任務', title: '精英冒險家', desc: '玩家總 XP 達到 500', rarity: 'legendary', check: h => h.xp >= 500 },
+      { id: 'ac_gold_50', cat: '任務', title: '小小存錢筒', desc: '累計持有 50 以上遊戲金', rarity: 'uncommon', check: h => h.gameGold >= 50 },
+      { id: 'ac_gacha_1', cat: '轉蛋', title: '轉蛋新手', desc: '進行第 1 次轉蛋', rarity: 'common', check: h => (h.totalPulls || 0) >= 1 },
+      { id: 'ac_gacha_10', cat: '轉蛋', title: '十連歐皇', desc: '累計轉蛋達 10 次', rarity: 'rare', check: h => (h.totalPulls || 0) >= 10 },
+      { id: 'ac_gacha_50', cat: '轉蛋', title: '神獸呼喚者', desc: '累計轉蛋達 50 次', rarity: 'secret', check: h => (h.totalPulls || 0) >= 50 },
+      { id: 'ac_str_3', cat: '連勝', title: '三日火苗', desc: '連勝達到 3 天', rarity: 'common', check: h => h.streak >= 3 },
+      { id: 'ac_str_7', cat: '連勝', title: '一週霸主', desc: '連勝達到 7 天', rarity: 'aether', check: h => h.streak >= 7 },
+      { id: 'ac_str_30', cat: '連勝', title: '永不熄滅', desc: '連勝達到 30 天', rarity: 'nightmare', check: h => h.streak >= 30 }
+    ];
+
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function createDefaultData() {
+      const today = getTodayStr();
+      return {
+        parentPin: '1234',
+        currentHero: 'brother',
+        heroes: {
+          brother: {
+            name: '哥哥', grade: '小五', avatar: '⚡',
+            gameGold: 0, drinkCoins: 0, xp: 0, streak: 0, shards: 5, meat: 3,
+            totalPulls: 0, totalFeeds: 0,
+            lastSettledDate: null,
+            inventory: [],
+            petShards: {},
+            pets: {},
+            activePetId: null,
+            logs: [{ id: 'init-b', time: today, text: '歡迎哥哥加入！新系統已贈送 5 碎片＋3 塊肉肉，快去轉蛋召喚寵物吧！', type: 'info' }],
+            mainQuests: [
+              { id: 'bm1', text: '在校守秩序、不影響同學', pending: false },
+              { id: 'bm2', text: '認真聽課、抄一點筆記在課本上', pending: false },
+              { id: 'bm3', text: '作業所需課本／資料、聯絡簿相關資料皆有帶回', pending: false },
+              { id: 'bm4', text: '完成作業且字體整齊、聯絡簿字體整齊', pending: false }
+            ],
+            bonusQuests: [
+              { id: 'bb1', text: '拿課本複習課業', unitLabel: '10分鐘', step: 10, unitVal: 0, note: '每 10 分鐘 +1 遊戲金' },
+              { id: 'bb2', text: '自製複習筆記', unitLabel: '10分鐘', step: 10, unitVal: 0, note: '每 10 分鐘 +1 遊戲金' },
+              { id: 'bb3', text: '寫評量', unitLabel: '頁', step: 1, unitVal: 0, note: '1頁 +1 遊戲金（多頁需連續頁數，不可挑份量少的頁數）' }
+            ],
+            lifeQuests: [
+              { id: 'bl1', text: '把髒衣服放進髒衣籃', pending: false },
+              { id: 'bl2', text: '處理餐袋（餐具拿出來洗／放好）', pending: false },
+              { id: 'bl3', text: '刷牙', pending: false }
+            ],
+            englishQuests: [
+              { id: 'be1', text: '佳音英文作業寫整齊', shards: 2, xp: 25, pending: false },
+              { id: 'be2', text: '佳音英文認真上課', shards: 1, xp: 15, pending: false }
+            ],
+            sideQuests: [
+              { id: 'bs1', title: '將學校桌椅及櫃子整理好（獲老師認可）', rewardType: 'gameGold', rewardAmount: 100, xp: 50, pending: false, claimed: false }
+            ]
+          },
+          sister: {
+            name: '妹妹', grade: '小三', avatar: '🎀',
+            gameGold: 0, drinkCoins: 0, xp: 0, streak: 0, shards: 5, meat: 3,
+            totalPulls: 0, totalFeeds: 0,
+            lastSettledDate: null,
+            inventory: [],
+            petShards: {},
+            pets: {},
+            activePetId: null,
+            logs: [{ id: 'init-s', time: today, text: '歡迎妹妹加入！新系統已贈送 5 碎片＋3 塊肉肉，快去轉蛋召喚可愛寵物吧！', type: 'info' }],
+            mainQuests: [],
+            bonusQuests: [
+              { id: 'sb1', text: '拿課本複習課業', unitLabel: '10分鐘', step: 10, unitVal: 0, note: '每 10 分鐘 +1 遊戲金' },
+              { id: 'sb2', text: '自製複習筆記', unitLabel: '10分鐘', step: 10, unitVal: 0, note: '每 10 分鐘 +1 遊戲金' },
+              { id: 'sb3', text: '寫評量', unitLabel: '頁', step: 1, unitVal: 0, note: '1頁 +1 遊戲金（多頁需連續頁數，不可挑份量少的頁數）' }
+            ],
+            lifeQuests: [
+              { id: 'sl1', text: '把髒衣服放進髒衣籃', pending: false },
+              { id: 'sl2', text: '處理餐袋（餐具拿出來洗／放好）', pending: false },
+              { id: 'sl3', text: '刷牙', pending: false }
+            ],
+            englishQuests: [
+              { id: 'se1', text: '佳音英文作業寫整齊', shards: 2, xp: 25, pending: false },
+              { id: 'se2', text: '佳音英文認真上課', shards: 1, xp: 15, pending: false }
+            ],
+            sideQuests: [
+              { id: 'ss1', title: '協助家中臨時小任務', rewardType: 'drinkCoins', rewardAmount: 1, xp: 20, pending: false, claimed: false }
+            ]
+          }
+        }
+      };
+    }
+
+    // ==================== 狀態與自動上鎖計時器 ====================
+    let appData = loadData();
+    let isParentMode = false;
+    let remainingLockSec = AUTO_LOCK_SECONDS;
+    let autoLockTimer = null;
+    let currentSubTab = 'quests';
+    let currentPetPage = 1;
+    let currentAchCat = '蒐集';
+    let redeemContext = { currency: 'drinkCoins', op: 'add' };
+    let milestoneQueue = [];
+
+    function getHero() {
+      return appData.heroes[appData.currentHero];
+    }
+
+    function startAutoLockTimer() {
+      stopAutoLockTimer();
+      remainingLockSec = AUTO_LOCK_SECONDS;
+      updateTimerBadge();
+      autoLockTimer = setInterval(() => {
+        remainingLockSec -= 1;
+        updateTimerBadge();
+        if (remainingLockSec <= 0) {
+          lockParentMode('超過 2 分鐘未操作，已自動上鎖');
+        }
+      }, 1000);
+    }
+
+    function resetAutoLockTimer() {
+      if (!isParentMode) return;
+      remainingLockSec = AUTO_LOCK_SECONDS;
+      updateTimerBadge();
+    }
+
+    function stopAutoLockTimer() {
+      if (autoLockTimer) {
+        clearInterval(autoLockTimer);
+        autoLockTimer = null;
+      }
+      updateTimerBadge();
+    }
+
+    function ensurePetFields(h, key) {
+      if (typeof h.meat !== 'number') h.meat = 3;
+      if (typeof h.totalPulls !== 'number') h.totalPulls = 0;
+      if (typeof h.totalFeeds !== 'number') h.totalFeeds = 0;
+      if (!h.petShards) h.petShards = {};
+      if (!h.pets) h.pets = {};
+      if (!Array.isArray(h.unlockedAchievements)) h.unlockedAchievements = [];
+      if (!('activePetId' in h)) h.activePetId = null;
+      if (key === 'brother' && !h.bonusQuests) {
+        h.bonusQuests = [
+          { id: 'bb1', text: '拿課本複習課業', unitLabel: '10分鐘', step: 10, unitVal: 0, note: '每 10 分鐘 +1 遊戲金' },
+          { id: 'bb2', text: '自製複習筆記', unitLabel: '10分鐘', step: 10, unitVal: 0, note: '每 10 分鐘 +1 遊戲金' },
+          { id: 'bb3', text: '寫評量', unitLabel: '頁', step: 1, unitVal: 0, note: '1頁 +1 遊戲金（多頁需連續頁數，不可挑份量少的頁數）' }
+        ];
+      }
+      if (key === 'sister' && (!h.bonusQuests || h.bonusQuests.length === 0)) {
+        h.bonusQuests = [
+          { id: 'sb1', text: '拿課本複習課業', unitLabel: '10分鐘', step: 10, unitVal: 0, note: '每 10 分鐘 +1 遊戲金' },
+          { id: 'sb2', text: '自製複習筆記', unitLabel: '10分鐘', step: 10, unitVal: 0, note: '每 10 分鐘 +1 遊戲金' },
+          { id: 'sb3', text: '寫評量', unitLabel: '頁', step: 1, unitVal: 0, note: '1頁 +1 遊戲金（多頁需連續頁數，不可挑份量少的頁數）' }
+        ];
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      checkNewMilestones();
+      if (window.__cloudPushState) {
+        window.__cloudPushState(appData);
+      }
+    }
+
+    function checkNewMilestones() {
+      const hero = getHero();
+      if (!hero) return;
+      if (!Array.isArray(hero.unlockedAchievements)) {
+        hero.unlockedAchievements = [];
+      }
+      const newlyUnlocked = [];
+      ACHIEVEMENTS.forEach(a => {
+        if (!hero.unlockedAchievements.includes(a.id) && a.check(hero)) {
+          hero.unlockedAchievements.push(a.id);
+          newlyUnlocked.push(a);
+          addLog(hero, `🏅 解鎖里程碑勳章：【${RARITIES[a.rarity].label}】${a.title}`);
+        }
+      });
+      if (newlyUnlocked.length > 0) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+        milestoneQueue.push(...newlyUnlocked);
+        showNextMilestoneModal();
+      }
+    }
+
+    function showNextMilestoneModal() {
+      const modal = document.getElementById('modal-milestone');
+      if (!modal || !modal.classList.contains('hidden')) return;
+      if (milestoneQueue.length === 0) return;
+
+      const ach = milestoneQueue.shift();
+      const rar = RARITIES[ach.rarity] || RARITIES.common;
+      const catIcons = { '蒐集': '🎒', '養成': '🐾', '任務': '⚔️', '轉蛋': '🎰', '連勝': '🔥' };
+
+      document.getElementById('milestone-medal-icon').textContent = catIcons[ach.cat] || '🏆';
+      document.getElementById('milestone-cat-badge').textContent = `${ach.cat}里程碑`;
+      const rarEl = document.getElementById('milestone-rarity-badge');
+      rarEl.textContent = rar.label;
+      rarEl.className = `text-[11px] font-black px-2.5 py-0.5 rounded-full ${rar.badge}`;
+      document.getElementById('milestone-title').textContent = ach.title;
+      document.getElementById('milestone-desc').textContent = ach.desc;
+
+      const layer = document.getElementById('milestone-confetti-layer');
+      layer.innerHTML = '';
+      const colors = ['#facc15', '#4ade80', '#38bdf8', '#f472b6', '#c084fc'];
+      for (let i = 0; i < 24; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDelay = `${Math.random() * 0.25}s`;
+        layer.appendChild(piece);
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeMilestoneModal() {
+      closeModal('modal-milestone');
+      if (milestoneQueue.length > 0) {
+        setTimeout(showNextMilestoneModal, 220);
+      }
+    }
+
+    function updateTimerBadge() {
+      const badge = document.getElementById('parent-timer-badge');
+      if (!badge) return;
+      if (isParentMode) {
+        badge.classList.remove('hidden');
+        badge.textContent = `${remainingLockSec}s`;
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    ['click', 'keydown', 'touchstart'].forEach(evt => {
+      document.addEventListener(evt, () => {
+        if (isParentMode) resetAutoLockTimer();
+      }, { passive: true });
+    });
+
+    function lockParentMode(msg = '已切換回小孩模式') {
+      isParentMode = false;
+      stopAutoLockTimer();
+      render();
+      if (msg) showToast(msg, 'sky');
+    }
+
+    function getRankInfo(xp) {
+      let rankTitle = RANKS[0].title;
+      let level = 1;
+      for (let i = 0; i < RANKS.length; i++) {
+        if (xp >= RANKS[i].minXp) {
+          rankTitle = RANKS[i].title;
+          level = i + 1;
+        }
+      }
+      return { level, rankTitle, currentLevelProgress: xp % 100 };
+    }
+
+    function countPending(hero) {
+      const bonusPending = (hero.bonusQuests || []).filter(b => b.unitVal > 0).length;
+      return (
+        hero.mainQuests.filter(q => q.pending).length +
+        bonusPending +
+        hero.lifeQuests.filter(q => q.pending).length +
+        hero.englishQuests.filter(q => q.pending).length +
+        hero.sideQuests.filter(sq => sq.pending && !sq.claimed).length
+      );
+    }
+
+    function addLog(hero, text, type = 'reward') {
+      hero.logs.unshift({
+        id: 'log-' + Date.now() + Math.random().toString(16).slice(2, 6),
+        time: new Date().toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }),
+        text,
+        type
+      });
+      if (hero.logs.length > 40) hero.logs.pop();
+    }
+
+    function showToast(msg, color = 'emerald') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        emerald: 'bg-emerald-400 border-emerald-700 text-emerald-950',
+        sky: 'bg-sky-300 border-sky-700 text-sky-950',
+        amber: 'bg-amber-300 border-amber-700 text-amber-950',
+        purple: 'bg-purple-400 border-purple-700 text-white',
+        rose: 'bg-rose-400 border-rose-700 text-white'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto border-2 rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm font-black shadow-lg animate-pop ${colors[color] || colors.emerald}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2500);
+    }
+
+    // ==================== 介面切換與渲染 ====================
+    function switchCharacter(heroKey) {
+      appData.currentHero = heroKey;
+      saveData();
+      render();
+    }
+
+    function switchSubTab(tab) {
+      currentSubTab = tab;
+      document.getElementById('view-quests').classList.toggle('hidden', tab !== 'quests');
+      document.getElementById('view-inventory').classList.toggle('hidden', tab !== 'inventory');
+      document.getElementById('view-achievements').classList.toggle('hidden', tab !== 'achievements');
+      document.getElementById('view-logs').classList.toggle('hidden', tab !== 'logs');
+      renderSubTabs();
+    }
+
+    function renderSubTabs() {
+      const isSister = appData.currentHero === 'sister';
+      const activeClass = isSister ? 'bg-pink-300 text-pink-950' : 'bg-emerald-300 text-emerald-950';
+      const inactiveClass = 'bg-white text-slate-600 hover:bg-slate-50';
+      ['quests', 'inventory', 'achievements', 'logs'].forEach(t => {
+        const btn = document.getElementById(`subtab-${t}`);
+        if (btn) btn.className = `mc-btn px-4 py-2 rounded-xl text-sm font-black whitespace-nowrap ${currentSubTab === t ? activeClass : inactiveClass}`;
+      });
+    }
+
+    function render() {
+      const heroKey = appData.currentHero;
+      const hero = getHero();
+      const isBrother = heroKey === 'brother';
+
+      document.body.classList.toggle('theme-sister', !isBrother);
+
+      // 家長模式 UI 同步
+      document.getElementById('parent-banner').classList.toggle('hidden', !isParentMode);
+      document.getElementById('parent-lock-icon').textContent = isParentMode ? '🔓' : '🔒';
+      document.getElementById('parent-btn-text').textContent = isParentMode ? '已解鎖' : '家長模式';
+      document.getElementById('btn-parent-toggle').className = isParentMode
+        ? 'mc-btn bg-emerald-400 hover:bg-emerald-300 text-emerald-950 text-xs sm:text-sm font-black px-3 sm:px-4 py-2 rounded-xl flex items-center gap-1.5'
+        : 'mc-btn bg-amber-300 hover:bg-amber-200 text-amber-950 text-xs sm:text-sm font-black px-3 sm:px-4 py-2 rounded-xl flex items-center gap-1.5';
+      document.querySelectorAll('.parent-only').forEach(el => el.classList.toggle('hidden', !isParentMode));
+      updateTimerBadge();
+
+      const pendingTotal = countPending(hero);
+      document.getElementById('banner-pending-count').textContent = `待檢查：${pendingTotal} 項`;
+
+      // Header 主題
+      const logoIcon = document.getElementById('header-logo-icon');
+      const subtitle = document.getElementById('header-subtitle');
+      if (isBrother) {
+        logoIcon.textContent = '⚔️';
+        logoIcon.className = 'w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-300 to-yellow-200 border-2 border-[#3a4f41] flex items-center justify-center text-2xl shadow-sm';
+        subtitle.textContent = '每日任務與電子寵物養成面板';
+      } else {
+        logoIcon.textContent = '🎀';
+        logoIcon.className = 'w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-300 to-purple-200 border-2 border-[#6d4c7d] flex items-center justify-center text-2xl shadow-sm';
+        subtitle.textContent = '每日任務與電子寵物養成面板';
+      }
+
+      document.getElementById('tab-brother').className = `mc-btn text-left p-3 sm:p-4 rounded-2xl transition-all flex items-center gap-3 relative overflow-hidden ${isBrother ? 'bg-gradient-to-r from-emerald-100 via-sky-100 to-yellow-100 ring-2 ring-emerald-500' : 'bg-white/75 opacity-75 hover:opacity-100'}`;
+      document.getElementById('tab-sister').className = `mc-btn text-left p-3 sm:p-4 rounded-2xl transition-all flex items-center gap-3 relative overflow-hidden ${!isBrother ? 'bg-gradient-to-r from-pink-100 via-sky-100 to-purple-100 ring-2 ring-pink-400' : 'bg-white/75 opacity-75 hover:opacity-100'}`;
+
+      const rank = getRankInfo(hero.xp);
+      const equippedItem = hero.equippedItemId ? hero.inventory.find(i => i.id === hero.equippedItemId) : null;
+      const avatarEl = document.getElementById('hero-avatar');
+      const eqBadge = document.getElementById('hero-equipped-badge');
+      const eqTitle = document.getElementById('hero-equipped-title');
+      avatarEl.innerHTML = isBrother ? AVATAR_SVGS.brother : AVATAR_SVGS.sister;
+      let avatarRing = '';
+      if (equippedItem) {
+        if (equippedItem.rarity === 'legendary') avatarRing = ' ring-legendary';
+        else if (equippedItem.rarity === 'epic') avatarRing = ' ring-epic';
+        else if (equippedItem.rarity === 'rare') avatarRing = ' ring-rare';
+        eqBadge.textContent = equippedItem.icon;
+        eqBadge.classList.remove('hidden');
+        eqTitle.textContent = `裝備中：${equippedItem.icon} ${equippedItem.name}`;
+        eqTitle.classList.remove('hidden');
+      } else {
+        eqBadge.classList.add('hidden');
+        eqTitle.classList.add('hidden');
+      }
+      avatarEl.className = (isBrother
+        ? 'w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-100 to-yellow-100 border-2 border-emerald-400 flex items-center justify-center shadow-inner animate-float overflow-hidden p-1'
+        : 'w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-100 to-purple-100 border-2 border-pink-400 flex items-center justify-center shadow-inner animate-float overflow-hidden p-1') + avatarRing;
+      document.getElementById('hero-name').textContent = hero.name;
+      document.getElementById('hero-rank-badge').textContent = `Lv.${rank.level} ${rank.rankTitle}`;
+      document.getElementById('stat-streak').textContent = hero.streak;
+      document.getElementById('stat-xp').textContent = hero.xp;
+      document.getElementById('xp-bar-text').textContent = `${rank.currentLevelProgress} / 100 XP`;
+      document.getElementById('xp-bar-fill').style.width = `${rank.currentLevelProgress}%`;
+
+      document.getElementById('wallet-gamegold').classList.remove('hidden');
+      document.getElementById('wallets-grid').className = 'grid grid-cols-1 sm:grid-cols-3 gap-3';
+      document.getElementById('wallet-chest-label').textContent = '消耗碎片轉蛋召喚電子寵物';
+
+      document.getElementById('stat-gamegold').textContent = Number.isInteger(hero.gameGold) ? hero.gameGold : hero.gameGold.toFixed(1);
+      document.getElementById('stat-drinkcoins').textContent = hero.drinkCoins;
+      document.getElementById('stat-shards').textContent = hero.shards;
+
+      // 兌換商店餘額同步
+      const shopGameGoldCard = document.getElementById('shop-bal-gamegold');
+      const shopSwitchItem = document.getElementById('shop-item-switch');
+      const shopBalanceGrid = document.getElementById('shop-balance-grid');
+      const inlineCurrencySelect = document.getElementById('inline-redeem-currency');
+      shopGameGoldCard.classList.remove('hidden');
+      shopSwitchItem.classList.remove('hidden');
+      shopBalanceGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+      if (inlineCurrencySelect && !inlineCurrencySelect.querySelector('option[value="gameGold"]')) {
+        inlineCurrencySelect.innerHTML = `<option value="drinkCoins">🧋 飲料幣</option><option value="gameGold">💎 遊戲金</option>`;
+      }
+      document.getElementById('shop-stat-gamegold').textContent = Number.isInteger(hero.gameGold) ? hero.gameGold : hero.gameGold.toFixed(1);
+      document.getElementById('shop-stat-drinkcoins').textContent = hero.drinkCoins;
+      const shopHint = document.getElementById('shop-parent-hint');
+      shopHint.textContent = isParentMode ? '🔓 家長模式：可點擊兌換' : '🔒 兌換需家長解鎖';
+      shopHint.className = isParentMode
+        ? 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300'
+        : 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600';
+
+      document.getElementById('today-date-label').textContent = `今日冒險日期：${getTodayStr()}`;
+
+      renderMainQuests(hero, isBrother);
+      renderBonusQuests(hero, isBrother);
+      renderLifeQuests(hero);
+      renderEnglishQuests(hero);
+      renderSideQuests(hero);
+      renderPetSystem(hero);
+      renderAchievements(hero);
+      renderLogs(hero);
+      renderSubTabs();
+    }
+
+    // ==================== 額外加遊戲金任務 ====================
+    function renderBonusQuests(hero, isBrother) {
+      const sec = document.getElementById('section-bonus-quests');
+      if (!sec) return;
+      sec.classList.remove('hidden');
+
+      const list = hero.bonusQuests || [];
+      const totalBonus = list.reduce((s, b) => s + b.unitVal, 0);
+      document.getElementById('preview-bonus-gold').textContent = totalBonus;
+
+      document.getElementById('list-bonus-quests').innerHTML = list.map(b => {
+        const displayQty = b.step === 10 ? `${b.unitVal * 10} 分鐘` : `${b.unitVal} 頁`;
+        return `
+        <div class="mc-inset rounded-2xl p-3.5 space-y-2 border-l-4 ${b.unitVal > 0 ? 'border-l-amber-500 bg-yellow-50/80' : 'border-l-slate-300'}">
+          <div>
+            <p class="text-sm font-black text-slate-800">${b.text}</p>
+            <p class="text-[11px] font-bold text-slate-500 mt-0.5">${b.note}</p>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <button onclick="adjustBonusQuest('${b.id}', -1)" class="mc-btn bg-white px-2.5 py-1 rounded-xl text-sm font-black">−</button>
+            <div class="text-center">
+              <p class="text-xs font-black text-amber-800">${displayQty}</p>
+              <p class="text-[10px] font-pixel text-sky-700">+$${b.unitVal} 遊戲金</p>
+            </div>
+            <button onclick="adjustBonusQuest('${b.id}', 1)" class="mc-btn bg-yellow-300 hover:bg-yellow-200 px-2.5 py-1 rounded-xl text-sm font-black">＋</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function adjustBonusQuest(id, delta) {
+      const hero = getHero();
+      const b = (hero.bonusQuests || []).find(item => item.id === id);
+      if (!b) return;
+      b.unitVal = Math.max(0, b.unitVal + delta);
+      saveData();
+      render();
+      if (delta > 0) showToast(`已回報「${b.text}」，待爸媽檢查核准 +$${b.unitVal} 遊戲金`, 'amber');
+    }
+
+    // ==================== 電子寵物、轉蛋、餵肉進化與 200 頁倉庫 ====================
+    function getPetStage(petDef, level) {
+      if (level >= 10) return { stage: 3, ...petDef.stages[2] };
+      if (level >= 5) return { stage: 2, ...petDef.stages[1] };
+      return { stage: 1, ...petDef.stages[0] };
+    }
+
+    function renderPetSystem(hero) {
+      ensurePetFields(hero, appData.currentHero);
+      const ownedCount = Object.keys(hero.pets).length;
+      document.getElementById('inv-count').textContent = ownedCount;
+      document.getElementById('pet-meat-count').textContent = hero.meat;
+      document.getElementById('gacha-shard-count').textContent = hero.shards;
+      document.getElementById('pet-page-num').textContent = currentPetPage;
+
+      // 主戰電子寵物區
+      const panel = document.getElementById('active-pet-panel');
+      const activeId = hero.activePetId && hero.pets[hero.activePetId] ? hero.activePetId : Object.keys(hero.pets)[0];
+      if (!activeId) {
+        panel.innerHTML = `<div class="w-full text-center py-6 text-sm font-bold text-slate-500">目前還沒有電子寵物！快點上方「轉蛋機」抽滿 10 個同款召喚碎片來合成吧 🎲</div>`;
+      } else {
+        const petState = hero.pets[activeId];
+        const petDef = PET_CATALOG.find(p => p.id === activeId);
+        const st = getPetStage(petDef, petState.level);
+        const rar = RARITIES[petDef.rarity];
+        const nextXp = petState.level * 20;
+        const pct = Math.min(100, (petState.xp / nextXp) * 100);
+        panel.innerHTML = `
+          <button onclick="interactPet('${activeId}')" class="w-28 h-28 rounded-3xl border-4 ${rar.border} flex flex-col items-center justify-center shrink-0 shadow-md hover:scale-105 active:scale-95 transition-transform bg-white">
+            <span class="text-6xl animate-float">${st.i}</span>
+          </button>
+          <div class="flex-1 w-full space-y-2 text-center sm:text-left">
+            <div class="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
+              <span class="text-xl font-black text-slate-800">${st.n}</span>
+              <span class="text-[11px] font-black px-2 py-0.5 rounded-full ${rar.badge}">${rar.label}</span>
+              <span class="text-[11px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Lv.${petState.level}（形態 ${st.stage}/3）</span>
+            </div>
+            <p class="text-xs font-bold text-slate-500">點擊寵物可摸摸頭互動｜Lv.5 與 Lv.10 自動進化新形態！</p>
+            <div>
+              <div class="flex justify-between text-[11px] font-bold text-slate-600 mb-1">
+                <span>寵物經驗值</span>
+                <span class="font-pixel">${petState.xp} / ${nextXp} XP</span>
+              </div>
+              <div class="mc-inset h-3.5 rounded-full overflow-hidden p-0.5 bg-white">
+                <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-sky-400 transition-all" style="width: ${pct}%"></div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1">
+              <button onclick="feedPet('${activeId}')" class="mc-btn bg-amber-300 hover:bg-amber-200 text-amber-950 font-black text-xs px-4 py-2 rounded-xl">
+                🍖 餵肉肉（+20 XP / 耗 1 肉）
+              </button>
+              <button onclick="interactPet('${activeId}')" class="mc-btn bg-pink-200 hover:bg-pink-100 text-pink-950 font-black text-xs px-4 py-2 rounded-xl">
+                💖 摸摸頭互動
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // 倉庫 16 格（支援第 1 ~ 200 頁）
+      const startIdx = (currentPetPage - 1) * 16;
+      const slots = [];
+      for (let i = 0; i < 16; i++) {
+        const def = PET_CATALOG[startIdx + i];
+        if (!def) {
+          slots.push(`<div class="mc-inset rounded-2xl p-3 flex flex-col items-center justify-center text-slate-300 min-h-[126px] border-dashed"><span class="text-xl">➕</span><span class="text-[10px] font-bold mt-1">空格 ${startIdx + i + 1}</span></div>`);
+          continue;
+        }
+        const rar = RARITIES[def.rarity];
+        const owned = hero.pets[def.id];
+        const frag = hero.petShards[def.id] || 0;
+        const canCraft = !owned && frag >= 10;
+        const st = owned ? getPetStage(def, owned.level) : def.stages[0];
+
+        slots.push(`
+          <div class="border-2 rounded-2xl p-2.5 text-center space-y-1 flex flex-col justify-between min-h-[126px] ${rar.border} ${hero.activePetId === def.id ? 'ring-2 ring-emerald-500' : ''}">
+            <div class="text-3xl ${owned ? '' : 'opacity-45 grayscale'}">${owned ? st.i : def.stages[0].i}</div>
+            <p class="text-xs font-black text-slate-800 truncate">${owned ? st.n : def.stages[0].n}</p>
+            <div class="flex items-center justify-center gap-1 flex-wrap">
+              <span class="text-[9px] font-black px-1.5 py-0.5 rounded-full ${rar.badge}">${rar.label}</span>
+              ${owned ? `<span class="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Lv.${owned.level}</span>` : `<span class="text-[9px] font-bold text-slate-500">${frag}/10</span>`}
+            </div>
+            ${owned
+              ? `<button onclick="setActivePet('${def.id}')" class="mc-btn w-full py-1 rounded-xl text-[10px] font-black ${hero.activePetId === def.id ? 'bg-emerald-300 text-emerald-950' : 'bg-white text-slate-700'}">${hero.activePetId === def.id ? '主戰中' : '設為主戰'}</button>`
+              : canCraft
+                ? `<button onclick="craftPet('${def.id}')" class="mc-btn w-full py-1 rounded-xl text-[10px] font-black bg-amber-300 text-amber-950 animate-pulse">✨ 合成召喚</button>`
+                : `<span class="text-[9px] font-bold text-slate-400">碎片 ${frag}/10</span>`
+            }
+          </div>
+        `);
+      }
+      document.getElementById('pet-warehouse-grid').innerHTML = slots.join('');
+    }
+
+    function changePetPage(delta) {
+      currentPetPage = Math.max(1, Math.min(200, currentPetPage + delta));
+      renderPetSystem(getHero());
+    }
+
+    function pickRarityKey() {
+      const r = Math.random();
+      let acc = 0;
+      for (const [k, v] of Object.entries(RARITIES)) {
+        acc += v.rate;
+        if (r <= acc) return k;
+      }
+      return 'common';
+    }
+
+    function rollGacha(count) {
+      const hero = getHero();
+      if (hero.shards < count) {
+        showToast(`碎片不足！需要 ${count} 個寶物碎片才能轉蛋`, 'rose');
+        return;
+      }
+      hero.shards -= count;
+      hero.totalPulls = (hero.totalPulls || 0) + count;
+
+      const results = [];
+      for (let i = 0; i < count; i++) {
+        const rk = pickRarityKey();
+        let pool = PET_CATALOG.filter(p => p.rarity === rk);
+        if (!pool.length) pool = PET_CATALOG;
+        const picked = pool[Math.floor(Math.random() * pool.length)];
+        hero.petShards[picked.id] = (hero.petShards[picked.id] || 0) + 1;
+        results.push(picked);
+      }
+
+      const box = document.getElementById('gacha-result-box');
+      box.classList.remove('hidden');
+      box.innerHTML = `<p class="text-xs font-black text-purple-800">🎉 本次轉蛋獲得召喚碎片（集滿 10 個可合成）：</p><div class="flex flex-wrap gap-1.5">${results.map(p => `<span class="px-2 py-1 rounded-xl text-[11px] font-black border ${RARITIES[p.rarity].badge}">${p.stages[0].i} ${p.stages[0].n} +1</span>`).join('')}</div>`;
+
+      addLog(hero, `轉蛋 ${count} 抽：獲得 ${results.slice(0, 3).map(r => r.stages[0].n).join('、')}${results.length > 3 ? '…' : ''} 召喚碎片`);
+      saveData();
+      render();
+      showToast(`🎰 轉蛋完成！獲得 ${count} 個召喚碎片`, 'purple');
+    }
+
+    function openOddsInfo() {
+      const text = Object.values(RARITIES).map(r => `${r.label} ${(r.rate * 100).toFixed(0)}%`).join(' ｜ ');
+      showToast(text, 'sky');
+    }
+
+    function craftPet(petId) {
+      const hero = getHero();
+      if ((hero.petShards[petId] || 0) < 10) return;
+      hero.petShards[petId] -= 10;
+      const def = PET_CATALOG.find(p => p.id === petId);
+      hero.pets[petId] = { level: 1, xp: 0 };
+      hero.activePetId = petId;
+      addLog(hero, `🎊 合成召喚【${RARITIES[def.rarity].label}】${def.stages[0].i} ${def.stages[0].n}！`);
+      saveData();
+      render();
+      showToast(`🎊 恭喜召喚 ${def.stages[0].i} ${def.stages[0].n}！`, 'emerald');
+    }
+
+    function setActivePet(petId) {
+      const hero = getHero();
+      hero.activePetId = petId;
+      saveData();
+      render();
+    }
+
+    function feedPet(petId) {
+      const hero = getHero();
+      if (hero.meat < 1) {
+        showToast('肉肉飼料不夠囉！完成每日任務與生活自理就能獲得肉肉 🍖', 'rose');
+        return;
+      }
+      const pet = hero.pets[petId];
+      const def = PET_CATALOG.find(p => p.id === petId);
+      if (!pet || !def) return;
+      const oldStage = getPetStage(def, pet.level).stage;
+      hero.meat -= 1;
+      hero.totalFeeds = (hero.totalFeeds || 0) + 1;
+      pet.xp += 20;
+      while (pet.xp >= pet.level * 20) {
+        pet.xp -= pet.level * 20;
+        pet.level += 1;
+      }
+      const newStage = getPetStage(def, pet.level);
+      if (newStage.stage > oldStage) {
+        addLog(hero, `✨ 寵物進化！${def.stages[0].n} 進化成【${newStage.n}】(Lv.${pet.level})！`);
+        showToast(`🌟 超帥進化！進化成 ${newStage.i} ${newStage.n}！`, 'amber');
+      } else {
+        showToast(`🍖 餵食成功！${newStage.n} +20 XP (Lv.${pet.level})`, 'emerald');
+      }
+      saveData();
+      render();
+    }
+
+    function interactPet(petId) {
+      const def = PET_CATALOG.find(p => p.id === petId);
+      const msgs = ['好開心搖尾巴～', '蹭蹭你的手！', '發出幸福的呼嚕聲～', '跳起來給你一個讚！'];
+      showToast(`💖 ${def.stages[0].i} ${msgs[Math.floor(Math.random() * msgs.length)]}`, 'purple');
+    }
+
+    // ==================== 5 大成就列表 ====================
+    function renderAchievements(hero) {
+      const unlocked = ACHIEVEMENTS.filter(a => a.check(hero)).length;
+      document.getElementById('ach-summary-badge').textContent = `已達成：${unlocked} / ${ACHIEVEMENTS.length}`;
+
+      document.getElementById('ach-cat-tabs').innerHTML = ACH_CATEGORIES.map(cat => `
+        <button onclick="switchAchCat('${cat}')" class="mc-btn px-3 py-1.5 rounded-xl text-xs font-black whitespace-nowrap ${currentAchCat === cat ? 'bg-amber-300 text-amber-950' : 'bg-white text-slate-600'}">
+          ${cat}
+        </button>
+      `).join('');
+
+      document.getElementById('ach-list-grid').innerHTML = ACHIEVEMENTS.filter(a => a.cat === currentAchCat).map(a => {
+        const done = a.check(hero);
+        const rar = RARITIES[a.rarity];
+        return `
+          <div class="border-2 rounded-2xl p-3 flex items-center justify-between gap-3 ${done ? rar.border : 'border-slate-200 bg-slate-50 opacity-75'}">
+            <div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <p class="text-sm font-black text-slate-800">${done ? '✅' : '🔒'} ${a.title}</p>
+                <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${rar.badge}">${rar.label}</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">${a.desc}</p>
+            </div>
+            <span class="text-xs font-black shrink-0 ${done ? 'text-emerald-700' : 'text-slate-400'}">${done ? '已達成' : '未達成'}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function switchAchCat(cat) {
+      currentAchCat = cat;
+      renderAchievements(getHero());
+    }
+
+    function renderMainQuests(hero, isBrother) {
+      const section = document.getElementById('section-main-quests');
+      section.classList.toggle('hidden', !isBrother);
+      if (!isBrother) return;
+
+      const pendingCount = hero.mainQuests.filter(q => q.pending).length;
+      const earned = pendingCount * 2.5;
+      document.getElementById('preview-gamegold').textContent = Number.isInteger(earned) ? earned : earned.toFixed(1);
+      document.getElementById('main-progress-bar').style.width = `${(pendingCount / hero.mainQuests.length) * 100}%`;
+
+      document.getElementById('list-main-quests').innerHTML = hero.mainQuests.map(q => `
+        <button onclick="toggleQuestPending('mainQuests', '${q.id}')"
+          class="mc-btn w-full text-left p-3 rounded-2xl flex items-start gap-3 transition-all ${q.pending ? 'bg-amber-100 border-amber-500' : 'bg-white hover:bg-sky-50/60'}">
+          <div class="w-7 h-7 rounded-xl border-2 flex items-center justify-center shrink-0 mt-0.5 text-sm font-black ${q.pending ? 'bg-amber-400 border-amber-600 text-amber-950' : 'bg-slate-100 border-slate-300 text-slate-400'}">
+            ${q.pending ? '⏳' : '○'}
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-bold leading-snug text-slate-800">${q.text}</p>
+            <div class="flex items-center justify-between gap-2 mt-1 flex-wrap">
+              <p class="text-[11px] font-black text-sky-600">💎 +2.5 遊戲金 · +10 XP</p>
+              ${q.pending ? `<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-300 text-amber-950">⏳ 待爸媽檢查</span>` : `<span class="text-[10px] font-bold text-slate-400">點我回報完成</span>`}
+            </div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function renderLifeQuests(hero) {
+      const pendingCount = hero.lifeQuests.filter(q => q.pending).length;
+      document.getElementById('preview-life-shards').textContent = pendingCount;
+      document.getElementById('preview-life-xp').textContent = pendingCount * 10;
+
+      document.getElementById('list-life-quests').innerHTML = hero.lifeQuests.map(q => `
+        <button onclick="toggleQuestPending('lifeQuests', '${q.id}')"
+          class="mc-btn w-full text-left p-3 rounded-2xl flex items-start gap-2.5 transition-all ${q.pending ? 'bg-amber-100 border-amber-500' : 'bg-white hover:bg-emerald-50/60'}">
+          <div class="w-7 h-7 rounded-xl border-2 flex items-center justify-center shrink-0 mt-0.5 text-sm font-black ${q.pending ? 'bg-amber-400 border-amber-600 text-amber-950' : 'bg-slate-100 border-slate-300 text-slate-400'}">
+            ${q.pending ? '⏳' : '○'}
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-bold leading-snug text-slate-800">${q.text}</p>
+            <p class="text-[11px] font-black text-purple-600 mt-1">🛡️ +1 碎片 · +10 XP</p>
+            ${q.pending ? `<span class="inline-block mt-1 text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-300 text-amber-950">⏳ 待爸媽檢查</span>` : `<span class="inline-block mt-1 text-[10px] font-bold text-slate-400">點我回報完成</span>`}
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function renderEnglishQuests(hero) {
+      document.getElementById('list-english-quests').innerHTML = hero.englishQuests.map(q => `
+        <button onclick="toggleQuestPending('englishQuests', '${q.id}')"
+          class="mc-btn w-full text-left p-3.5 rounded-2xl flex items-center justify-between gap-3 transition-all ${q.pending ? 'bg-amber-100 border-amber-500' : 'bg-white hover:bg-purple-50/60'}">
+          <div class="flex items-center gap-3">
+            <div class="w-7 h-7 rounded-xl border-2 flex items-center justify-center shrink-0 text-sm font-black ${q.pending ? 'bg-amber-400 border-amber-600 text-amber-950' : 'bg-slate-100 border-slate-300 text-slate-400'}">
+              ${q.pending ? '⏳' : '○'}
+            </div>
+            <div>
+              <p class="text-sm font-bold text-slate-800">${q.text}</p>
+              <p class="text-[11px] font-black text-purple-600 mt-0.5">🛡️ +${q.shards ?? 2} 高階碎片 · ✨ +${q.xp ?? 20} XP</p>
+            </div>
+          </div>
+          ${q.pending ? `<span class="text-[10px] sm:text-xs font-black px-2.5 py-1 rounded-full bg-amber-300 text-amber-950 shrink-0">⏳ 待爸媽檢查</span>` : `<span class="text-[10px] font-bold text-slate-400 shrink-0">點我回報</span>`}
+        </button>
+      `).join('');
+    }
+
+    function renderSideQuests(hero) {
+      const container = document.getElementById('list-side-quests');
+      if (!hero.sideQuests.length) {
+        container.innerHTML = `<div class="mc-inset rounded-2xl p-4 text-center text-xs text-slate-500">目前沒有懸賞任務，家長模式可隨時新增！</div>`;
+        return;
+      }
+      const rewardLabels = {
+        gameGold: amt => `💎 +${amt} 遊戲金`,
+        drinkCoins: amt => `🧋 +${amt} 飲料幣`,
+        shards: amt => `🛡️ +${amt} 寶物碎片`
+      };
+
+      container.innerHTML = hero.sideQuests.map(sq => `
+        <div class="mc-inset rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 border-l-4 ${sq.claimed ? 'border-l-slate-400 opacity-65' : sq.pending ? 'border-l-amber-500 bg-amber-50/70' : 'border-l-amber-400'}">
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-bold ${sq.claimed ? 'line-through text-slate-500' : 'text-slate-800'}">${sq.title}</p>
+            <p class="text-xs font-black text-amber-700 mt-1">
+              懸賞獎勵：${rewardLabels[sq.rewardType](sq.rewardAmount)} · +${sq.xp || 20} XP
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            ${sq.claimed
+              ? `<span class="text-xs font-bold px-2.5 py-1 rounded-xl bg-slate-200 text-slate-600">已完成領獎</span>`
+              : isParentMode
+                ? `<button onclick="claimSideQuest('${sq.id}')" class="mc-btn bg-emerald-400 hover:bg-emerald-300 text-emerald-950 text-xs font-black px-3 py-1.5 rounded-xl">
+                     ✅ 核准發獎
+                   </button>`
+                : `<button onclick="toggleSideQuestPending('${sq.id}')" class="mc-btn ${sq.pending ? 'bg-amber-300 text-amber-950' : 'bg-white text-slate-700'} text-xs font-black px-3 py-1.5 rounded-xl">
+                     ${sq.pending ? '⏳ 待爸媽檢查' : '回報完成'}
+                   </button>`
+            }
+            ${isParentMode
+              ? `<button onclick="deleteSideQuest('${sq.id}')" class="mc-btn bg-rose-300 hover:bg-rose-200 text-rose-950 text-xs font-bold px-2.5 py-1.5 rounded-xl" title="刪除任務">🗑️</button>`
+              : ''
+            }
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderInventory(hero) {
+      document.getElementById('inv-count').textContent = hero.inventory.length;
+      const grid = document.getElementById('inventory-grid');
+      if (!hero.inventory.length) {
+        grid.innerHTML = `<div class="col-span-full mc-inset rounded-2xl p-6 text-center text-sm text-slate-500 font-bold">背包目前空空的，快去完成生活自理與佳音英文集碎片開寶箱吧！</div>`;
+        return;
+      }
+      const rarityClass = {
+        common: 'rarity-common',
+        rare: 'rarity-rare',
+        epic: 'rarity-epic',
+        legendary: 'rarity-legendary'
+      };
+      const grouped = {};
+      hero.inventory.forEach(item => {
+        if (!grouped[item.id]) grouped[item.id] = { ...item, count: 0 };
+        grouped[item.id].count += 1;
+      });
+      grid.innerHTML = Object.values(grouped).map(item => {
+        const isEq = hero.equippedItemId === item.id;
+        return `
+        <div class="border-2 rounded-2xl p-3 text-center space-y-1.5 shadow-sm relative transition-all ${rarityClass[item.rarity] || rarityClass.common} ${isEq ? 'ring-2 ring-amber-400 scale-[1.02]' : ''}">
+          ${item.count > 1 ? `<span class="absolute top-2 right-2 text-[10px] font-black font-pixel px-1.5 py-0.5 rounded-full bg-white/90 border border-current">×${item.count}</span>` : ''}
+          <div class="text-4xl">${item.icon}</div>
+          <p class="text-xs sm:text-sm font-black text-slate-800">${item.name}</p>
+          <span class="inline-block text-[10px] font-black px-2 py-0.5 rounded-full bg-white/80">${item.label}</span>
+          <p class="text-[10px] text-slate-600 leading-tight">${item.desc}</p>
+          <button onclick="equipItem('${item.id}')"
+            class="mc-btn w-full mt-1 py-1.5 rounded-xl text-[11px] font-black ${isEq ? 'bg-amber-300 text-amber-950' : 'bg-white/90 text-slate-700 hover:bg-purple-100'}">
+            ${isEq ? '✅ 裝備中' : '✨ 裝備到頭像'}
+          </button>
+        </div>
+      `;
+      }).join('');
+    }
+
+    function equipItem(itemId) {
+      const hero = getHero();
+      if (hero.equippedItemId === itemId) {
+        hero.equippedItemId = null;
+        showToast('已卸下頭像寶物', 'sky');
+      } else {
+        hero.equippedItemId = itemId;
+        const item = hero.inventory.find(i => i.id === itemId);
+        showToast(`已裝備 ${item ? item.icon + ' ' + item.name : '寶物'}！頭像光環已開啟 ✨`, 'purple');
+      }
+      saveData();
+      render();
+    }
+
+    function renderPoolPreview(heroKey) {
+      const pool = LOOT_POOLS[heroKey];
+      const badgeStyles = {
+        common: 'bg-slate-200 text-slate-700',
+        rare: 'bg-sky-200 text-sky-900',
+        epic: 'bg-purple-200 text-purple-900',
+        legendary: 'bg-amber-200 text-amber-900'
+      };
+      document.getElementById('pool-preview-grid').innerHTML = pool.map(item => `
+        <div class="mc-inset rounded-xl p-2.5 flex items-center gap-2">
+          <span class="text-2xl shrink-0">${item.icon}</span>
+          <div class="min-w-0">
+            <p class="text-xs font-black text-slate-800 truncate">${item.name}</p>
+            <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded-full ${badgeStyles[item.rarity]}">${item.label}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderLogs(hero) {
+      const container = document.getElementById('logs-list');
+      if (!hero.logs.length) {
+        container.innerHTML = `<p class="text-xs text-slate-500 text-center py-4">尚無紀錄</p>`;
+        return;
+      }
+      container.innerHTML = hero.logs.map(log => `
+        <div class="mc-inset rounded-xl px-3.5 py-2.5 flex items-start justify-between gap-3">
+          <p class="text-xs sm:text-sm font-bold text-slate-700">${log.text}</p>
+          <span class="text-[10px] font-mono text-slate-400 shrink-0 mt-0.5">${log.time}</span>
+        </div>
+      `).join('');
+    }
+
+    // ==================== 兩段式確認：小孩回報 / 家長蓋章 ====================
+    function toggleQuestPending(group, id) {
+      const hero = getHero();
+      const q = hero[group].find(item => item.id === id);
+      if (!q) return;
+      q.pending = !q.pending;
+      saveData();
+      render();
+      if (q.pending) {
+        showToast('已標記為「⏳ 待爸媽檢查」，等爸媽蓋章後發獎喔！', 'amber');
+      }
+    }
+
+    function toggleSideQuestPending(id) {
+      const hero = getHero();
+      const sq = hero.sideQuests.find(item => item.id === id);
+      if (!sq || sq.claimed) return;
+      sq.pending = !sq.pending;
+      saveData();
+      render();
+      if (sq.pending) {
+        showToast('懸賞已回報「⏳ 待爸媽檢查」，等爸媽確認後發獎！', 'amber');
+      }
+    }
+
+    function resetTodayChecklist() {
+      if (!isParentMode) return;
+      const hero = getHero();
+      hero.mainQuests.forEach(q => q.pending = false);
+      hero.lifeQuests.forEach(q => q.pending = false);
+      hero.englishQuests.forEach(q => q.pending = false);
+      hero.sideQuests.forEach(sq => { if (!sq.claimed) sq.pending = false; });
+      saveData();
+      render();
+      showToast('已重置所有待檢查狀態！', 'sky');
+    }
+
+    function approveAllPending() {
+      if (!isParentMode) {
+        showToast('請先解鎖「家長模式」才能蓋章發放獎勵喔！', 'amber');
+        return;
+      }
+      const hero = getHero();
+      const isBrother = appData.currentHero === 'brother';
+      const mainDone = hero.mainQuests.filter(q => q.pending).length;
+      const bonusList = (hero.bonusQuests || []).filter(b => b.unitVal > 0);
+      const bonusGold = bonusList.reduce((s, b) => s + b.unitVal, 0);
+      const lifeDone = hero.lifeQuests.filter(q => q.pending).length;
+      const pendingEnglish = hero.englishQuests.filter(q => q.pending);
+      const engDone = pendingEnglish.length;
+      const pendingSides = hero.sideQuests.filter(sq => sq.pending && !sq.claimed);
+
+      if (mainDone + bonusList.length + lifeDone + engDone + pendingSides.length === 0) {
+        showToast('目前沒有待檢查的任務喔！', 'amber');
+        return;
+      }
+
+      const engShards = pendingEnglish.reduce((sum, q) => sum + (q.shards ?? 2), 0);
+      const engXp = pendingEnglish.reduce((sum, q) => sum + (q.xp ?? 20), 0);
+
+      let goldEarned = (isBrother ? mainDone * 2.5 : 0) + bonusGold;
+      let drinkEarned = 0;
+      let shardsEarned = lifeDone * 1 + engShards;
+      let meatEarned = mainDone + lifeDone + engDone;
+      let xpEarned = mainDone * 10 + bonusGold * 5 + lifeDone * 10 + engXp;
+
+      pendingSides.forEach(sq => {
+        sq.claimed = true;
+        sq.pending = false;
+        if (sq.rewardType === 'gameGold' && isBrother) goldEarned += sq.rewardAmount;
+        else if (sq.rewardType === 'drinkCoins') drinkEarned += sq.rewardAmount;
+        else shardsEarned += sq.rewardAmount;
+        xpEarned += (sq.xp || 20);
+        addLog(hero, `家長蓋章核准懸賞「${sq.title}」完成！`);
+      });
+
+      bonusList.forEach(b => {
+        const desc = b.step === 10 ? `${b.unitVal * 10}分鐘` : `${b.unitVal}頁`;
+        addLog(hero, `核准額外任務「${b.text}」(${desc})：💎 +$${b.unitVal} 遊戲金`);
+        b.unitVal = 0;
+      });
+
+      if (goldEarned > 0) hero.gameGold += goldEarned;
+      if (drinkEarned > 0) hero.drinkCoins += drinkEarned;
+      hero.shards += shardsEarned;
+      hero.meat = (hero.meat || 0) + meatEarned;
+      hero.xp += xpEarned;
+
+      const today = getTodayStr();
+      if ((mainDone + lifeDone + engDone + bonusList.length > 0) && hero.lastSettledDate !== today) {
+        hero.streak += 1;
+        hero.lastSettledDate = today;
+      }
+
+      hero.mainQuests.forEach(q => q.pending = false);
+      hero.lifeQuests.forEach(q => q.pending = false);
+      hero.englishQuests.forEach(q => q.pending = false);
+
+      const parts = [];
+      if (goldEarned > 0) parts.push(`💎 +$${goldEarned} 遊戲金`);
+      if (drinkEarned > 0) parts.push(`🧋 +${drinkEarned} 飲料幣`);
+      if (shardsEarned > 0) parts.push(`🛡️ +${shardsEarned} 碎片`);
+      if (meatEarned > 0) parts.push(`🍖 +${meatEarned} 肉肉`);
+      if (xpEarned > 0) parts.push(`✨ +${xpEarned} XP`);
+
+      addLog(hero, `蓋章核准發放：${parts.join('、')}（連勝 ${hero.streak} 天）`);
+      saveData();
+      render();
+      showToast(`蓋章成功！已發放 ${parts.join(' / ')}`, 'emerald');
+    }
+
+    function claimSideQuest(id) {
+      if (!isParentMode) return;
+      const hero = getHero();
+      const sq = hero.sideQuests.find(item => item.id === id);
+      if (!sq || sq.claimed) return;
+
+      sq.claimed = true;
+      sq.pending = false;
+      let rewardText = '';
+      if (sq.rewardType === 'gameGold' && appData.currentHero === 'brother') {
+        hero.gameGold += sq.rewardAmount;
+        rewardText = `💎 +${sq.rewardAmount} 遊戲金`;
+      } else if (sq.rewardType === 'drinkCoins') {
+        hero.drinkCoins += sq.rewardAmount;
+        rewardText = `🧋 +${sq.rewardAmount} 飲料幣`;
+      } else {
+        hero.shards += sq.rewardAmount;
+        rewardText = `🛡️ +${sq.rewardAmount} 寶物碎片`;
+      }
+      hero.xp += (sq.xp || 20);
+      addLog(hero, `家長核准懸賞「${sq.title}」：${rewardText}、+${sq.xp || 20} XP`);
+      saveData();
+      render();
+      showToast(`核准成功！已發放 ${rewardText}`, 'emerald');
+    }
+
+    function deleteSideQuest(id) {
+      if (!isParentMode) return;
+      const hero = getHero();
+      hero.sideQuests = hero.sideQuests.filter(item => item.id !== id);
+      saveData();
+      render();
+      showToast('已刪除該懸賞任務', 'sky');
+    }
+
+    function openAddSideQuestModal() {
+      if (!isParentMode) return;
+      const isBrother = appData.currentHero === 'brother';
+      document.getElementById('sq-title').value = '';
+      document.getElementById('sq-reward-amount').value = '1';
+      document.getElementById('sq-reward-type').innerHTML = isBrother
+        ? `<option value="gameGold">💎 遊戲金</option><option value="drinkCoins">🧋 飲料幣</option><option value="shards">🛡️ 寶物碎片</option>`
+        : `<option value="drinkCoins">🧋 飲料幣</option><option value="shards">🛡️ 寶物碎片</option>`;
+      document.getElementById('modal-add-sidequest').classList.remove('hidden');
+    }
+
+    function confirmAddSideQuest() {
+      const title = document.getElementById('sq-title').value.trim();
+      const rewardType = document.getElementById('sq-reward-type').value;
+      const rewardAmount = Number(document.getElementById('sq-reward-amount').value);
+      if (!title || rewardAmount <= 0) {
+        showToast('請填寫完整的任務名稱與獎勵數量！', 'rose');
+        return;
+      }
+      getHero().sideQuests.unshift({
+        id: 'sq-' + Date.now(),
+        title,
+        rewardType,
+        rewardAmount,
+        xp: 20,
+        pending: false,
+        claimed: false
+      });
+      saveData();
+      closeModal('modal-add-sidequest');
+      render();
+      showToast('已新增限時懸賞任務！', 'amber');
+    }
+
+    // ==================== 虛擬寶箱開箱 ====================
+    function spawnConfetti() {
+      const layer = document.getElementById('confetti-layer');
+      layer.innerHTML = '';
+      const colors = appData.currentHero === 'sister'
+        ? ['#f472b6', '#c084fc', '#60a5fa', '#fde047', '#fb7185']
+        : ['#4ade80', '#38bdf8', '#facc15', '#fb923c', '#a78bfa'];
+      for (let i = 0; i < 24; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDelay = `${Math.random() * 0.25}s`;
+        layer.appendChild(piece);
+      }
+    }
+
+    function openChestModal() {
+      const heroKey = appData.currentHero;
+      const hero = getHero();
+      if (hero.shards < 9) {
+        showToast(`還差 ${9 - hero.shards} 個碎片才能開寶箱喔！`, 'purple');
+        return;
+      }
+      hero.shards -= 9;
+      const poolAll = LOOT_POOLS[heroKey];
+      const r = Math.random();
+      let pool;
+      if (r < 0.08) pool = poolAll.filter(i => i.rarity === 'legendary');
+      else if (r < 0.25) pool = poolAll.filter(i => i.rarity === 'epic');
+      else if (r < 0.55) pool = poolAll.filter(i => i.rarity === 'rare');
+      else pool = poolAll.filter(i => i.rarity === 'common');
+
+      const loot = pool[Math.floor(Math.random() * pool.length)];
+      const isDuplicate = hero.inventory.some(i => i.id === loot.id);
+      hero.inventory.unshift({ ...loot, gotAt: getTodayStr() });
+      let surpriseMsg = '';
+      if (loot.rarity === 'legendary') {
+        hero.xp += 50;
+        hero.shards += 2;
+        surpriseMsg = '🎊 傳說級意外驚喜：額外獲得 +50 XP 與 +2 寶物碎片！';
+        addLog(hero, `開出傳說【${loot.name}】觸發意外驚喜：+50 XP、+2 寶物碎片！`);
+      } else if (isDuplicate) {
+        hero.xp += 15;
+        surpriseMsg = '✨ 重複寶物轉化幸運星光：額外獲得 +15 XP！';
+      }
+      addLog(hero, `開啟專屬寶箱獲得：【${loot.label}】${loot.icon} ${loot.name}`);
+      saveData();
+      render();
+
+      const modal = document.getElementById('modal-chest');
+      const icon = document.getElementById('chest-modal-icon');
+      const title = document.getElementById('chest-modal-title');
+      const result = document.getElementById('chest-result-area');
+      const closeBtn = document.getElementById('chest-close-btn');
+      const raysLayer = document.getElementById('chest-rays-layer');
+      const surpriseBox = document.getElementById('chest-surprise-box');
+      document.getElementById('confetti-layer').innerHTML = '';
+      raysLayer.classList.add('hidden');
+      surpriseBox.classList.add('hidden');
+
+      title.textContent = '正在開啟專屬寶箱...';
+      icon.textContent = '🎁';
+      icon.classList.add('animate-chest');
+      result.classList.add('hidden');
+      closeBtn.classList.add('hidden');
+      modal.classList.remove('hidden');
+
+      setTimeout(() => {
+        icon.classList.remove('animate-chest');
+        icon.textContent = loot.icon;
+        title.textContent = loot.rarity === 'legendary' ? '🌟 超級傳說降臨！' : '🎉 恭喜獲得專屬寶物！';
+        const rarityBadge = document.getElementById('chest-result-rarity');
+        const badgeStyles = {
+          common: 'bg-slate-200 text-slate-800',
+          rare: 'bg-sky-300 text-sky-950',
+          epic: 'bg-purple-400 text-white',
+          legendary: 'bg-amber-300 text-amber-950'
+        };
+        rarityBadge.className = `inline-block text-xs font-black px-3 py-0.5 rounded-full ${badgeStyles[loot.rarity]}`;
+        rarityBadge.textContent = `${loot.label}級寶物`;
+        document.getElementById('chest-result-name').textContent = loot.name;
+        document.getElementById('chest-result-desc').textContent = loot.desc;
+        if (surpriseMsg) {
+          surpriseBox.textContent = surpriseMsg;
+          surpriseBox.classList.remove('hidden');
+        }
+        if (loot.rarity === 'legendary' || loot.rarity === 'epic') {
+          raysLayer.classList.remove('hidden');
+        }
+        result.classList.remove('hidden');
+        closeBtn.classList.remove('hidden');
+        spawnConfetti();
+      }, 850);
+    }
+
+    // ==================== 幣別發放 / 兌換 ====================
+    function openRedeemModal(currency, defaultOp = null, defaultNote = '') {
+      if (!isParentMode) {
+        showToast('請先開啟右上角「家長模式」才能兌換或調整喔！', 'amber');
+        return;
+      }
+      redeemContext.currency = currency;
+      redeemContext.op = defaultOp || (currency === 'drinkCoins' ? 'add' : 'sub');
+      document.getElementById('redeem-modal-title').textContent = currency === 'gameGold' ? '💎 調整／兌換遊戲金' : '🧋 發放／兌換飲料幣';
+      document.getElementById('redeem-amount').value = '1';
+      document.getElementById('redeem-note').value = defaultNote;
+      setRedeemOp(redeemContext.op);
+      document.getElementById('modal-redeem').classList.remove('hidden');
+    }
+
+    function quickRedeemDrink(cost = 1, label = '超商飲料') {
+      if (!isParentMode) {
+        showToast('請先開啟右上角「家長模式」才能兌換飲料喔！', 'amber');
+        return;
+      }
+      const hero = getHero();
+      if (hero.drinkCoins < cost) {
+        showToast(`🧋 飲料幣餘額不足 ${cost} 枚喔！`, 'rose');
+        return;
+      }
+      hero.drinkCoins -= cost;
+      addLog(hero, `兌換扣款 🧋 飲料幣 -${cost}（${label}）`);
+      saveData();
+      render();
+      showToast(`已兌換：${label}（-${cost} 飲料幣）`, 'sky');
+    }
+
+    function confirmInlineRedeem() {
+      if (!isParentMode) {
+        showToast('請先開啟右上角「家長模式」才能扣款兌換喔！', 'amber');
+        return;
+      }
+      const currency = document.getElementById('inline-redeem-currency').value;
+      const amount = Number(document.getElementById('inline-redeem-amount').value);
+      const note = document.getElementById('inline-redeem-note').value.trim() || '兌換獎勵';
+      if (isNaN(amount) || amount <= 0) {
+        showToast('請輸入大於 0 的扣除數量！', 'rose');
+        return;
+      }
+      const hero = getHero();
+      const label = currency === 'gameGold' ? '💎 遊戲金' : '🧋 飲料幣';
+      if (hero[currency] < amount) {
+        showToast(`${label} 餘額不足喔！`, 'rose');
+        return;
+      }
+      hero[currency] -= amount;
+      addLog(hero, `兌換扣款 ${label} -${amount}（${note}）`);
+      document.getElementById('inline-redeem-amount').value = '1';
+      document.getElementById('inline-redeem-note').value = '';
+      saveData();
+      render();
+      showToast(`已成功兌換扣款 ${label} -${amount}！`, 'sky');
+    }
+
+    function setRedeemOp(op) {
+      redeemContext.op = op;
+      document.getElementById('redeem-type-add').className = `mc-btn py-2 rounded-xl text-sm font-black ${op === 'add' ? 'bg-emerald-400 text-emerald-950' : 'bg-slate-200 text-slate-600'}`;
+      document.getElementById('redeem-type-sub').className = `mc-btn py-2 rounded-xl text-sm font-black ${op === 'sub' ? 'bg-rose-400 text-rose-950' : 'bg-slate-200 text-slate-600'}`;
+    }
+
+    function confirmRedeem() {
+      const amount = Number(document.getElementById('redeem-amount').value);
+      const note = document.getElementById('redeem-note').value.trim() || (redeemContext.op === 'add' ? '家長特別獎勵' : '兌換獎勵');
+      if (isNaN(amount) || amount <= 0) {
+        showToast('請輸入大於 0 的數量！', 'rose');
+        return;
+      }
+      const hero = getHero();
+      const label = redeemContext.currency === 'gameGold' ? '💎 遊戲金' : '🧋 飲料幣';
+      if (redeemContext.op === 'sub') {
+        if (hero[redeemContext.currency] < amount) {
+          showToast(`${label} 餘額不足喔！`, 'rose');
+          return;
+        }
+        hero[redeemContext.currency] -= amount;
+        addLog(hero, `兌換扣款 ${label} -${amount}（${note}）`);
+        showToast(`已兌換扣款 ${label} -${amount}`, 'sky');
+      } else {
+        hero[redeemContext.currency] += amount;
+        addLog(hero, `家長發放 ${label} +${amount}（${note}）`);
+        showToast(`已發放 ${label} +${amount}`, 'emerald');
+      }
+      saveData();
+      closeModal('modal-redeem');
+      render();
+    }
+
+    // ==================== 家長 PIN 碼管理 ====================
+    function handleParentToggle() {
+      if (isParentMode) {
+        lockParentMode('已手動鎖定回小孩模式');
+      } else {
+        document.getElementById('pin-input').value = '';
+        document.getElementById('pin-error').classList.add('hidden');
+        document.getElementById('modal-pin').classList.remove('hidden');
+        setTimeout(() => document.getElementById('pin-input').focus(), 100);
+      }
+    }
+
+    function verifyParentPin() {
+      if (document.getElementById('pin-input').value.trim() === appData.parentPin) {
+        isParentMode = true;
+        closeModal('modal-pin');
+        startAutoLockTimer();
+        render();
+        showToast('已解鎖家長管理模式！（2 分鐘無操作自動上鎖）', 'amber');
+      } else {
+        document.getElementById('pin-error').classList.remove('hidden');
+      }
+    }
+
+    function openPinSettingsModal() {
+      document.getElementById('new-pin-input').value = '';
+      document.getElementById('modal-pin-settings').classList.remove('hidden');
+    }
+
+    function saveNewPin() {
+      const val = document.getElementById('new-pin-input').value.trim();
+      if (!/^\d{4,6}$/.test(val)) {
+        showToast('請輸入 4～6 位純數字密碼！', 'rose');
+        return;
+      }
+      appData.parentPin = val;
+      saveData();
+      closeModal('modal-pin-settings');
+      showToast('家長 PIN 碼已更新！', 'emerald');
+    }
+
+    // ==================== 存檔碼匯出／匯入 ====================
+    function openBackupModal() {
+      document.getElementById('backup-code-box').value = '';
+      document.getElementById('modal-backup').classList.remove('hidden');
+    }
+
+    function exportSaveCode() {
+      try {
+        const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(appData))));
+        const box = document.getElementById('backup-code-box');
+        box.value = encoded;
+        box.select();
+        document.execCommand('copy');
+        showToast('存檔碼已產生並複製到剪貼簿！', 'emerald');
+      } catch (e) {
+        showToast('產生存檔碼失敗，請再試一次。', 'rose');
+      }
+    }
+
+    function importSaveCode() {
+      const raw = document.getElementById('backup-code-box').value.trim();
+      if (!raw) {
+        showToast('請先貼上存檔碼！', 'rose');
+        return;
+      }
+      try {
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+        if (!parsed.heroes || !parsed.heroes.brother || !parsed.heroes.sister) throw new Error('invalid');
+        appData = parsed;
+        saveData();
+        closeModal('modal-backup');
+        render();
+        showToast('存檔匯入成功！兄妹進度已完整還原。', 'emerald');
+      } catch (e) {
+        showToast('存檔碼格式不正確，請確認是否完整複製。', 'rose');
+      }
+    }
+
+    function copyReadableSummary() {
+      const b = appData.heroes.brother;
+      const s = appData.heroes.sister;
+      const now = new Date().toLocaleString('zh-TW');
+      const lines = [
+        `【兄妹 RPG 公會餘額對帳單】`,
+        `備份時間：${now}`,
+        ``,
+        `👦 ${b.name}`,
+        `  💎 遊戲金：$${Number.isInteger(b.gameGold) ? b.gameGold : b.gameGold.toFixed(1)}`,
+        `  🧋 飲料幣：${b.drinkCoins} 枚`,
+        `  🛡️ 寶物碎片：${b.shards} / 9｜🔥 連勝：${b.streak} 天｜✨ XP：${b.xp}`,
+        ``,
+        `👧 ${s.name}`,
+        `  💎 遊戲金：$${Number.isInteger(s.gameGold) ? s.gameGold : s.gameGold.toFixed(1)}`,
+        `  🧋 飲料幣：${s.drinkCoins} 枚`,
+        `  🛡️ 寶物碎片：${s.shards} / 9｜🔥 連勝：${s.streak} 天｜✨ XP：${s.xp}`,
+        ``,
+        `--- 哥哥最近 3 筆紀錄 ---`,
+        ...b.logs.slice(0, 3).map(l => `[${l.time}] ${l.text}`),
+        `--- 妹妹最近 3 筆紀錄 ---`,
+        ...s.logs.slice(0, 3).map(l => `[${l.time}] ${l.text}`)
+      ];
+      const text = lines.join('\n');
+      const box = document.getElementById('backup-code-box');
+      box.value = text;
+      box.select();
+      document.execCommand('copy');
+      showToast('已複製文字對帳單！可直接貼到記事本或 LINE', 'amber');
+    }
+
+    function downloadCsvBackup() {
+      const b = appData.heroes.brother;
+      const s = appData.heroes.sister;
+      const rows = [
+        ['角色', '遊戲金', '飲料幣', '寶物碎片', '連勝天數', '總XP', '寶物數量', '備份時間'],
+        [b.name, b.gameGold, b.drinkCoins, b.shards, b.streak, b.xp, b.inventory.length, getTodayStr()],
+        [s.name, s.gameGold, s.drinkCoins, s.shards, s.streak, s.xp, s.inventory.length, getTodayStr()],
+        [],
+        ['角色', '時間', '明細紀錄']
+      ];
+      b.logs.slice(0, 20).forEach(l => rows.push([b.name, l.time, l.text]));
+      s.logs.slice(0, 20).forEach(l => rows.push([s.name, l.time, l.text]));
+
+      const csvContent = '\uFEFF' + rows.map(r =>
+        r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')
+      ).join('\n');
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `兄妹RPG餘額備份_${getTodayStr()}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已下載 CSV 備份檔，可直接用 Google 試算表打開！', 'purple');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    document.getElementById('pin-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') verifyParentPin();
+    });
+
+    render();
+  </script>
+
+  <!-- Firebase 雲端即時同步模組 -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCZLhk_2EUmnuhUZe64TTbTifbTJ-Q6Itw",
+      authDomain: "kids-daily-checking-list.firebaseapp.com",
+      projectId: "kids-daily-checking-list",
+      storageBucket: "kids-daily-checking-list.firebasestorage.app",
+      messagingSenderId: "1051867226968",
+      appId: "1:1051867226968:web:5f0ba38db00025acf97b2d"
+    };
+
+    const statusBadge = document.getElementById('cloud-status-badge');
+    const setStatus = (text, cls) => {
+      if (!statusBadge) return;
+      statusBadge.textContent = text;
+      statusBadge.className = `text-[11px] font-black px-2.5 py-1.5 rounded-xl border-2 flex items-center gap-1 whitespace-nowrap ${cls}`;
+    };
+
+    try {
+      const fbApp = initializeApp(firebaseConfig);
+      const db = getFirestore(fbApp);
+      const docRef = doc(db, 'family_rpg', 'main_state');
+      let isApplyingRemote = false;
+
+      window.__cloudPushState = async (data) => {
+        if (isApplyingRemote) return;
+        try {
+          setStatus('☁️ 同步中...', 'bg-amber-100 border-amber-400 text-amber-900');
+          await setDoc(docRef, {
+            payload: JSON.stringify(data),
+            updatedAt: Date.now()
+          });
+          setStatus('☁️ 已同步', 'bg-emerald-100 border-emerald-400 text-emerald-900');
+        } catch (err) {
+          console.error('Firebase push error:', err);
+          setStatus('☁️ 離線(本機)', 'bg-rose-100 border-rose-400 text-rose-800');
+        }
+      };
+
+      onSnapshot(docRef, (snap) => {
+        if (!snap.exists()) {
+          // 雲端尚無資料，將本機目前資料上傳作為初始存檔
+          window.__cloudPushState(appData);
+          return;
+        }
+        const raw = snap.data()?.payload;
+        if (!raw) return;
+        if (raw === JSON.stringify(appData)) {
+          setStatus('☁️ 已同步', 'bg-emerald-100 border-emerald-400 text-emerald-900');
+          return;
+        }
+        try {
+          const remoteData = JSON.parse(raw);
+          if (remoteData && remoteData.heroes && remoteData.heroes.brother && remoteData.heroes.sister) {
+            isApplyingRemote = true;
+            appData = remoteData;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            render();
+            isApplyingRemote = false;
+            setStatus('☁️ 已同步', 'bg-emerald-100 border-emerald-400 text-emerald-900');
+          }
+        } catch (e) {
+          console.error('Parse remote data error:', e);
+        }
+      }, (err) => {
+        console.error('Firebase listen error:', err);
+        setStatus('☁️ 連線失敗', 'bg-rose-100 border-rose-400 text-rose-800');
+      });
+    } catch (e) {
+      console.error('Firebase init error:', e);
+      setStatus('☁️ 離線(本機)', 'bg-slate-100 border-slate-300 text-slate-600');
+    }
+  </script>
+</body>
+</html>
