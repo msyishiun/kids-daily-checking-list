@@ -762,6 +762,16 @@
       showToast('已送出，請爸媽檢查蓋章！', 'bg-amber-200 text-slate-900');
     }
 
+    function cancelReportQuest(listName, id) {
+      const hero = getHero();
+      const q = (hero[listName] || []).find(x => x.id === id);
+      if (!q || q.status !== 'pending') return;
+      q.status = 'idle';
+      saveData();
+      render();
+      showToast('已取消回報', 'bg-slate-200 text-slate-800');
+    }
+
     function adjustExtraUnit(id, delta) {
       const hero = getHero();
       const q = (hero.extraQuests || []).find(x => x.id === id);
@@ -1054,8 +1064,8 @@
       let btn = '';
       if (isDone) btn = `<span class="text-[11px] font-black text-emerald-700">✅ 已蓋章</span>`;
       else if (isPending) btn = isParentMode
-        ? `<button onclick="approveQuest('${listName}','${q.id}')" class="mc-btn bg-emerald-300 px-2.5 py-1 rounded-lg text-[11px] font-black">✅ 蓋章</button>`
-        : `<span class="text-[11px] font-black text-amber-700">⏳ 待爸媽檢查</span>`;
+        ? `<div class="flex items-center gap-1"><button onclick="approveQuest('${listName}','${q.id}')" class="mc-btn bg-emerald-300 px-2.5 py-1 rounded-lg text-[11px] font-black">✅ 蓋章</button><button onclick="cancelReportQuest('${listName}','${q.id}')" class="mc-btn bg-slate-200 px-2 py-1 rounded-lg text-[10px] font-black">取消</button></div>`
+        : `<div class="flex items-center gap-1.5"><span class="text-[11px] font-black text-amber-700">⏳ 待爸媽檢查</span><button onclick="cancelReportQuest('${listName}','${q.id}')" class="mc-btn bg-slate-200 px-2 py-1 rounded-lg text-[10px] font-black">取消回報</button></div>`;
       else btn = `<button onclick="reportQuest('${listName}','${q.id}')" class="mc-btn bg-slate-100 px-2.5 py-1 rounded-lg text-[11px] font-black">回報</button>`;
 
       return `
@@ -1115,7 +1125,9 @@
               <button onclick="adjustExtraUnit('${q.id}',1)" class="mc-btn w-7 h-7 rounded-lg bg-amber-200 font-black">＋</button>
             </div>
             ${q.status === 'pending'
-              ? (isParentMode ? `<button onclick="approveQuest('extraQuests','${q.id}')" class="mc-btn w-full bg-emerald-300 py-1 rounded-lg text-[11px] font-black">✅ 蓋章入帳</button>` : `<div class="text-center text-[11px] font-black text-amber-700">⏳ 待爸媽檢查</div>`)
+              ? (isParentMode
+                  ? `<div class="flex gap-1.5"><button onclick="approveQuest('extraQuests','${q.id}')" class="mc-btn flex-1 bg-emerald-300 py-1 rounded-lg text-[11px] font-black">✅ 蓋章入帳</button><button onclick="cancelReportQuest('extraQuests','${q.id}')" class="mc-btn bg-slate-200 px-2.5 py-1 rounded-lg text-[10px] font-black">取消</button></div>`
+                  : `<div class="flex items-center justify-between gap-1.5"><div class="text-[11px] font-black text-amber-700">⏳ 待爸媽檢查</div><button onclick="cancelReportQuest('extraQuests','${q.id}')" class="mc-btn bg-slate-200 px-2 py-1 rounded-lg text-[10px] font-black">取消回報</button></div>`)
               : `<button onclick="reportQuest('extraQuests','${q.id}')" class="mc-btn w-full bg-amber-100 py-1 rounded-lg text-[11px] font-black">回報完成</button>`}
           </div>`;
       }).join('');
