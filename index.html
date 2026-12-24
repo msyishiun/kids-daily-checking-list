@@ -657,6 +657,20 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
+    function ensureStarterPet(hero, excludeIds = []) {
+      if (!hero) return false;
+      hero.pets = hero.pets || {};
+      if (Object.keys(hero.pets).length > 0) return false;
+      let pool = PET_CATALOG.filter(p => (p.rarity === 'common' || p.rarity === 'rare') && !excludeIds.includes(p.id));
+      if (pool.length === 0) {
+        pool = PET_CATALOG.filter(p => p.rarity === 'common' || p.rarity === 'rare');
+      }
+      const pick = pool[Math.floor(Math.random() * pool.length)] || PET_CATALOG[0];
+      hero.pets[pick.id] = { level: 1, xp: 0, affection: 1 };
+      addLedger(hero, `🎁 新手初始夥伴報到：「${pick.name}」(${RARITIES[pick.rarity].label})`);
+      return true;
+    }
+
     function checkDailyAutoReset(data) {
       if (!data || !data.heroes) return false;
       const today = getDateKey();
@@ -711,6 +725,10 @@
       if (!data || !data.heroes) return;
       migrateHeroQuests(data.heroes.brother, true);
       migrateHeroQuests(data.heroes.sister, false);
+      const sisterOwned = Object.keys(data.heroes.sister?.pets || {});
+      ensureStarterPet(data.heroes.brother, sisterOwned);
+      const brotherOwned = Object.keys(data.heroes.brother?.pets || {});
+      ensureStarterPet(data.heroes.sister, brotherOwned);
     }
 
     function getTodayStr() {
