@@ -399,12 +399,10 @@
         <!-- 家長手動調整 -->
         <div class="mt-4 pt-3 border-t-2 border-dashed border-slate-200 flex items-center gap-2 flex-wrap">
           <span class="text-xs font-black text-slate-600">家長手動加發：</span>
-          <button onclick="parentGrant('gameMoney', 10, '家長獎勵遊戲金')" class="mc-btn bg-white px-2.5 py-1 rounded-xl text-[11px] font-black">+$10 遊戲金</button>
-          <button onclick="parentGrant('gameMoney', 100, '家長補發遊戲金')" class="mc-btn bg-sky-100 text-sky-900 px-2.5 py-1 rounded-xl text-[11px] font-black">+$100 遊戲金</button>
           <button onclick="parentGrantCustom('gameMoney', '遊戲金')" class="mc-btn bg-sky-200 text-sky-950 px-2.5 py-1 rounded-xl text-[11px] font-black">自訂遊戲金</button>
-          <button onclick="parentGrant('drinkCoins', 1, '家長獎勵飲料幣')" class="mc-btn bg-white px-2.5 py-1 rounded-xl text-[11px] font-black">+1 飲料幣</button>
-          <button onclick="parentGrant('shards', 5, '家長獎勵碎片')" class="mc-btn bg-white px-2.5 py-1 rounded-xl text-[11px] font-black">+5 碎片</button>
-          <button onclick="parentGrant('meat', 3, '家長獎勵肉肉')" class="mc-btn bg-white px-2.5 py-1 rounded-xl text-[11px] font-black">+3 肉肉</button>
+          <button onclick="parentGrantCustom('drinkCoins', '飲料幣')" class="mc-btn bg-amber-200 text-amber-950 px-2.5 py-1 rounded-xl text-[11px] font-black">自訂飲料幣</button>
+          <button onclick="parentGrantCustom('shards', '寶物碎片')" class="mc-btn bg-purple-100 text-purple-900 px-2.5 py-1 rounded-xl text-[11px] font-black">自訂碎片</button>
+          <button onclick="parentGrantCustom('meat', '肉肉飼料')" class="mc-btn bg-rose-100 text-rose-900 px-2.5 py-1 rounded-xl text-[11px] font-black">自訂肉肉</button>
         </div>
       </div>
 
@@ -439,11 +437,19 @@
       <input id="sq-title" type="text" placeholder="任務名稱（例如：幫忙摺衣服）" class="w-full p-2.5 text-sm font-bold border-2 border-[#2c2f36] rounded-xl" />
       <div class="grid grid-cols-2 gap-2">
         <div>
-          <label class="text-[11px] font-black text-slate-600">獎勵碎片</label>
+          <label class="text-[11px] font-black text-sky-700">遊戲金 ($)</label>
+          <input id="sq-money" type="number" value="0" min="0" step="0.5" class="w-full p-2 text-sm font-bold border-2 border-[#2c2f36] rounded-xl" />
+        </div>
+        <div>
+          <label class="text-[11px] font-black text-amber-700">飲料幣 (枚)</label>
+          <input id="sq-drink" type="number" value="0" min="0" step="1" class="w-full p-2 text-sm font-bold border-2 border-[#2c2f36] rounded-xl" />
+        </div>
+        <div>
+          <label class="text-[11px] font-black text-purple-700">寶物碎片</label>
           <input id="sq-shards" type="number" value="2" min="0" class="w-full p-2 text-sm font-bold border-2 border-[#2c2f36] rounded-xl" />
         </div>
         <div>
-          <label class="text-[11px] font-black text-slate-600">獎勵肉肉</label>
+          <label class="text-[11px] font-black text-rose-700">肉肉飼料</label>
           <input id="sq-meat" type="number" value="1" min="0" class="w-full p-2 text-sm font-bold border-2 border-[#2c2f36] rounded-xl" />
         </div>
       </div>
@@ -636,6 +642,7 @@
       return {
         currentHero: 'brother',
         parentPin: '1234',
+        lastResetDate: getDateKey(),
         // 設為 0，確保全新載入時絕對不會覆蓋雲端既有存檔
         updatedAt: 0,
         heroes: {
@@ -643,6 +650,28 @@
           sister: createDefaultHero('妹妹', false)
         }
       };
+    }
+
+    function getDateKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function checkDailyAutoReset(data) {
+      if (!data || !data.heroes) return false;
+      const today = getDateKey();
+      if (data.lastResetDate === today) return false;
+      data.lastResetDate = today;
+      ['brother', 'sister'].forEach(key => {
+        const h = data.heroes[key];
+        if (!h) return;
+        ['dailyMain', 'lifeQuests', 'englishQuests'].forEach(listKey => {
+          (h[listKey] || []).forEach(q => {
+            if (q && q.status === 'done') q.status = 'todo';
+          });
+        });
+      });
+      return true;
     }
 
     function loadData() {
@@ -653,6 +682,7 @@
           if (parsed && parsed.heroes && parsed.heroes.brother && parsed.heroes.sister) {
             // 無痛升級任務清單（不影響遊戲金、碎片、肉肉、寵物與存摺）
             migrateAllHeroes(parsed);
+            checkDailyAutoReset(parsed);
             return parsed;
           }
         }
@@ -926,7 +956,14 @@
       const sqList = hero.sideQuests || [];
       document.getElementById('list-side-quests').innerHTML = sqList.length === 0
         ? `<div class="text-xs font-bold text-slate-500 text-center py-3">目前沒有懸賞任務，家長可點擊右上角新增！</div>`
-        : sqList.map(q => renderQuestRow(q, 'sideQuests', `<div class="text-[11px] font-bold text-slate-500 mt-0.5">+${q.shards} 碎片 • +${q.meat} 肉肉</div>`)).join('');
+        : sqList.map(q => {
+            const parts = [];
+            if (q.gameMoney) parts.push(`+$${q.gameMoney} 遊戲金`);
+            if (q.drinkCoins) parts.push(`+${q.drinkCoins} 飲料幣`);
+            if (q.shards) parts.push(`+${q.shards} 碎片`);
+            if (q.meat) parts.push(`+${q.meat} 肉肉`);
+            return renderQuestRow(q, 'sideQuests', `<div class="text-[11px] font-bold text-slate-500 mt-0.5">${parts.join(' • ') || '無獎勵'}</div>`);
+          }).join('');
     }
 
     function adjustBonusUnits(id, delta) {
@@ -961,9 +998,13 @@
         hero.gameMoney = Number(((hero.gameMoney || 0) + gain).toFixed(1));
         hero.xp = (hero.xp || 0) + 10;
         addLedger(hero, `額外任務「${q.title}」 +$${gain} 遊戲金`);
-        showToast(`✅ 蓋章成功！+$${gain} 遊戲金`, 'bg-emerald-400 text-slate-900');
+        // 蓋章後自動重置為 1 單位並回到可再次回報狀態
+        q.status = 'todo';
+        q.units = 1;
+        showToast(`✅ 蓋章成功！+$${gain} 遊戲金（已重置可再次回報）`, 'bg-emerald-400 text-slate-900');
       } else {
         if (q.gameMoney) hero.gameMoney = Number(((hero.gameMoney || 0) + q.gameMoney).toFixed(1));
+        if (q.drinkCoins) hero.drinkCoins = (hero.drinkCoins || 0) + q.drinkCoins;
         if (q.shards) hero.shards = (hero.shards || 0) + q.shards;
         if (q.meat) hero.meat = (hero.meat || 0) + q.meat;
         hero.xp = (hero.xp || 0) + (q.xp || 10);
@@ -996,11 +1037,15 @@
     }
     function confirmAddSideQuest() {
       const title = document.getElementById('sq-title').value.trim();
+      const gameMoney = Math.max(0, Number(document.getElementById('sq-money').value) || 0);
+      const drinkCoins = Math.max(0, Number(document.getElementById('sq-drink').value) || 0);
       const shards = Math.max(0, Number(document.getElementById('sq-shards').value) || 0);
       const meat = Math.max(0, Number(document.getElementById('sq-meat').value) || 0);
       if (!title) { showToast('請輸入任務名稱', 'bg-rose-500 text-white'); return; }
-      getHero().sideQuests.push({ id: 'sq_' + Date.now(), title, shards, meat, xp: 15, status: 'todo' });
+      getHero().sideQuests.push({ id: 'sq_' + Date.now(), title, gameMoney, drinkCoins, shards, meat, xp: 15, status: 'todo' });
       document.getElementById('sq-title').value = '';
+      document.getElementById('sq-money').value = '0';
+      document.getElementById('sq-drink').value = '0';
       closeSideQuestModal();
       saveData();
       render();
@@ -1348,9 +1393,14 @@
           appData = { ...remoteData, currentHero: localHero };
           // 從雲端同步回來後也自動套用最新任務名稱與數值
           migrateAllHeroes(appData);
+          const didReset = checkDailyAutoReset(appData);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
           render();
           isApplyingRemote = false;
+          if (didReset) {
+            saveData();
+            showToast('🌅 新的一天！每日任務已自動重置', 'bg-sky-300 text-slate-900');
+          }
           statusEl.textContent = "☁️ 已同步";
           statusEl.className = "text-[11px] font-black px-2.5 py-1 rounded-full border-2 border-[#2c2f36] bg-emerald-100 text-emerald-800 whitespace-nowrap";
         }
