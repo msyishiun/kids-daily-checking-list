@@ -400,6 +400,8 @@
         <div class="mt-4 pt-3 border-t-2 border-dashed border-slate-200 flex items-center gap-2 flex-wrap">
           <span class="text-xs font-black text-slate-600">家長手動加發：</span>
           <button onclick="parentGrant('gameMoney', 10, '家長獎勵遊戲金')" class="mc-btn bg-white px-2.5 py-1 rounded-xl text-[11px] font-black">+$10 遊戲金</button>
+          <button onclick="parentGrant('gameMoney', 100, '家長補發遊戲金')" class="mc-btn bg-sky-100 text-sky-900 px-2.5 py-1 rounded-xl text-[11px] font-black">+$100 遊戲金</button>
+          <button onclick="parentGrantCustom('gameMoney', '遊戲金')" class="mc-btn bg-sky-200 text-sky-950 px-2.5 py-1 rounded-xl text-[11px] font-black">自訂遊戲金</button>
           <button onclick="parentGrant('drinkCoins', 1, '家長獎勵飲料幣')" class="mc-btn bg-white px-2.5 py-1 rounded-xl text-[11px] font-black">+1 飲料幣</button>
           <button onclick="parentGrant('shards', 5, '家長獎勵碎片')" class="mc-btn bg-white px-2.5 py-1 rounded-xl text-[11px] font-black">+5 碎片</button>
           <button onclick="parentGrant('meat', 3, '家長獎勵肉肉')" class="mc-btn bg-white px-2.5 py-1 rounded-xl text-[11px] font-black">+3 肉肉</button>
@@ -633,7 +635,8 @@
       return {
         currentHero: 'brother',
         parentPin: '1234',
-        updatedAt: Date.now(),
+        // 設為 0，確保全新載入時絕對不會覆蓋雲端既有存檔
+        updatedAt: 0,
         heroes: {
           brother: createDefaultHero('哥哥', true),
           sister: createDefaultHero('妹妹', false)
@@ -1215,13 +1218,25 @@
       render();
     }
 
+    function parentGrantCustom(currency, labelName) {
+      if (!isParentMode) { showToast('請先解鎖家長模式', 'bg-rose-500 text-white'); return; }
+      const val = Number(prompt(`請輸入要加發的${labelName}數量：`, '10'));
+      if (!val || val <= 0) return;
+      parentGrant(currency, val, `家長手動加發${labelName}`);
+    }
+
     function renderShop(hero) {
-      document.getElementById('ledger-list').innerHTML = (hero.ledger || []).map(item =>
-        `<div class="flex items-center justify-between gap-2 text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
-          <span class="font-bold text-slate-800">${item.text}</span>
-          <span class="text-[10px] font-bold text-slate-400 shrink-0">${item.time}</span>
-        </div>`
-      ).join('');
+      const box = document.getElementById('ledger-list');
+      if (!box) return;
+      const list = hero.ledger || [];
+      box.innerHTML = list.length === 0
+        ? `<div class="text-xs font-bold text-slate-400 text-center py-4">目前還沒有存摺紀錄</div>`
+        : list.map(item => `
+            <div class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 flex items-center justify-between gap-2 text-xs">
+              <span class="font-bold text-slate-800">${item.text}</span>
+              <span class="text-[11px] font-bold text-slate-400 shrink-0">${item.time}</span>
+            </div>
+          `).join('');
     }
 
     // ==================== 存檔對帳單 ====================
@@ -1297,8 +1312,8 @@
         if (remoteData && remoteData.heroes && remoteData.heroes.brother && remoteData.heroes.sister) {
           const localTs = appData.updatedAt || 0;
           const remoteTs = remoteData.updatedAt || 0;
-          // 防回溯保護：本機較新時不覆蓋，改補傳上雲端
-          if (localTs > remoteTs) {
+          // 防回溯保護：只有當本機真的有存檔(localTs > 0)且比雲端新時，才補傳上雲端
+          if (localTs > 0 && localTs > remoteTs) {
             window.__cloudPushState(appData);
             return;
           }
