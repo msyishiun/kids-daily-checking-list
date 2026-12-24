@@ -243,7 +243,7 @@
             <h3 class="font-black text-base sm:text-lg text-slate-900 flex items-center gap-1.5">
               <span>📅 1. 每日主線（週一～週五）</span>
             </h3>
-            <p class="text-[11px] font-bold text-slate-500">每項完成經家長蓋章可獲 +$2.5 遊戲金與 +1 碎片、+1 肉肉</p>
+            <p class="text-[11px] font-bold text-slate-500">每項 +2.5 遊戲金 • +10 XP（每日上限 $10 遊戲金）</p>
           </div>
           <span class="text-[11px] font-black bg-emerald-100 text-emerald-800 border-2 border-emerald-400 px-2.5 py-1 rounded-full">完成後請按「待檢查」</span>
         </div>
@@ -609,10 +609,10 @@
         unlockedAchievements: [],
         ledger: [{ time: getTodayStr(), text: '公會開張贈送：5 碎片、3 肉肉' }],
         dailyMain: isBrother ? [
-          { id: 'm1', title: '在校守秩序', status: 'todo', gameMoney: 2.5, shards: 1, meat: 1, xp: 15 },
-          { id: 'm2', title: '確實抄筆記', status: 'todo', gameMoney: 2.5, shards: 1, meat: 1, xp: 15 },
-          { id: 'm3', title: '帶齊學校資料', status: 'todo', gameMoney: 2.5, shards: 1, meat: 1, xp: 15 },
-          { id: 'm4', title: '作業書寫整齊', status: 'todo', gameMoney: 2.5, shards: 1, meat: 1, xp: 15 }
+          { id: 'm1', title: '在校守秩序、不影響同學', status: 'todo', gameMoney: 2.5, shards: 0, meat: 0, xp: 10 },
+          { id: 'm2', title: '認真聽課、抄一點筆記在課本上', status: 'todo', gameMoney: 2.5, shards: 0, meat: 0, xp: 10 },
+          { id: 'm3', title: '作業所需課本／資料、聯絡簿相關資料皆有帶回', status: 'todo', gameMoney: 2.5, shards: 0, meat: 0, xp: 10 },
+          { id: 'm4', title: '完成作業且字體整齊、聯絡簿字體整齊', status: 'todo', gameMoney: 2.5, shards: 0, meat: 0, xp: 10 }
         ] : [],
         bonusQuests: [
           { id: 'b1', title: '拿課本複習課業', unit: '10 分鐘', rate: 1, units: 1, status: 'todo' },
@@ -620,12 +620,13 @@
           { id: 'b3', title: '寫評量（多頁需連續頁數，勿只挑少的）', unit: '1 頁', rate: 1, units: 1, status: 'todo' }
         ],
         lifeQuests: [
-          { id: 'l1', title: '整理書包與書桌', status: 'todo', shards: 1, meat: 1, xp: 10 },
-          { id: 'l2', title: '準時刷牙睡覺', status: 'todo', shards: 1, meat: 1, xp: 10 },
-          { id: 'l3', title: '主動收碗筷 / 幫忙家事', status: 'todo', shards: 2, meat: 1, xp: 15 }
+          { id: 'l1', title: '把髒衣服放進髒衣籃', status: 'todo', shards: 1, meat: 1, xp: 10 },
+          { id: 'l2', title: '處理餐袋（餐具拿出來洗／放好）', status: 'todo', shards: 1, meat: 1, xp: 10 },
+          { id: 'l3', title: '刷牙', status: 'todo', shards: 1, meat: 1, xp: 10 }
         ],
         englishQuests: [
-          { id: 'e1', title: '佳音英文（作業 / 預習 / 複習）', status: 'todo', shards: 3, meat: 2, xp: 25 }
+          { id: 'e1', title: '佳音英文作業寫整齊', status: 'todo', shards: 2, meat: 2, xp: 25 },
+          { id: 'e2', title: '佳音英文認真上課', status: 'todo', shards: 1, meat: 1, xp: 15 }
         ],
         sideQuests: []
       };
@@ -650,11 +651,36 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && parsed.heroes && parsed.heroes.brother && parsed.heroes.sister) {
+            // 無痛升級任務清單（不影響遊戲金、碎片、肉肉、寵物與存摺）
+            migrateAllHeroes(parsed);
             return parsed;
           }
         }
       } catch (e) {}
       return createDefaultData();
+    }
+
+    function migrateHeroQuests(hero, isBrother) {
+      if (!hero) return;
+      const defaultHero = createDefaultHero(hero.name || (isBrother ? '哥哥' : '妹妹'), isBrother);
+      const keepStatus = (oldList, newList) => {
+        const map = {};
+        (oldList || []).forEach(q => { if (q && q.id) map[q.id] = q.status; });
+        return newList.map(q => ({ ...q, status: map[q.id] || q.status || 'todo' }));
+      };
+      if (isBrother) {
+        hero.dailyMain = keepStatus(hero.dailyMain, defaultHero.dailyMain);
+      } else {
+        hero.dailyMain = [];
+      }
+      hero.lifeQuests = keepStatus(hero.lifeQuests, defaultHero.lifeQuests);
+      hero.englishQuests = keepStatus(hero.englishQuests, defaultHero.englishQuests);
+    }
+
+    function migrateAllHeroes(data) {
+      if (!data || !data.heroes) return;
+      migrateHeroQuests(data.heroes.brother, true);
+      migrateHeroQuests(data.heroes.sister, false);
     }
 
     function getTodayStr() {
@@ -1320,6 +1346,8 @@
           isApplyingRemote = true;
           const localHero = localStorage.getItem(LOCAL_HERO_KEY) || appData.currentHero;
           appData = { ...remoteData, currentHero: localHero };
+          // 從雲端同步回來後也自動套用最新任務名稱與數值
+          migrateAllHeroes(appData);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
           render();
           isApplyingRemote = false;
