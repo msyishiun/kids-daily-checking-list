@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>兄妹雙角色 RPG 每日公會</title>
+  <title>每日任務表</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236ee7b7'/%3E%3Cstop offset='50%25' stop-color='%23fde047'/%3E%3Cstop offset='100%25' stop-color='%23f9a8d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23bg)'/%3E%3Crect x='14' y='14' width='152' height='152' rx='30' fill='%23ffffff' fill-opacity='0.9' stroke='%231e293b' stroke-width='8'/%3E%3Cpath d='M90 36 L128 54 V92 C128 118 110 136 90 144 C70 136 52 118 52 92 V54 Z' fill='%2338bdf8' stroke='%231e293b' stroke-width='7' stroke-linejoin='round'/%3E%3Cpath d='M90 48 L116 61 V91 C116 111 103 124 90 130 Z' fill='%237dd3fc' opacity='0.6'/%3E%3Cpolygon points='66,86 74,66 90,78 106,66 114,86' fill='%23facc15' stroke='%231e293b' stroke-width='5' stroke-linejoin='round'/%3E%3Ccircle cx='90' cy='106' r='12' fill='%23f472b6' stroke='%231e293b' stroke-width='5'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236ee7b7'/%3E%3Cstop offset='50%25' stop-color='%23fde047'/%3E%3Cstop offset='100%25' stop-color='%23f9a8d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23bg)'/%3E%3Crect x='14' y='14' width='152' height='152' rx='30' fill='%23ffffff' fill-opacity='0.9' stroke='%231e293b' stroke-width='8'/%3E%3Cpath d='M90 36 L128 54 V92 C128 118 110 136 90 144 C70 136 52 118 52 92 V54 Z' fill='%2338bdf8' stroke='%231e293b' stroke-width='7' stroke-linejoin='round'/%3E%3Cpath d='M90 48 L116 61 V91 C116 111 103 124 90 130 Z' fill='%237dd3fc' opacity='0.6'/%3E%3Cpolygon points='66,86 74,66 90,78 106,66 114,86' fill='%23facc15' stroke='%231e293b' stroke-width='5' stroke-linejoin='round'/%3E%3Ccircle cx='90' cy='106' r='12' fill='%23f472b6' stroke='%231e293b' stroke-width='5'/%3E%3C/svg%3E" />
-  <meta name="apple-mobile-web-app-title" content="兄妹每日公會" />
+  <meta name="apple-mobile-web-app-title" content="每日任務表" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet" />
   <style>
@@ -82,6 +82,63 @@
       100% { transform: scale(1) rotate(0deg); }
     }
     .pet-bounce { animation: petBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes petWiggle {
+      0%, 100% { transform: translateX(0) rotate(0deg) scale(1.1); }
+      18% { transform: translateX(-8px) rotate(-14deg) scale(1.18); }
+      36% { transform: translateX(8px) rotate(14deg) scale(1.18); }
+      54% { transform: translateX(-6px) rotate(-10deg) scale(1.14); }
+      72% { transform: translateX(6px) rotate(10deg) scale(1.14); }
+      88% { transform: translateX(-3px) rotate(-5deg) scale(1.1); }
+    }
+    .pet-wiggle { animation: petWiggle 0.65s ease-in-out; }
+    @keyframes meatDrop {
+      0% { transform: translate(-50%, -68px) rotate(-25deg) scale(1.1); opacity: 1; }
+      55% { transform: translate(-50%, 6px) rotate(12deg) scale(1.05); opacity: 1; }
+      80% { transform: translate(-50%, 0px) scale(0.75); opacity: 0.9; }
+      100% { transform: translate(-50%, 0px) scale(0.1); opacity: 0; }
+    }
+    .meat-drop-fx {
+      position: absolute;
+      left: 50%;
+      top: 16%;
+      font-size: 26px;
+      pointer-events: none;
+      z-index: 25;
+      animation: meatDrop 0.68s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+    @keyframes petEat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      35% { transform: translateY(-9px) scale(1.15) rotate(-6deg); }
+      55% { transform: translateY(2px) scale(1.22, 0.88); }
+      75% { transform: translateY(-4px) scale(0.96, 1.1); }
+    }
+    .pet-eat { animation: petEat 0.62s ease-in-out; }
+    @keyframes lvlUpFloat {
+      0% { transform: translate(-50%, 10px) scale(0.5); opacity: 0; }
+      25% { transform: translate(-50%, -18px) scale(1.18); opacity: 1; }
+      100% { transform: translate(-50%, -56px) scale(0.98); opacity: 0; }
+    }
+    .lvlup-badge-fx {
+      position: absolute;
+      left: 50%;
+      top: 22%;
+      pointer-events: none;
+      z-index: 30;
+      font-weight: 900;
+      font-size: 13px;
+      white-space: nowrap;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 2px solid #1e293b;
+      box-shadow: 0 3px 0 rgba(30, 41, 59, 0.85);
+      animation: lvlUpFloat 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes lvlBurstGlow {
+      0% { filter: brightness(1); transform: scale(1); }
+      40% { filter: brightness(1.35); transform: scale(1.06); }
+      100% { filter: brightness(1); transform: scale(1); }
+    }
+    .lvlup-card-fx { animation: lvlBurstGlow 0.9s ease-out; }
     @keyframes glowPulse {
       0%, 100% { box-shadow: 0 0 8px rgba(250, 204, 21, 0.65); }
       50% { box-shadow: 0 0 18px rgba(250, 204, 21, 0.95), 0 0 28px rgba(244, 114, 182, 0.55); }
@@ -116,7 +173,7 @@
       <div class="flex items-center gap-2.5">
         <div id="app-logo-box" class="w-10 h-10 rounded-xl bg-lime-300 border-2 border-slate-900 flex items-center justify-center text-xl">⚔️</div>
         <div>
-          <h1 class="font-black text-base sm:text-lg leading-tight">兄妹雙角色 RPG 每日公會</h1>
+          <h1 class="font-black text-base sm:text-lg leading-tight">每日任務表</h1>
           <p class="text-[11px] font-bold text-slate-500">每日任務・電子寵物進化・道具結晶背包</p>
         </div>
       </div>
@@ -239,7 +296,7 @@
     <nav class="flex gap-2 overflow-x-auto pb-1">
       <button onclick="switchSubTab('quests')" id="subtab-quests" class="mc-btn px-3 py-2 rounded-xl text-xs font-black whitespace-nowrap bg-emerald-300">📜 今日任務看板</button>
       <button onclick="switchSubTab('pets')" id="subtab-pets" class="mc-btn px-3 py-2 rounded-xl text-xs font-black whitespace-nowrap bg-white">🐾 電子寵物與轉蛋 (<span id="pet-count-tab">0</span>/32)</button>
-      <button onclick="switchSubTab('bag')" id="subtab-bag" class="mc-btn px-3 py-2 rounded-xl text-xs font-black whitespace-nowrap bg-white">🎒 道具背包 (<span id="bag-count-tab">0</span>/50)</button>
+      <button onclick="switchSubTab('bag')" id="subtab-bag" class="mc-btn px-3 py-2 rounded-xl text-xs font-black whitespace-nowrap bg-white">🎒 道具背包 (<span id="bag-count-tab">0</span>/200)</button>
       <button onclick="switchSubTab('ach')" id="subtab-ach" class="mc-btn px-3 py-2 rounded-xl text-xs font-black whitespace-nowrap bg-white">🏆 成就勳章 (<span id="ach-count-tab">0</span>/15)</button>
       <button onclick="switchSubTab('shop')" id="subtab-shop" class="mc-btn px-3 py-2 rounded-xl text-xs font-black whitespace-nowrap bg-white">🛍️ 兌換商店與存摺</button>
     </nav>
@@ -283,7 +340,7 @@
       <div class="mc-card p-4 space-y-2.5 border-purple-700">
         <div>
           <h2 class="font-black text-base">📘 佳音英文 <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800">每週兩次</span></h2>
-          <p class="text-[11px] font-bold text-slate-500">累積高階碎片、肉肉飼料、道具結晶與 XP</p>
+          <p class="text-[11px] font-bold text-slate-500">累積碎片、肉肉飼料、道具結晶與 XP</p>
         </div>
         <div id="list-english-quests" class="space-y-2"></div>
       </div>
@@ -338,17 +395,17 @@
       <div id="pet-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
     </section>
 
-    <!-- 3. 道具背包（50 格，非圖鑑式） -->
+    <!-- 3. 道具背包（200 格，非圖鑑式） -->
     <section id="panel-bag" class="hidden space-y-4">
       <div class="mc-card p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="font-black text-base">🎒 道具背包（50 格）</h2>
-            <p class="text-[11px] font-bold text-slate-500">點擊道具可「裝備/使用」、「分解換 2 肉肉」或「丟棄」，每集滿 <b>10 顆道具結晶</b>自動合成 1 個隨機道具</p>
+            <h2 class="font-black text-base">🎒 道具背包（200 格）</h2>
+            <p class="text-[11px] font-bold text-slate-500"><b>每件道具同時只能給 1 隻寵物穿戴！</b>點擊道具可指定要戴給哪隻寵物、卸下、分解換 2 肉肉或丟棄</p>
           </div>
           <div class="flex items-center gap-1.5">
             <button onclick="changeBagPage(-1)" class="mc-btn bg-white px-2.5 py-1 rounded-lg text-xs font-black">◀</button>
-            <span id="bag-page-label" class="text-xs font-black px-2">第 1 / 2 頁</span>
+            <span id="bag-page-label" class="text-xs font-black px-2">第 1 / 8 頁</span>
             <button onclick="changeBagPage(1)" class="mc-btn bg-white px-2.5 py-1 rounded-lg text-xs font-black">▶</button>
           </div>
         </div>
@@ -410,6 +467,17 @@
     </section>
   </div>
 
+  <!-- 道具操作／指定寵物穿戴彈窗 -->
+  <div id="bag-item-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+    <div class="mc-card w-full max-w-sm p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 id="bim-title" class="font-black text-base">🎒 道具操作</h3>
+        <button onclick="closeBagItemModal()" class="text-slate-500 font-black text-lg">✕</button>
+      </div>
+      <div id="bim-body" class="space-y-3 text-xs font-bold"></div>
+    </div>
+  </div>
+
   <!-- 轉蛋機開獎動畫彈窗 -->
   <div id="gacha-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
     <div class="mc-card w-full max-w-md p-5 text-center space-y-4">
@@ -468,7 +536,7 @@
     const STORAGE_KEY = 'family_rpg_guild_v2';
     const LOCAL_HERO_KEY = 'family_rpg_local_hero_v1';
     const AUTO_LOCK_SECONDS = 120;
-    const MAX_BAG_SLOTS = 50;
+    const MAX_BAG_SLOTS = 200;
     const BAG_PAGE_SIZE = 25;
 
     // 內建 2027～2036 農曆正月初一國曆日期（自動判斷初一～初四）
@@ -609,7 +677,6 @@
       const m = now.getMonth() + 1;
       const d = now.getDate();
 
-      // 1. 專屬生日（最高優先）
       if (heroKey === 'brother' && m === 3 && d === 10) {
         const age = y - 2016;
         return {
@@ -633,7 +700,6 @@
         };
       }
 
-      // 2. 農曆過年（初一～初四）
       const cnyDay = getCnyDayNumber(now);
       if (cnyDay > 0) {
         const names = ['', '初一', '初二', '初三', '初四'];
@@ -657,7 +723,6 @@
         };
       }
 
-      // 3. 兒童節（4/4）
       if (m === 4 && d === 4) {
         return {
           id: `child_${y}`,
@@ -669,7 +734,6 @@
         };
       }
 
-      // 4. 聖誕節（12/24～12/27 延長補發）
       if (m === 12 && d >= 24 && d <= 27) {
         return {
           id: `xmas_${y}`,
@@ -692,8 +756,6 @@
         xp: 0,
         streak: 3,
         itemCrystals: 0,
-        equippedAccId: null,
-        equippedFxId: null,
         inventory: [],
         claimedFestivals: {},
         stats: { gachaCount: 0, feedCount: 0 },
@@ -701,12 +763,12 @@
         ledger: [],
         sideQuests: [],
         dailyMain: isBrother ? [
-          { id: 'm1', title: '在校守秩序、不影響同學', money: 2.5, shards: 0, xp: 10, status: 'idle' },
-          { id: 'm2', title: '認真聽課、抄一點筆記在課本上', money: 2.5, shards: 1, xp: 10, status: 'idle' },
-          { id: 'm3', title: '作業所需課本／資料、聯絡簿相關資料皆有帶回', money: 2.5, shards: 0, xp: 10, status: 'idle' },
-          { id: 'm4', title: '完成作業且字體整齊、聯絡簿字體整齊', money: 2.5, shards: 0, xp: 10, status: 'idle' }
+          { id: 'm1', title: '在校守秩序、不影響同學', money: 2.5, shards: 0, meat: 0, crystals: 0, xp: 10, status: 'idle' },
+          { id: 'm2', title: '認真聽課、抄一點筆記在課本上', money: 2.5, shards: 1, meat: 0, crystals: 0, xp: 10, status: 'idle' },
+          { id: 'm3', title: '作業所需課本／資料、聯絡簿相關資料皆有帶回', money: 2.5, shards: 0, meat: 0, crystals: 0, xp: 10, status: 'idle' },
+          { id: 'm4', title: '完成作業且字體整齊、聯絡簿字體整齊', money: 2.5, shards: 0, meat: 0, crystals: 0, xp: 10, status: 'idle' }
         ] : [
-          { id: 'sv1', title: '練小提琴（每日 10 分鐘）', money: 0, shards: 1, xp: 10, status: 'idle' }
+          { id: 'sv1', title: '練小提琴（每日 10 分鐘）', money: 0, shards: 1, meat: 0, crystals: 0, xp: 10, status: 'idle' }
         ],
         extraQuests: [
           { id: 'e1', title: '拿課本複習課業', unitLabel: '分鐘', unitStep: 10, units: 1, moneyPerUnit: 1, status: 'idle' },
@@ -714,13 +776,13 @@
           { id: 'e3', title: '寫評量（連續頁數）', unitLabel: '頁', unitStep: 1, units: 1, moneyPerUnit: 1, status: 'idle' }
         ],
         selfCareQuests: [
-          { id: 's1', title: '把髒衣服放進髒衣籃', shards: 1, meat: 1, xp: 10, status: 'idle' },
-          { id: 's2', title: '處理餐袋（餐具拿出來洗／放好）', shards: 1, meat: 1, xp: 10, status: 'idle' },
-          { id: 's3', title: '刷牙', shards: 1, meat: 1, xp: 10, status: 'idle' }
+          { id: 's1', title: '把髒衣服放進髒衣籃', money: 0, shards: 1, meat: 1, crystals: 0, xp: 10, status: 'idle' },
+          { id: 's2', title: '處理餐袋（餐具拿出來洗／放好）', money: 0, shards: 1, meat: 1, crystals: 0, xp: 10, status: 'idle' },
+          { id: 's3', title: '刷牙', money: 0, shards: 1, meat: 1, crystals: 0, xp: 10, status: 'idle' }
         ],
         englishQuests: [
-          { id: 'en1', title: '佳音英文作業寫整齊', shards: 2, meat: 2, crystals: 2, xp: 25, status: 'idle' },
-          { id: 'en2', title: '佳音英文認真上課', shards: 1, meat: 1, crystals: 1, xp: 15, status: 'idle' }
+          { id: 'en1', title: '佳音英文作業寫整齊', money: 0, shards: 2, meat: 2, crystals: 2, xp: 25, status: 'idle' },
+          { id: 'en2', title: '佳音英文認真上課', money: 0, shards: 1, meat: 1, crystals: 1, xp: 15, status: 'idle' }
         ]
       };
     }
@@ -749,11 +811,13 @@
           ...q,
           money: Number(q.money ?? q.rewardMoney ?? (def.dailyMain[i] ? def.dailyMain[i].money : (isBrother ? 2.5 : 0))),
           shards: Number(q.shards ?? (q.id === 'm2' || q.id === 'sv1' ? 1 : 0)),
+          meat: Number(q.meat ?? 0),
+          crystals: Number(q.crystals ?? 0),
           xp: Number(q.xp ?? 10),
           status: q.status || 'idle'
         }));
         if (!isBrother && !hero.dailyMain.some(q => q.id === 'sv1' || (q.title && q.title.includes('小提琴')))) {
-          hero.dailyMain.push({ id: 'sv1', title: '練小提琴（每日 10 分鐘）', money: 0, shards: 1, xp: 10, status: 'idle' });
+          hero.dailyMain.push({ id: 'sv1', title: '練小提琴（每日 10 分鐘）', money: 0, shards: 1, meat: 0, crystals: 0, xp: 10, status: 'idle' });
         }
         if (isBrother) {
           hero.dailyMain.forEach(q => {
@@ -766,17 +830,36 @@
       }
       if (!Array.isArray(hero.selfCareQuests) || hero.selfCareQuests.length === 0) {
         hero.selfCareQuests = Array.isArray(hero.selfCare) && hero.selfCare.length ? hero.selfCare : def.selfCareQuests;
+      } else {
+        hero.selfCareQuests = hero.selfCareQuests.map(q => ({
+          ...q,
+          money: Number(q.money ?? 0),
+          shards: Number(q.shards ?? 1),
+          meat: Number(q.meat ?? 1),
+          crystals: Number(q.crystals ?? 0),
+          xp: Number(q.xp ?? 10)
+        }));
       }
       if (!Array.isArray(hero.englishQuests) || hero.englishQuests.length === 0) {
         hero.englishQuests = def.englishQuests;
       } else {
         hero.englishQuests = hero.englishQuests.map(q => ({
           ...q,
-          crystals: (q.id === 'en1' || (q.title && q.title.includes('作業寫整齊'))) ? 2 : Number(q.crystals ?? 1)
+          money: Number(q.money ?? 0),
+          crystals: (q.id === 'en1' || (q.title && q.title.includes('作業寫整齊'))) ? Number(q.crystals ?? 2) : Number(q.crystals ?? 1)
         }));
       }
       if (!Array.isArray(hero.sideQuests)) hero.sideQuests = [];
-      if (!Array.isArray(hero.inventory)) hero.inventory = [];
+      // 背包相容轉換：將舊的字串陣列轉為 { id, equippedPetId } 獨立物件陣列
+      if (!Array.isArray(hero.inventory)) {
+        hero.inventory = [];
+      } else {
+        hero.inventory = hero.inventory.map(slot => {
+          if (typeof slot === 'string') return { id: slot, equippedPetId: null };
+          if (slot && typeof slot === 'object' && slot.id) return { id: slot.id, equippedPetId: slot.equippedPetId || null };
+          return null;
+        }).filter(Boolean);
+      }
       if (hero.pets && typeof hero.pets === 'object' && Object.keys(hero.pets).length > 0) {
         Object.keys(hero.pets).forEach(k => {
           const p = hero.pets[k] || {};
@@ -833,6 +916,28 @@
 
     function getHero() {
       return appData.heroes[appData.currentHero];
+    }
+
+    // 取得某隻寵物身上目前穿戴的配件與特效
+    function getPetEquipment(hero, petId) {
+      let acc = null;
+      let fx = null;
+      (hero.inventory || []).forEach(slot => {
+        if (slot.equippedPetId !== petId) return;
+        const meta = ITEM_CATALOG.find(i => i.id === slot.id);
+        if (!meta) return;
+        if (meta.type === 'acc') acc = meta;
+        if (meta.type === 'fx') fx = meta;
+      });
+      return { acc, fx };
+    }
+
+    function getPetDisplayName(hero, petId) {
+      const p = PET_CATALOG.find(x => x.id === petId);
+      if (!p) return petId;
+      const st = (hero.pets || {})[petId];
+      if (!st) return p.name;
+      return st.level >= 10 ? p.evo3 : st.level >= 5 ? p.evo2 : p.name;
     }
 
     function showToast(msg, cls = 'bg-slate-900 text-white') {
@@ -956,7 +1061,7 @@
       if (hero.itemCrystals >= 10 && hero.inventory.length < MAX_BAG_SLOTS) {
         hero.itemCrystals -= 10;
         const pick = ITEM_CATALOG[Math.floor(Math.random() * ITEM_CATALOG.length)];
-        hero.inventory.push(pick.id);
+        hero.inventory.push({ id: pick.id, equippedPetId: null });
         addLedger(hero, `✨ 10 顆道具結晶合成「${pick.icon} ${pick.name}」！`);
         showToast(`✨ 結晶滿 10 顆！合成「${pick.icon} ${pick.name}」`, 'bg-purple-200 text-purple-950');
       } else {
@@ -1033,18 +1138,7 @@
       const q = (hero[listName] || []).find(x => x.id === id);
       if (!q) return;
 
-      if (listName === 'dailyMain') {
-        const gainMoney = Number(q.money || 0);
-        const gainShards = Number(q.shards || 0);
-        if (gainMoney > 0) hero.gameMoney = Number((hero.gameMoney + gainMoney).toFixed(1));
-        if (gainShards > 0) hero.shards = (hero.shards || 0) + gainShards;
-        hero.xp = (hero.xp || 0) + (q.xp || 10);
-        q.status = 'approved';
-        const parts = [];
-        if (gainMoney > 0) parts.push(`+$${gainMoney}`);
-        if (gainShards > 0) parts.push(`+${gainShards}碎片`);
-        addLedger(hero, `✅ 主線完成：${q.title} (${parts.join(' / ') || '+XP'})`);
-      } else if (listName === 'extraQuests') {
+      if (listName === 'extraQuests') {
         const gain = (q.units || 1) * (q.moneyPerUnit || 1);
         hero.gameMoney = Number((hero.gameMoney + gain).toFixed(1));
         hero.meat = (hero.meat || 0) + 1;
@@ -1052,20 +1146,6 @@
         addLedger(hero, `✅ 額外任務：${q.title} (+$${gain} / +1肉肉)`);
         q.units = 1;
         q.status = 'idle';
-      } else if (listName === 'selfCareQuests') {
-        hero.shards = (hero.shards || 0) + Number(q.shards ?? 1);
-        hero.meat = (hero.meat || 0) + Number(q.meat ?? 1);
-        hero.xp = (hero.xp || 0) + Number(q.xp ?? 10);
-        q.status = 'approved';
-        addLedger(hero, `✅ 完成：${q.title} (+${q.shards}碎片 / +${q.meat}肉肉)`);
-      } else if (listName === 'englishQuests') {
-        hero.shards = (hero.shards || 0) + Number(q.shards ?? 1);
-        hero.meat = (hero.meat || 0) + Number(q.meat ?? 1);
-        hero.xp = (hero.xp || 0) + Number(q.xp ?? 10);
-        const cryCount = Number(q.crystals ?? 1);
-        for (let i = 0; i < cryCount; i++) grantItemCrystal(hero, q.title);
-        q.status = 'approved';
-        addLedger(hero, `✅ 完成：${q.title} (+${q.shards}碎片 / +${q.meat}肉肉 / +${cryCount}結晶)`);
       } else if (listName === 'sideQuests') {
         hero.gameMoney = Number((hero.gameMoney + (q.money || 0)).toFixed(1));
         hero.drinkCoins = (hero.drinkCoins || 0) + (q.drink || 0);
@@ -1075,6 +1155,25 @@
         for (let i = 0; i < sqCrystals; i++) grantItemCrystal(hero, `懸賞(${q.title})`);
         q.status = 'approved';
         addLedger(hero, `🎯 懸賞完成：${q.title}`);
+      } else {
+        // dailyMain / selfCareQuests / englishQuests 統一支援遊戲金、碎片、肉肉、道具結晶、XP
+        const gainMoney = Number(q.money || 0);
+        const gainShards = Number(q.shards || 0);
+        const gainMeat = Number(q.meat || 0);
+        const gainCrystals = Number(q.crystals || 0);
+        const gainXp = Number(q.xp || 0);
+        if (gainMoney > 0) hero.gameMoney = Number((hero.gameMoney + gainMoney).toFixed(1));
+        if (gainShards > 0) hero.shards = (hero.shards || 0) + gainShards;
+        if (gainMeat > 0) hero.meat = (hero.meat || 0) + gainMeat;
+        if (gainXp > 0) hero.xp = (hero.xp || 0) + gainXp;
+        for (let i = 0; i < gainCrystals; i++) grantItemCrystal(hero, q.title);
+        q.status = 'approved';
+        const parts = [];
+        if (gainMoney > 0) parts.push(`+$${gainMoney}`);
+        if (gainShards > 0) parts.push(`+${gainShards}碎片`);
+        if (gainMeat > 0) parts.push(`+${gainMeat}肉肉`);
+        if (gainCrystals > 0) parts.push(`+${gainCrystals}結晶`);
+        addLedger(hero, `✅ 完成：${q.title} (${parts.join(' / ') || '+XP'})`);
       }
       saveData();
       render();
@@ -1090,26 +1189,18 @@
       editingFixedQuest = { listName, id };
       document.getElementById('eq-title').value = q.title;
       const box = document.getElementById('eq-fields');
-      if (listName === 'dailyMain') {
-        box.innerHTML = `
-          <label>💎 遊戲金 ($)<input id="eq-money" type="number" step="0.5" min="0" value="${q.money ?? 0}" class="w-full mt-1 px-2 py-1.5 rounded-lg border-2 border-slate-800" /></label>
-          <label>🧩 寶物碎片<input id="eq-shards" type="number" min="0" value="${q.shards ?? 0}" class="w-full mt-1 px-2 py-1.5 rounded-lg border-2 border-slate-800" /></label>
-          <label class="col-span-2">⚡ XP<input id="eq-xp" type="number" min="0" value="${q.xp ?? 10}" class="w-full mt-1 px-2 py-1.5 rounded-lg border-2 border-slate-800" /></label>`;
-      } else if (listName === 'extraQuests') {
+      if (listName === 'extraQuests') {
         box.innerHTML = `
           <label>💎 每單位遊戲金<input id="eq-moneyPerUnit" type="number" step="0.5" min="0" value="${q.moneyPerUnit ?? 1}" class="w-full mt-1 px-2 py-1.5 rounded-lg border-2 border-slate-800" /></label>
           <label>每單位數值<input id="eq-unitStep" type="number" min="1" value="${q.unitStep ?? 1}" class="w-full mt-1 px-2 py-1.5 rounded-lg border-2 border-slate-800" /></label>`;
-      } else if (listName === 'selfCareQuests') {
+      } else {
+        // 遊戲金、碎片、肉肉、道具結晶四樣選項全部都有，外加 XP
         box.innerHTML = `
-          <label>🧩 寶物碎片<input id="eq-shards" type="number" min="0" value="${q.shards ?? 1}" class="w-full mt-1 px-2 py-1.5 rounded-lg border-2 border-slate-800" /></label>
-          <label>🍖 肉肉飼料<input id="eq-meat" type="number" min="0" value="${q.meat ?? 1}" class="w-full mt-1 px-2 py-1.5 rounded-lg border-2 border-slate-800" /></label>
+          <label>💎 遊戲金 ($)<input id="eq-money" type="number" step="0.5" min="0" value="${q.money ?? 0}" class="w-full mt-1 px-2 py-1.5 rounded-lg border-2 border-slate-800" /></label>
+          <label>🧩 碎片<input id="eq-shards" type="number" min="0" value="${q.shards ?? 0}" class="w-full mt-1 px-2 py-1.5 rounded-lg border-2 border-slate-800" /></label>
+          <label>🍖 肉肉<input id="eq-meat" type="number" min="0" value="${q.meat ?? 0}" class="w-full mt-1 px-2 py-1.5 rounded-lg border-2 border-slate-800" /></label>
+          <label>🔮 道具結晶<input id="eq-crystals" type="number" min="0" value="${q.crystals ?? 0}" class="w-full mt-1 px-2 py-1.5 rounded-lg border-2 border-slate-800" /></label>
           <label class="col-span-2">⚡ XP<input id="eq-xp" type="number" min="0" value="${q.xp ?? 10}" class="w-full mt-1 px-2 py-1.5 rounded-lg border-2 border-slate-800" /></label>`;
-      } else if (listName === 'englishQuests') {
-        box.innerHTML = `
-          <label>🧩 高階碎片<input id="eq-shards" type="number" min="0" value="${q.shards ?? 1}" class="w-full mt-1 px-2 py-1.5 rounded-lg border-2 border-slate-800" /></label>
-          <label>🍖 肉肉飼料<input id="eq-meat" type="number" min="0" value="${q.meat ?? 1}" class="w-full mt-1 px-2 py-1.5 rounded-lg border-2 border-slate-800" /></label>
-          <label>🔮 道具結晶<input id="eq-crystals" type="number" min="0" value="${q.crystals ?? 1}" class="w-full mt-1 px-2 py-1.5 rounded-lg border-2 border-slate-800" /></label>
-          <label>⚡ XP<input id="eq-xp" type="number" min="0" value="${q.xp ?? 15}" class="w-full mt-1 px-2 py-1.5 rounded-lg border-2 border-slate-800" /></label>`;
       }
       document.getElementById('editquest-modal').classList.remove('hidden');
     }
@@ -1122,18 +1213,11 @@
       resetAutoLockTimer();
       const newTitle = document.getElementById('eq-title').value.trim();
       if (newTitle) q.title = newTitle;
-      if (listName === 'dailyMain') {
-        q.money = Number(document.getElementById('eq-money').value) || 0;
-        q.shards = Number(document.getElementById('eq-shards').value) || 0;
-        q.xp = Number(document.getElementById('eq-xp').value) || 0;
-      } else if (listName === 'extraQuests') {
+      if (listName === 'extraQuests') {
         q.moneyPerUnit = Number(document.getElementById('eq-moneyPerUnit').value) || 1;
         q.unitStep = Math.max(1, Number(document.getElementById('eq-unitStep').value) || 1);
-      } else if (listName === 'selfCareQuests') {
-        q.shards = Number(document.getElementById('eq-shards').value) || 0;
-        q.meat = Number(document.getElementById('eq-meat').value) || 0;
-        q.xp = Number(document.getElementById('eq-xp').value) || 0;
-      } else if (listName === 'englishQuests') {
+      } else {
+        q.money = Number(document.getElementById('eq-money').value) || 0;
         q.shards = Number(document.getElementById('eq-shards').value) || 0;
         q.meat = Number(document.getElementById('eq-meat').value) || 0;
         q.crystals = Number(document.getElementById('eq-crystals').value) || 0;
@@ -1297,65 +1381,266 @@
       hero.stats = hero.stats || { gachaCount: 0, feedCount: 0 };
       hero.stats.feedCount = (hero.stats.feedCount || 0) + 1;
       st.xp = (st.xp || 0) + 1;
+      let didLevelUp = false;
+      const p = PET_CATALOG.find(x => x.id === petId);
       if (st.xp >= 3) {
         st.xp = 0;
         st.level = (st.level || 1) + 1;
-        const p = PET_CATALOG.find(x => x.id === petId);
+        didLevelUp = true;
         addLedger(hero, `⬆️ ${p.name} 升到 Lv.${st.level}！`);
-        showToast(`${p.name} 升到 Lv.${st.level}！`, 'bg-amber-200 text-slate-900');
+        showToast(`✨ ${p.name} 升到 Lv.${st.level}！`, 'bg-amber-200 text-slate-900');
       }
       saveData();
       render();
+      // 渲染後補播「掉肉吃肉」與「分階級升等特效」
+      playFeedAndLevelFx(petId, didLevelUp, p ? p.rarity : 'common', st.level);
     }
 
-    function petInteract(el, isOwned) {
+    function playFeedAndLevelFx(petId, didLevelUp, rarity, newLevel) {
+      const card = document.querySelector(`[data-pet-card="${petId}"]`);
+      if (!card) return;
+      const iconEl = card.querySelector('.pet-main-icon');
+
+      // 1. 肉肉從上方掉落
+      const meat = document.createElement('span');
+      meat.className = 'meat-drop-fx';
+      meat.textContent = '🍖';
+      card.appendChild(meat);
+      setTimeout(() => meat.remove(), 750);
+
+      // 2. 寵物跳躍／咬肉動作
+      if (iconEl) {
+        iconEl.classList.remove('pet-bounce', 'pet-wiggle', 'pet-eat');
+        void iconEl.offsetWidth;
+        iconEl.classList.add('pet-eat');
+      }
+
+      // 3. 若有升等，依稀有度階級播放不同升等特效
+      if (!didLevelUp) return;
+      const rarityFx = {
+        common:    { icon: '✨', bg: 'bg-slate-200 text-slate-900',   glow: '0 0 16px rgba(148,163,184,0.9)', label: `UP! Lv.${newLevel}` },
+        rare:      { icon: '💎', bg: 'bg-sky-200 text-sky-900',       glow: '0 0 20px rgba(14,165,233,0.9)',  label: `RARE UP! Lv.${newLevel}` },
+        uncommon:  { icon: '🌿', bg: 'bg-emerald-200 text-emerald-900', glow: '0 0 20px rgba(16,185,129,0.9)', label: `UP! Lv.${newLevel}` },
+        legend:    { icon: '👑', bg: 'bg-amber-300 text-amber-950',   glow: '0 0 26px rgba(245,158,11,0.95)', label: `LEGEND! Lv.${newLevel}` },
+        ether:     { icon: '💠', bg: 'bg-cyan-200 text-cyan-950',     glow: '0 0 28px rgba(6,182,212,0.95)',  label: `ETHER! Lv.${newLevel}` },
+        secret:    { icon: '💖', bg: 'bg-pink-200 text-pink-950',     glow: '0 0 28px rgba(236,72,153,0.95)', label: `SECRET! Lv.${newLevel}` },
+        mythic:    { icon: '🔥', bg: 'bg-rose-300 text-rose-950',     glow: '0 0 32px rgba(225,29,72,0.95)',  label: `MYTHIC! Lv.${newLevel}` },
+        nightmare: { icon: '🌑', bg: 'bg-indigo-900 text-white',      glow: '0 0 34px rgba(49,46,129,1)',     label: `NIGHTMARE! Lv.${newLevel}` }
+      };
+      const fx = rarityFx[rarity] || rarityFx.common;
+
+      card.style.boxShadow = fx.glow;
+      card.classList.remove('lvlup-card-fx');
+      void card.offsetWidth;
+      card.classList.add('lvlup-card-fx');
+      setTimeout(() => { card.style.boxShadow = ''; }, 1050);
+
+      const badge = document.createElement('div');
+      badge.className = `lvlup-badge-fx ${fx.bg}`;
+      badge.textContent = `${fx.icon} ${fx.label} ${fx.icon}`;
+      card.appendChild(badge);
+      setTimeout(() => badge.remove(), 1300);
+
+      // 噴出 3 個階級專屬符號
+      for (let i = 0; i < 3; i++) {
+        const spark = document.createElement('span');
+        spark.className = 'heart-fx';
+        spark.style.left = `${30 + i * 20}%`;
+        spark.style.animationDelay = `${i * 0.08}s`;
+        spark.textContent = fx.icon;
+        card.appendChild(spark);
+        setTimeout(() => spark.remove(), 900);
+      }
+    }
+
+    function petInteract(el, isOwned, petId) {
       if (!isOwned) return;
       const hero = getHero();
-      const fx = hero.equippedFxId ? ITEM_CATALOG.find(i => i.id === hero.equippedFxId) : null;
+      const { fx } = getPetEquipment(hero, petId);
+      window.__petTapCounts = window.__petTapCounts || {};
+      const count = (window.__petTapCounts[petId] || 0) + 1;
+      window.__petTapCounts[petId] = count;
+      const isSpecial = count % 10 === 0;
+
       const iconEl = el.querySelector('.pet-main-icon');
       if (iconEl) {
-        iconEl.classList.remove('pet-bounce');
+        iconEl.classList.remove('pet-bounce', 'pet-wiggle');
         void iconEl.offsetWidth;
-        iconEl.classList.add('pet-bounce');
+        iconEl.classList.add(isSpecial ? 'pet-wiggle' : 'pet-bounce');
       }
+
+      if (isSpecial) {
+        playPetSound(petId);
+        const p = PET_CATALOG.find(x => x.id === petId);
+        if (p) showToast(`🎵 ${p.name} 開心地叫了一聲！`, 'bg-amber-200 text-slate-900');
+      }
+
       const span = document.createElement('span');
       span.className = 'heart-fx';
-      span.textContent = fx ? fx.icon : '💖';
+      span.textContent = isSpecial ? '♪' : (fx ? fx.icon : '💖');
       el.appendChild(span);
       setTimeout(() => span.remove(), 750);
     }
 
+    function playPetSound(petId) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!window.__petAudioCtx) window.__petAudioCtx = new AudioCtx();
+        const ctx = window.__petAudioCtx;
+        if (ctx.state === 'suspended') ctx.resume();
+
+        // 依每隻寵物在圖鑑中的順序產生專屬音高與音色
+        const idx = Math.max(0, PET_CATALOG.findIndex(p => p.id === petId));
+        const waves = ['sine', 'triangle', 'square', 'sawtooth'];
+        const scale = [261.63, 293.66, 329.63, 349.23, 392.0, 440.0, 493.88, 523.25, 587.33, 659.25, 783.99, 880.0];
+        const wave = waves[idx % waves.length];
+        const baseFreq = scale[idx % scale.length];
+        const secondFreq = baseFreq * ((idx % 2 === 0) ? 1.25 : 1.5);
+        const now = ctx.currentTime;
+
+        const playTone = (freq, startOffset, duration) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(freq, now + startOffset);
+          osc.frequency.exponentialRampToValueAtTime(freq * 1.12, now + startOffset + duration);
+          gain.gain.setValueAtTime(0.001, now + startOffset);
+          gain.gain.exponentialRampToValueAtTime(wave === 'sawtooth' || wave === 'square' ? 0.08 : 0.18, now + startOffset + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + startOffset + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + startOffset);
+          osc.stop(now + startOffset + duration + 0.02);
+        };
+
+        playTone(baseFreq, 0, 0.14);
+        playTone(secondFreq, 0.12, 0.22);
+      } catch (e) {}
+    }
+
     function changeBagPage(delta) {
-      bagPage = Math.max(1, Math.min(2, bagPage + delta));
+      const totalPages = Math.ceil(MAX_BAG_SLOTS / BAG_PAGE_SIZE);
+      bagPage = Math.max(1, Math.min(totalPages, bagPage + delta));
       render();
+    }
+
+    function closeBagItemModal() {
+      document.getElementById('bag-item-modal').classList.add('hidden');
+    }
+
+    function equipSlotToPet(index, petId) {
+      const hero = getHero();
+      const slot = (hero.inventory || [])[index];
+      if (!slot) return;
+      const item = ITEM_CATALOG.find(i => i.id === slot.id);
+      if (!item) return;
+
+      // 如果該隻寵物原本已經有同類型裝備，先幫舊裝備卸下回背包
+      (hero.inventory || []).forEach((s, idx) => {
+        if (idx === index || s.equippedPetId !== petId) return;
+        const m = ITEM_CATALOG.find(i => i.id === s.id);
+        if (m && m.type === item.type) s.equippedPetId = null;
+      });
+      slot.equippedPetId = petId;
+      saveData();
+      closeBagItemModal();
+      render();
+      showToast(`已將「${item.icon} ${item.name}」戴在 ${getPetDisplayName(hero, petId)} 身上！`, 'bg-emerald-200 text-slate-900');
+    }
+
+    function unequipSlot(index) {
+      const hero = getHero();
+      const slot = (hero.inventory || [])[index];
+      if (!slot) return;
+      slot.equippedPetId = null;
+      saveData();
+      closeBagItemModal();
+      render();
+      showToast('已卸下道具');
+    }
+
+    function useConsumableSlot(index) {
+      const hero = getHero();
+      const slot = (hero.inventory || [])[index];
+      if (!slot) return;
+      hero.meat = (hero.meat || 0) + 1;
+      hero.inventory.splice(index, 1);
+      addLedger(hero, '🍖 使用「神奇肉干」獲得 肉肉 +1');
+      saveData();
+      closeBagItemModal();
+      render();
+      showToast('已使用神奇肉干，肉肉 +1！', 'bg-rose-200 text-rose-900');
+    }
+
+    function salvageSlot(index) {
+      const hero = getHero();
+      const slot = (hero.inventory || [])[index];
+      if (!slot) return;
+      const item = ITEM_CATALOG.find(i => i.id === slot.id);
+      hero.inventory.splice(index, 1);
+      hero.meat = (hero.meat || 0) + 2;
+      addLedger(hero, `♻️ 分解「${item ? item.icon + ' ' + item.name : '道具'}」獲得 🍖 肉肉 +2`);
+      saveData();
+      closeBagItemModal();
+      render();
+      showToast('已分解，獲得 🍖 肉肉 +2！', 'bg-rose-200 text-rose-900');
+    }
+
+    function discardSlot(index) {
+      const hero = getHero();
+      const slot = (hero.inventory || [])[index];
+      if (!slot) return;
+      const item = ITEM_CATALOG.find(i => i.id === slot.id);
+      hero.inventory.splice(index, 1);
+      saveData();
+      closeBagItemModal();
+      render();
+      showToast(`已丟棄「${item ? item.name : '道具'}」`);
     }
 
     function clickBagSlot(index) {
       const hero = getHero();
-      const id = (hero.inventory || [])[index];
-      if (!id) return;
-      const item = ITEM_CATALOG.find(i => i.id === id);
+      const slot = (hero.inventory || [])[index];
+      if (!slot) return;
+      const item = ITEM_CATALOG.find(i => i.id === slot.id);
       if (!item) return;
-      const action = window.prompt(
-        `道具「${item.icon} ${item.name}」\n輸入 1：裝備／使用\n輸入 2：分解換 2 個肉肉飼料\n輸入 3：丟棄`,
-        '1'
-      );
-      if (action === '1') {
-        if (item.type === 'acc') hero.equippedAccId = item.id;
-        else if (item.type === 'fx') hero.equippedFxId = item.id;
-        else { hero.meat += 1; hero.inventory.splice(index, 1); }
-        showToast(`已裝備／使用「${item.icon} ${item.name}」`);
-      } else if (action === '2') {
-        hero.inventory.splice(index, 1);
-        hero.meat = (hero.meat || 0) + 2;
-        addLedger(hero, `♻️ 分解「${item.icon} ${item.name}」獲得 🍖 肉肉 +2`);
-        showToast(`已分解，獲得 🍖 肉肉 +2！`, 'bg-rose-200 text-rose-900');
-      } else if (action === '3') {
-        hero.inventory.splice(index, 1);
-        showToast(`已丟棄「${item.name}」`);
+
+      const titleEl = document.getElementById('bim-title');
+      const bodyEl = document.getElementById('bim-body');
+      titleEl.textContent = `${item.icon} ${item.name}`;
+
+      if (item.type === 'use') {
+        bodyEl.innerHTML = `
+          <div class="text-slate-600">消耗品：使用後立即 +1 個肉肉飼料。</div>
+          <div class="flex flex-col gap-2">
+            <button onclick="useConsumableSlot(${index})" class="mc-btn bg-emerald-300 py-2 rounded-xl font-black">🍖 立即使用 (+1 肉肉)</button>
+            <button onclick="discardSlot(${index})" class="mc-btn bg-slate-200 py-2 rounded-xl font-black">🗑️ 丟棄</button>
+          </div>`;
+      } else {
+        const ownedPets = PET_CATALOG.filter(p => (hero.pets || {})[p.id]?.owned);
+        const equippedStatus = slot.equippedPetId
+          ? `<div class="p-2 rounded-lg bg-amber-100 text-amber-900 border border-amber-300">目前穿戴在：<b>${getPetDisplayName(hero, slot.equippedPetId)}</b></div>`
+          : `<div class="p-2 rounded-lg bg-slate-100 text-slate-600">目前狀態：未穿戴（放在背包中）</div>`;
+        const petBtns = ownedPets.length
+          ? ownedPets.map(p => {
+              const disp = getPetDisplayName(hero, p.id);
+              const isHere = slot.equippedPetId === p.id;
+              return `<button onclick="equipSlotToPet(${index},'${p.id}')" class="mc-btn px-2.5 py-1.5 rounded-xl text-[11px] font-black ${isHere ? 'bg-emerald-300' : 'bg-white'}">${p.icon} ${disp}${isHere ? ' ✓' : ''}</button>`;
+            }).join('')
+          : `<div class="text-slate-400">尚未召喚任何寵物</div>`;
+
+        bodyEl.innerHTML = `
+          ${equippedStatus}
+          <div class="text-slate-700">選擇要穿戴這件${item.type === 'acc' ? '配件' : '特效'}的寵物：</div>
+          <div class="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto">${petBtns}</div>
+          <div class="flex gap-2 pt-2 border-t border-slate-200">
+            ${slot.equippedPetId ? `<button onclick="unequipSlot(${index})" class="mc-btn flex-1 bg-amber-200 py-1.5 rounded-xl font-black">卸下</button>` : ''}
+            <button onclick="salvageSlot(${index})" class="mc-btn flex-1 bg-rose-200 py-1.5 rounded-xl font-black">♻️ 分解 +2 肉肉</button>
+            <button onclick="discardSlot(${index})" class="mc-btn bg-slate-200 px-3 py-1.5 rounded-xl font-black">丟棄</button>
+          </div>`;
       }
-      saveData();
-      render();
+      document.getElementById('bag-item-modal').classList.remove('hidden');
     }
 
     function redeemDrink(cost, label) {
@@ -1414,18 +1699,18 @@
         if (!st) return;
         const dispName = st.level >= 10 ? p.evo3 : st.level >= 5 ? p.evo2 : p.name;
         const starStr = st.stars > 0 ? ` ${'★'.repeat(st.stars)}` : '';
+        const { acc, fx } = getPetEquipment(h, p.id);
+        const eqStr = (acc || fx) ? `[${[acc ? acc.icon : '', fx ? fx.icon : ''].filter(Boolean).join('')}]` : '';
         if (st.owned) {
-          petOwnedList.push(`${dispName} Lv.${st.level || 1}${starStr}`);
+          petOwnedList.push(`${dispName} Lv.${st.level || 1}${starStr}${eqStr}`);
         } else if ((st.shards || 0) > 0) {
           petShardList.push(`${p.name} ${st.shards}/10`);
         }
       });
 
-      const acc = h.equippedAccId ? ITEM_CATALOG.find(i => i.id === h.equippedAccId) : null;
-      const fx = h.equippedFxId ? ITEM_CATALOG.find(i => i.id === h.equippedFxId) : null;
       const invCounts = {};
-      (h.inventory || []).forEach(id => {
-        const it = ITEM_CATALOG.find(x => x.id === id);
+      (h.inventory || []).forEach(slot => {
+        const it = ITEM_CATALOG.find(x => x.id === slot.id);
         if (it) invCounts[it.name] = (invCounts[it.name] || 0) + 1;
       });
       const invList = Object.entries(invCounts).map(([name, cnt]) => `${name}×${cnt}`);
@@ -1439,9 +1724,8 @@
         `${petOwnedList.length ? petOwnedList.join('、') : '尚無'}\n` +
         `\n【收集中的寵物碎片】\n` +
         `${petShardList.length ? petShardList.join('、') : '尚無'}\n` +
-        `\n【道具與裝備】\n` +
-        `配件：${acc ? `${acc.icon} ${acc.name}` : '無'}｜特效：${fx ? `${fx.icon} ${fx.name}` : '預設'}\n` +
-        `背包道具 (${(h.inventory || []).length}/${MAX_BAG_SLOTS})：${invList.length ? invList.join('、') : '尚無'}`;
+        `\n【道具背包 (${(h.inventory || []).length}/${MAX_BAG_SLOTS})】\n` +
+        `${invList.length ? invList.join('、') : '尚無'}`;
       document.getElementById('transfer-modal').classList.remove('hidden');
     }
 
@@ -1493,6 +1777,16 @@
         ${claimed
           ? `<span class="px-3 py-1.5 rounded-xl bg-white/80 border-2 border-slate-400 text-xs font-black text-slate-500">✅ 今日已領取</span>`
           : `<button onclick="claimFestivalGift()" class="mc-btn bg-amber-300 px-3.5 py-2 rounded-xl text-xs font-black">🎁 點擊領取禮物</button>`}`;
+    }
+
+    function formatRewardLine(q, colorClass) {
+      const parts = [];
+      if (Number(q.money || 0) > 0) parts.push(`💎 +${q.money} 遊戲金`);
+      if (Number(q.shards || 0) > 0) parts.push(`🧩 +${q.shards} 碎片`);
+      if (Number(q.meat || 0) > 0) parts.push(`🍖 +${q.meat} 肉肉`);
+      if (Number(q.crystals || 0) > 0) parts.push(`🔮 +${q.crystals} 結晶`);
+      if (Number(q.xp || 0) > 0) parts.push(`+${q.xp} XP`);
+      return `<div class="text-[11px] font-bold ${colorClass} mt-0.5">${parts.join(' • ') || '—'}</div>`;
     }
 
     function renderQuestCard(q, listName, rewardHtml) {
@@ -1550,13 +1844,9 @@
       document.getElementById('stat-rank').textContent = `Lv.${Math.floor((hero.xp || 0) / 50) + 1}`;
 
       document.getElementById('section-daily-main').classList.toggle('hidden', !(hero.dailyMain || []).length);
-      document.getElementById('list-daily-main').innerHTML = (hero.dailyMain || []).map(q => {
-        const parts = [];
-        if ((q.money ?? 0) > 0) parts.push(`💎 +${q.money} 遊戲金`);
-        if ((q.shards ?? 0) > 0) parts.push(`🧩 +${q.shards} 碎片`);
-        if ((q.xp ?? 0) > 0) parts.push(`+${q.xp} XP`);
-        return renderQuestCard(q, 'dailyMain', `<div class="text-[11px] font-bold text-sky-700 mt-0.5">${parts.join(' • ')}</div>`);
-      }).join('');
+      document.getElementById('list-daily-main').innerHTML = (hero.dailyMain || []).map(q =>
+        renderQuestCard(q, 'dailyMain', formatRewardLine(q, 'text-sky-700'))
+      ).join('');
 
       document.getElementById('list-extra-quests').innerHTML = (hero.extraQuests || []).map(q => {
         const total = (q.units || 1) * (q.unitStep || 1);
@@ -1584,11 +1874,11 @@
       }).join('');
 
       document.getElementById('list-selfcare-quests').innerHTML = (hero.selfCareQuests || []).map(q =>
-        renderQuestCard(q, 'selfCareQuests', `<div class="text-[11px] font-bold text-emerald-700 mt-0.5">🧩 +${q.shards} 碎片 • 🍖 +${q.meat} 肉肉 • +${q.xp ?? 10} XP</div>`)
+        renderQuestCard(q, 'selfCareQuests', formatRewardLine(q, 'text-emerald-700'))
       ).join('');
 
       document.getElementById('list-english-quests').innerHTML = (hero.englishQuests || []).map(q =>
-        renderQuestCard(q, 'englishQuests', `<div class="text-[11px] font-bold text-purple-700 mt-0.5">🛡️ +${q.shards} 高階碎片 • 🍖 +${q.meat} 肉肉 • 🔮 +${Number(q.crystals ?? 1)} 結晶 • +${q.xp} XP</div>`)
+        renderQuestCard(q, 'englishQuests', formatRewardLine(q, 'text-purple-700'))
       ).join('');
 
       document.getElementById('list-side-quests').innerHTML = (hero.sideQuests || []).length
@@ -1599,29 +1889,28 @@
       document.getElementById('pet-count-tab').textContent = ownedPets;
       document.getElementById('bag-count-tab').textContent = (hero.inventory || []).length;
 
-      const acc = hero.equippedAccId ? ITEM_CATALOG.find(i => i.id === hero.equippedAccId) : null;
-      const fx = hero.equippedFxId ? ITEM_CATALOG.find(i => i.id === hero.equippedFxId) : null;
-      const auraClass = fx ? ({
-        it_star: 'fx-aura-star',
-        it_heart: 'fx-aura-heart',
-        it_bolt: 'fx-aura-bolt',
-        it_sakura: 'fx-aura-sakura',
-        it_fire: 'fx-aura-fire'
-      }[fx.id] || '') : '';
       document.getElementById('pet-grid').innerHTML = PET_CATALOG.map(p => {
         const st = (hero.pets || {})[p.id] || { shards: 0, owned: false, level: 1, xp: 0, stars: 0 };
         const dispName = st.level >= 10 ? p.evo3 : st.level >= 5 ? p.evo2 : p.name;
         const dispIcon = st.level >= 10 ? p.icon3 : st.level >= 5 ? p.icon2 : p.icon;
+        const { acc, fx } = st.owned ? getPetEquipment(hero, p.id) : { acc: null, fx: null };
+        const auraClass = fx ? ({
+          it_star: 'fx-aura-star',
+          it_heart: 'fx-aura-heart',
+          it_bolt: 'fx-aura-bolt',
+          it_sakura: 'fx-aura-sakura',
+          it_fire: 'fx-aura-fire'
+        }[fx.id] || '') : '';
         const stars = st.stars || 0;
         const starHtml = stars > 0 ? `<div class="text-[11px] text-amber-500 font-black tracking-tighter">${'★'.repeat(stars)}</div>` : '';
         const starRing = stars > 0 ? 'star-glow-ring' : '';
         return `
-          <div class="rounded-2xl border-2 rarity-${p.rarity} p-3 relative ${st.owned ? `shadow-sm ${auraClass} ${starRing}` : 'opacity-70'}">
+          <div data-pet-card="${p.id}" class="rounded-2xl border-2 rarity-${p.rarity} p-3 relative overflow-visible ${st.owned ? `shadow-sm ${auraClass} ${starRing}` : 'opacity-70'}">
             <div class="flex items-center justify-between text-[10px] font-black mb-1">
               <span class="px-1.5 py-0.5 rounded-full bg-white/80 border border-current">${RARITY_META[p.rarity].label}${st.owned ? ` · Lv.${st.level}` : ''}</span>
               ${st.owned && fx ? `<span class="text-xs">${fx.icon}</span>` : ''}
             </div>
-            <div ${st.owned ? `onclick="petInteract(this, true)"` : ''} class="relative text-center py-2 ${st.owned ? 'cursor-pointer' : 'cursor-default'} select-none">
+            <div ${st.owned ? `onclick="petInteract(this, true, '${p.id}')"` : ''} class="relative text-center py-2 ${st.owned ? 'cursor-pointer' : 'cursor-default'} select-none">
               <div class="relative inline-block">
                 ${st.owned && acc ? `<span class="absolute -top-4 left-1/2 -translate-x-1/2 text-2xl drop-shadow pointer-events-none">${acc.icon}</span>` : ''}
                 <div class="pet-main-icon text-4xl inline-block transition-transform ${st.owned ? '' : 'grayscale opacity-60'}">${dispIcon}</div>
@@ -1634,17 +1923,22 @@
           </div>`;
       }).join('');
 
-      document.getElementById('bag-page-label').textContent = `第 ${bagPage} / 2 頁`;
+      document.getElementById('bag-page-label').textContent = `第 ${bagPage} / ${Math.ceil(MAX_BAG_SLOTS / BAG_PAGE_SIZE)} 頁`;
+      const equippedCount = (hero.inventory || []).filter(s => s.equippedPetId).length;
       document.getElementById('bag-equipped-banner').innerHTML =
-        `<span>配件：${acc ? `${acc.icon} ${acc.name}` : '無'}</span>` +
-        `<span>點擊特效：${fx ? `${fx.icon} ${fx.name}` : '預設 💖'}</span>` +
+        `<span>已穿戴道具：<b>${equippedCount}</b> 件</span>` +
         `<span class="text-purple-700">🔮 道具結晶：${hero.itemCrystals || 0} / 10</span>`;
       const start = (bagPage - 1) * BAG_PAGE_SIZE;
       let bagHtml = '';
       for (let i = start; i < start + BAG_PAGE_SIZE; i++) {
-        const id = (hero.inventory || [])[i];
-        const it = id ? ITEM_CATALOG.find(x => x.id === id) : null;
-        bagHtml += `<button onclick="clickBagSlot(${i})" class="aspect-square rounded-xl border-2 border-slate-300 bg-white flex items-center justify-center text-2xl hover:border-purple-500">${it ? it.icon : ''}</button>`;
+        const slot = (hero.inventory || [])[i];
+        const it = slot ? ITEM_CATALOG.find(x => x.id === slot.id) : null;
+        const isEq = slot && slot.equippedPetId;
+        bagHtml += `
+          <button onclick="clickBagSlot(${i})" class="relative aspect-square rounded-xl border-2 ${isEq ? 'border-emerald-500 bg-emerald-50' : 'border-slate-300 bg-white'} flex items-center justify-center text-2xl hover:border-purple-500">
+            ${it ? it.icon : ''}
+            ${isEq ? `<span class="absolute -top-1 -right-1 text-[9px] font-black px-1 rounded-full bg-emerald-600 text-white">E</span>` : ''}
+          </button>`;
       }
       document.getElementById('bag-grid').innerHTML = bagHtml;
 
