@@ -367,9 +367,19 @@
               <span class="px-1.5 py-0.5 rounded bg-indigo-900 text-white">星耀 1%</span>
             </div>
           </div>
-          <div class="flex gap-2">
+          <div class="flex flex-wrap gap-2">
             <button onclick="pullGacha(1)" class="mc-btn bg-purple-600 text-white px-3 py-2 rounded-xl text-xs font-black">一抽（1 碎片）</button>
             <button onclick="pullGacha(10)" class="mc-btn bg-gradient-to-r from-amber-300 to-rose-300 text-slate-900 px-3 py-2 rounded-xl text-xs font-black">十連抽（9 碎片）</button>
+          </div>
+        </div>
+
+        <!-- 指定階級抽卡區 -->
+        <div class="pt-3 border-t-2 border-dashed border-slate-300 flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs font-black text-sky-900">🎯 指定階級抽（池內隨機 1 片）：</div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="pullGachaTier('low')" class="mc-btn bg-emerald-100 text-emerald-900 px-3 py-1.5 rounded-xl text-xs font-black">低階池（普通／稀有／罕見・1 碎片）</button>
+            <button onclick="pullGachaTier('mid')" class="mc-btn bg-amber-100 text-amber-900 px-3 py-1.5 rounded-xl text-xs font-black">中階池（傳奇／以太／秘密・2 碎片）</button>
+            <button onclick="pullGachaTier('high')" class="mc-btn bg-indigo-900 text-white px-3 py-1.5 rounded-xl text-xs font-black">高階池（神話／星耀・3 碎片）</button>
           </div>
         </div>
 
@@ -378,6 +388,7 @@
           <div class="text-xs font-black text-purple-900">🔄 兌換區：</div>
           <div class="flex flex-wrap gap-2">
             <button onclick="exchangeShards('crystal')" class="mc-btn bg-indigo-100 text-indigo-900 px-3 py-1.5 rounded-xl text-xs font-black">🧩 3 碎片 → 🔮 1 道具結晶</button>
+            <button onclick="exchangeShards('crystalToShard')" class="mc-btn bg-sky-100 text-sky-900 px-3 py-1.5 rounded-xl text-xs font-black">🔮 1 道具結晶 → 🧩 3 碎片</button>
             <button onclick="exchangeShards('meat')" class="mc-btn bg-rose-100 text-rose-900 px-3 py-1.5 rounded-xl text-xs font-black">🧩 1 碎片 → 🍖 1 肉肉飼料</button>
             <button onclick="exchangeShards('meatToShard')" class="mc-btn bg-purple-100 text-purple-900 px-3 py-1.5 rounded-xl text-xs font-black">🍖 1 肉肉 → 🧩 1 碎片</button>
           </div>
@@ -672,16 +683,16 @@
     };
 
     const PET_CATALOG = [
-      { id: 'p_charmander', name: '小火龍', evo2: '火恐龍', evo3: '噴火龍', icon: '🦎', icon2: '🦖', icon3: '🐉', rarity: 'common' },
-      { id: 'p_squirtle', name: '傑尼龜', evo2: '卡咪龜', evo3: '水箭龜', icon: '🐢', icon2: '🛡️', icon3: '🌊', rarity: 'common' },
-      { id: 'p_bulbasaur', name: '妙蛙種子', evo2: '妙蛙草', evo3: '妙蛙花', icon: '🌱', icon2: '🌿', icon3: '🌺', rarity: 'common' },
-      { id: 'p_riolu', name: '利歐路', evo2: '路卡利歐', evo3: '超級路卡利歐', icon: '🐺', icon2: '🥋', icon3: '💠', rarity: 'rare' },
-      { id: 'p_froakie', name: '呱呱泡蛙', evo2: '呱頭蛙', evo3: '甲賀忍蛙', icon: '🐸', icon2: '🥷', icon3: '🌊', rarity: 'uncommon' },
-      { id: 'p_dratini', name: '迷你龍', evo2: '哈克龍', evo3: '快龍', icon: '🐍', icon2: '🫧', icon3: '🐉', rarity: 'legend' },
-      { id: 'p_larvitar', name: '幼基拉斯', evo2: '沙基拉斯', evo3: '班基拉斯', icon: '🦖', icon2: '🪨', icon3: '⛰️', rarity: 'rare' },
-      { id: 'p_gible', name: '圓陸鯊', evo2: '尖牙陸鯊', evo3: '烈咬陸鯊', icon: '🦈', icon2: '🦷', icon3: '🌪️', rarity: 'uncommon' },
-      { id: 'p_ralts', name: '拉魯拉絲', evo2: '奇魯莉安', evo3: '沙奈朵', icon: '🧚', icon2: '💃', icon3: '✨', rarity: 'rare' },
-      { id: 'p_eevee', name: '伊布', evo2: '月精靈', evo3: '仙子伊布', icon: '🦊', icon2: '🌙', icon3: '🎀', rarity: 'common' },
+      { id: 'p_charmander', name: '焰尾蜥', evo2: '赤炎龍', evo3: '熾焰龍王', icon: '🦎', icon2: '🦖', icon3: '🐉', rarity: 'common' },
+      { id: 'p_squirtle', name: '泡泡小龜', evo2: '波濤陸龜', evo3: '海潮重裝龜', icon: '🐢', icon2: '🛡️', icon3: '🌊', rarity: 'common' },
+      { id: 'p_bulbasaur', name: '花苞樹蛙', evo2: '荊棘草蛙', evo3: '盛開花冠蛙', icon: '🌱', icon2: '🌿', icon3: '🌺', rarity: 'common' },
+      { id: 'p_riolu', name: '格鬥小狼', evo2: '影武狼人', evo3: '鋼拳狼武聖', icon: '🐺', icon2: '🥋', icon3: '💠', rarity: 'rare' },
+      { id: 'p_froakie', name: '雲沫小蛙', evo2: '霧隱水蛙', evo3: '疾風忍水蛙', icon: '🐸', icon2: '🥷', icon3: '🌊', rarity: 'uncommon' },
+      { id: 'p_dratini', name: '星河幼龍', evo2: '雲海飛龍', evo3: '守護黃金龍', icon: '🐍', icon2: '🫧', icon3: '🐉', rarity: 'legend' },
+      { id: 'p_larvitar', name: '小石獸', evo2: '巨岩蛹', evo3: '破岩巨獸皇', icon: '🦖', icon2: '🪨', icon3: '⛰️', rarity: 'rare' },
+      { id: 'p_gible', name: '地底萌鯊', evo2: '疾走沙鯊', evo3: '裂地暴風鯊', icon: '🦈', icon2: '🦷', icon3: '🌪️', rarity: 'uncommon' },
+      { id: 'p_ralts', name: '晨露精靈', evo2: '芭蕾花仙', evo3: '璀璨星月姬', icon: '🧚', icon2: '💃', icon3: '✨', rarity: 'rare' },
+      { id: 'p_eevee', name: '毛茸蓬蓬狐', evo2: '皎月夜狐', evo3: '緞帶仙靈狐', icon: '🦊', icon2: '🌙', icon3: '🎀', rarity: 'common' },
       { id: 'p_suza', name: '朱雀', evo2: '烈焰朱雀', evo3: '南天炎帝朱雀', icon: '🐥', icon2: '🦅', icon3: '🔥', rarity: 'mythic' },
       { id: 'p_genbu', name: '玄武', evo2: '神甲玄武', evo3: '北溟聖帝玄武', icon: '🐢', icon2: '🛡️', icon3: '⛰️', rarity: 'mythic' },
       { id: 'p_byakko', name: '白虎', evo2: '疾風白虎', evo3: '西極戰神白虎', icon: '🐯', icon2: '🌪️', icon3: '⚔️', rarity: 'mythic' },
@@ -1673,6 +1684,12 @@
         hero.meat = (hero.meat || 0) + 1;
         addLedger(hero, '🔄 兌換區：-1 碎片 → +1 🍖 肉肉飼料');
         showToast('兌換成功！🍖 肉肉飼料 +1', 'bg-rose-200 text-rose-900');
+      } else if (type === 'crystalToShard') {
+        if ((hero.itemCrystals || 0) < 1) { showToast('道具結晶不足！需要 1 顆', 'bg-rose-400 text-white'); return; }
+        hero.itemCrystals -= 1;
+        hero.shards = (hero.shards || 0) + 3;
+        addLedger(hero, '🔄 兌換區：-1 道具結晶 → +3 🧩 寶物碎片');
+        showToast('兌換成功！🧩 寶物碎片 +3', 'bg-sky-200 text-sky-900');
       } else if (type === 'meatToShard') {
         if ((hero.meat || 0) < 1) { showToast('肉肉飼料不足！需要 1 個', 'bg-rose-400 text-white'); return; }
         hero.meat -= 1;
@@ -1682,6 +1699,73 @@
       }
       saveData();
       render();
+    }
+
+    function pullGachaTier(tier) {
+      const tierConfig = {
+        low:  { label: '低階池（普通／稀有／罕見）', cost: 1, rarities: ['common', 'rare', 'uncommon'] },
+        mid:  { label: '中階池（傳奇／以太／秘密）', cost: 2, rarities: ['legend', 'ether', 'secret'] },
+        high: { label: '高階池（神話／星耀）', cost: 3, rarities: ['mythic', 'nightmare'] }
+      };
+      const cfg = tierConfig[tier];
+      if (!cfg) return;
+      const hero = getHero();
+      if ((hero.shards || 0) < cfg.cost) {
+        showToast(`寶物碎片不足！${cfg.label}需要 ${cfg.cost} 個`, 'bg-rose-400 text-white');
+        return;
+      }
+      const pool = PET_CATALOG.filter(p => cfg.rarities.includes(p.rarity));
+      if (!pool.length) return;
+      hero.shards -= cfg.cost;
+      hero.pets = hero.pets || {};
+      hero.stats = hero.stats || { gachaCount: 0, feedCount: 0 };
+      hero.stats.gachaCount = (hero.stats.gachaCount || 0) + 1;
+
+      const p = pool[Math.floor(Math.random() * pool.length)];
+      if (!hero.pets[p.id]) hero.pets[p.id] = { shards: 0, owned: false, level: 1, xp: 0, stars: 0 };
+      const st = hero.pets[p.id];
+      st.shards = (st.shards || 0) + 1;
+      if (!st.owned && st.shards >= 10) {
+        st.owned = true;
+        st.shards = 0;
+        addLedger(hero, `🎉 集滿 10 碎片成功召喚「${p.icon} ${p.name}」！`);
+      } else if (st.owned && (st.stars || 0) < 5 && st.shards >= 10) {
+        st.stars = (st.stars || 0) + 1;
+        st.shards = 0;
+        addLedger(hero, `🌟 「${p.name}」突破升星至 ${'★'.repeat(st.stars)}！`);
+      }
+      addLedger(hero, `🎯 ${cfg.label}（消耗 ${cfg.cost} 碎片）→ 獲得「${p.name}」碎片 +1`);
+      saveData();
+      render();
+
+      const modal = document.getElementById('gacha-modal');
+      const title = document.getElementById('gacha-stage-title');
+      const emoji = document.getElementById('gacha-emoji');
+      const resBox = document.getElementById('gacha-results');
+      const closeBtn = document.getElementById('gacha-close-btn');
+
+      modal.classList.remove('hidden');
+      title.textContent = `🎯 ${cfg.label} 轉動中...`;
+      emoji.textContent = '🔮';
+      emoji.className = 'text-7xl inline-block animate-gacha-shake';
+      resBox.classList.add('hidden');
+      closeBtn.classList.add('hidden');
+
+      setTimeout(() => {
+        title.textContent = `💥 抽中啦！獲得 1 個碎片`;
+        emoji.textContent = '✨';
+        emoji.className = 'text-6xl inline-block animate-burst';
+        resBox.innerHTML = `
+          <div class="p-2 rounded-xl border-2 rarity-${p.rarity} flex items-center gap-2 col-span-2">
+            <span class="text-2xl">${p.icon}</span>
+            <div class="min-w-0">
+              <div class="text-xs font-black truncate">${p.name}</div>
+              <div class="text-[10px] font-bold opacity-80">${RARITY_META[p.rarity].label} • 碎片 +1</div>
+            </div>
+          </div>`;
+        resBox.classList.remove('hidden');
+        closeBtn.classList.remove('hidden');
+      }, 900);
     }
 
     function pickRandomPetByRarity() {
