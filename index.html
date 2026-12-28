@@ -459,6 +459,7 @@
             <button onclick="parentGrantCustom('shards', '寶物碎片', '🧩')" class="mc-btn bg-purple-200 px-3 py-1.5 rounded-xl text-xs font-black">自訂碎片</button>
             <button onclick="parentGrantCustom('meat', '肉肉飼料', '🍖')" class="mc-btn bg-rose-200 px-3 py-1.5 rounded-xl text-xs font-black">自訂肉肉</button>
             <button onclick="parentGrantCustomCrystals()" class="mc-btn bg-indigo-200 px-3 py-1.5 rounded-xl text-xs font-black">自訂道具結晶</button>
+            <button onclick="parentGrantPetShards()" class="mc-btn bg-violet-200 px-3 py-1.5 rounded-xl text-xs font-black">補發寵物碎片</button>
           </div>
         </div>
       </div>
@@ -2222,6 +2223,38 @@
       render();
     }
 
+    function parentGrantPetShards() {
+      if (!isParentMode) { showToast('請先解鎖家長模式', 'bg-rose-500 text-white'); return; }
+      resetAutoLockTimer();
+      const keyword = window.prompt('請輸入要補發碎片的寵物名稱或 ID（例如：星耀霜狼 或 p_fenrir）：');
+      if (!keyword) return;
+      const clean = keyword.trim();
+      const p = PET_CATALOG.find(x => x.id === clean || x.name === clean || x.evo2 === clean || x.evo3 === clean);
+      if (!p) { showToast('找不到這隻寵物，請確認名稱或 ID', 'bg-rose-400 text-white'); return; }
+      const n = parseInt(window.prompt(`要幫「${p.name}」補發幾個碎片？`, '1'), 10);
+      if (!n || n <= 0) return;
+      const hero = getHero();
+      hero.pets = hero.pets || {};
+      if (!hero.pets[p.id]) hero.pets[p.id] = { shards: 0, owned: false, level: 1, xp: 0, stars: 0 };
+      const st = hero.pets[p.id];
+      for (let i = 0; i < n; i++) {
+        st.shards = (st.shards || 0) + 1;
+        if (!st.owned && st.shards >= 10) {
+          st.owned = true;
+          st.shards = 0;
+          addLedger(hero, `🎉 補發集滿 10 碎片成功召喚「${p.icon} ${p.name}」！`);
+        } else if (st.owned && (st.stars || 0) < 5 && st.shards >= 10) {
+          st.stars = (st.stars || 0) + 1;
+          st.shards = 0;
+          addLedger(hero, `🌟 補發「${p.name}」突破升星至 ${'★'.repeat(st.stars)}！`);
+        }
+      }
+      addLedger(hero, `🛠️ 家長補發「${p.name}」碎片 +${n}`);
+      saveData();
+      render();
+      showToast(`已補發「${p.name}」碎片 +${n}！`, 'bg-emerald-300 text-slate-900');
+    }
+
     function openTransferModal() {
       const h = getHero();
       const petOwnedList = [];
@@ -2572,6 +2605,7 @@
 
     const statusEl = document.getElementById('cloud-status');
     let isApplyingRemote = false;
+    let lastLocalPushAt = 0;
 
     try {
       const app = initializeApp(firebaseConfig);
@@ -2580,6 +2614,7 @@
 
       window.__cloudPushState = async (data) => {
         if (isApplyingRemote) return;
+        lastLocalPushAt = Date.now();
         try {
           await setDoc(stateRef, { payload: JSON.stringify(data), updatedAt: data.updatedAt || Date.now() }, { merge: true });
           statusEl.textContent = "☁️ 已同步";
@@ -2599,7 +2634,8 @@
           if (remoteData && remoteData.heroes && remoteData.heroes.brother && remoteData.heroes.sister) {
             const remoteTs = Number(remoteData.updatedAt ?? docData.updatedAt ?? 0);
             const localTs = Number(appData.updatedAt || 0);
-            if (localTs > 0 && remoteTs <= localTs) {
+            const justPushed = (Date.now() - lastLocalPushAt) < 2500;
+            if ((localTs > 0 && remoteTs <= localTs) || (justPushed && remoteTs < localTs)) {
               statusEl.textContent = "☁️ 已同步";
               statusEl.className = "px-2.5 py-1 rounded-full text-[11px] font-black border-2 border-emerald-700 bg-emerald-100 text-emerald-900";
               return;
@@ -2609,6 +2645,17 @@
             if (!remoteData.appTitle) remoteData.appTitle = '每日任務表';
             remoteData.heroes.brother = migrateLegacyHero(remoteData.heroes.brother, true);
             remoteData.heroes.sister = migrateLegacyHero(remoteData.heroes.sister, false);
+            ['brother', 'sister'].forEach(hk => {
+              const localH = appData.heroes && appData.heroes[hk];
+              const remoteH = remoteData.heroes && remoteData.heroes[hk];
+              if (!localH || !remoteH) return;
+              const localGacha = Number((localH.stats && localH.stats.gachaCount) || 0);
+              const remoteGacha = Number((remoteH.stats && remoteH.stats.gachaCount) || 0);
+              if (localGacha > remoteGacha) {
+                remoteH.pets = JSON.parse(JSON.stringify(localH.pets || {}));
+                remoteH.stats = { ...(remoteH.stats || {}), gachaCount: localGacha };
+              }
+            });
             appData = { ...remoteData, updatedAt: remoteTs || Date.now(), currentHero: localHero };
             localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
             render();
