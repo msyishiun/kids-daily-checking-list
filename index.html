@@ -1209,14 +1209,14 @@
       return null;
     }
 
-    function renderPetVisual(pet, st, sizeClass = 'text-4xl', imgSizeClass = 'w-16 h-16 sm:w-20 sm:h-20') {
+    function renderPetVisual(pet, st, sizeClass = 'text-6xl sm:text-7xl', imgSizeClass = 'w-28 h-28 sm:w-32 sm:h-32') {
       const stage = getPetStage(st ? st.level : 1);
       const dispIcon = stage === 3 ? pet.icon3 : stage === 2 ? pet.icon2 : pet.icon;
       const owned = Boolean(st && st.owned);
       const imgPath = getPetImagePath(pet.id, st ? st.level : 1);
       const stateClass = owned ? '' : 'grayscale opacity-60';
       if (!imgPath) {
-        return `<div class="pet-main-icon ${sizeClass} inline-block transition-transform ${stateClass}">${dispIcon}</div>`;
+        return `<div class="pet-main-icon ${sizeClass} leading-none inline-block transition-transform ${stateClass}">${dispIcon}</div>`;
       }
       return `
         <img
@@ -1224,7 +1224,7 @@
           alt="${pet.name}"
           loading="lazy"
           class="pet-main-icon ${imgSizeClass} object-contain inline-block transition-transform select-none ${stateClass}"
-          onerror="this.outerHTML='<div class=\'pet-main-icon ${sizeClass} inline-block transition-transform ${stateClass}\'>${dispIcon}</div>'"
+          onerror="this.outerHTML='<div class=\'pet-main-icon ${sizeClass} leading-none inline-block transition-transform ${stateClass}\'>${dispIcon}</div>'"
         />`;
     }
 
@@ -2479,12 +2479,12 @@
               <span class="px-1.5 py-0.5 rounded-full bg-white/80 border border-current">${RARITY_META[p.rarity].label}${st.owned ? ` · Lv.${st.level}` : ''}</span>
               ${st.owned && fx ? `<span class="text-xs">${fx.icon}</span>` : ''}
             </div>
-            <div ${st.owned ? `onclick="petInteract(this, true, '${p.id}')"` : ''} class="relative text-center py-2 ${st.owned ? 'cursor-pointer' : 'cursor-default'} select-none">
-              <div class="relative inline-block px-5 py-2">
-                ${st.owned && accBySlot.head ? `<span class="absolute -top-3 left-1/2 -translate-x-1/2 text-xl drop-shadow pointer-events-none z-10">${accBySlot.head.icon}</span>` : ''}
-                ${st.owned && accBySlot.side ? `<span class="absolute top-1/2 -right-3 -translate-y-1/2 text-lg drop-shadow pointer-events-none z-10">${accBySlot.side.icon}</span>` : ''}
-                ${renderPetVisual(p, st, 'text-4xl', 'w-16 h-16 sm:w-20 sm:h-20')}
-                ${st.owned && accBySlot.chest ? `<span class="absolute -bottom-2 left-1/2 -translate-x-1/2 text-base drop-shadow pointer-events-none z-10">${accBySlot.chest.icon}</span>` : ''}
+            <div ${st.owned ? `onclick="petInteract(this, true, '${p.id}')"` : ''} class="relative text-center py-1 ${st.owned ? 'cursor-pointer' : 'cursor-default'} select-none">
+              <div class="relative inline-flex items-center justify-center w-28 h-28 sm:w-32 sm:h-32 mx-auto">
+                ${st.owned && accBySlot.head ? `<span class="absolute -top-2 left-1/2 -translate-x-1/2 text-2xl sm:text-3xl drop-shadow pointer-events-none z-10">${accBySlot.head.icon}</span>` : ''}
+                ${st.owned && accBySlot.side ? `<span class="absolute top-1/2 -right-2 -translate-y-1/2 text-xl sm:text-2xl drop-shadow pointer-events-none z-10">${accBySlot.side.icon}</span>` : ''}
+                ${renderPetVisual(p, st, 'text-6xl sm:text-7xl', 'w-full h-full')}
+                ${st.owned && accBySlot.chest ? `<span class="absolute -bottom-1 left-1/2 -translate-x-1/2 text-lg sm:text-xl drop-shadow pointer-events-none z-10">${accBySlot.chest.icon}</span>` : ''}
               </div>
               <div class="font-black text-xs sm:text-sm mt-1 truncate">${dispName}</div>
               ${starHtml}
