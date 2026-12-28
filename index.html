@@ -719,27 +719,27 @@
 
     // 共 40 種道具（原本 12 種 + 新增 28 種）
     const ITEM_CATALOG = [
-      // 配件 (acc) - 20 種
-      { id: 'it_crown', name: '皇家金冠', icon: '👑', type: 'acc' },
-      { id: 'it_glasses', name: '太陽墨鏡', icon: '🕶️', type: 'acc' },
-      { id: 'it_bow', name: '彩虹蝶結', icon: '🎀', type: 'acc' },
-      { id: 'it_scarf', name: '勇者披風', icon: '🧣', type: 'acc' },
-      { id: 'it_hat', name: '魔法高帽', icon: '🎩', type: 'acc' },
-      { id: 'it_flower', name: '櫻花髮夾', icon: '🌸', type: 'acc' },
-      { id: 'it_gradcap', name: '博士學士帽', icon: '🎓', type: 'acc' },
-      { id: 'it_cap', name: '棒球帥帽', icon: '🧢', type: 'acc' },
-      { id: 'it_partyhat', name: '派對尖帽', icon: '🎉', type: 'acc' },
-      { id: 'it_headphones', name: '音樂耳機', icon: '🎧', type: 'acc' },
-      { id: 'it_halo', name: '天使光環', icon: '😇', type: 'acc' },
-      { id: 'it_clover', name: '幸運四葉草', icon: '🍀', type: 'acc' },
-      { id: 'it_hibiscus', name: '扶桑花圈', icon: '🌺', type: 'acc' },
-      { id: 'it_sunflower', name: '向日葵冠', icon: '🌻', type: 'acc' },
-      { id: 'it_shield', name: '迷你護盾', icon: '🛡️', type: 'acc' },
-      { id: 'it_medal', name: '榮譽獎牌', icon: '🏅', type: 'acc' },
-      { id: 'it_bell', name: '小金鈴鐺', icon: '🔔', type: 'acc' },
-      { id: 'it_starclip', name: '星星髮夾', icon: '⭐', type: 'acc' },
-      { id: 'it_gem', name: '藍寶石飾', icon: '💎', type: 'acc' },
-      { id: 'it_feather', name: '疾風羽毛', icon: '🪶', type: 'acc' },
+      // 配件 (acc) - 20 種（含穿戴掛點 slot: head / chest / side）
+      { id: 'it_crown', name: '皇家金冠', icon: '👑', type: 'acc', slot: 'head' },
+      { id: 'it_wand', name: '魔法星杖', icon: '🪄', type: 'acc', slot: 'side' },
+      { id: 'it_bow', name: '彩虹蝶結', icon: '🎀', type: 'acc', slot: 'chest' },
+      { id: 'it_sword', name: '騎士寶劍', icon: '⚔️', type: 'acc', slot: 'side' },
+      { id: 'it_hat', name: '魔法高帽', icon: '🎩', type: 'acc', slot: 'head' },
+      { id: 'it_flower', name: '櫻花髮夾', icon: '🌸', type: 'acc', slot: 'head' },
+      { id: 'it_gradcap', name: '博士學士帽', icon: '🎓', type: 'acc', slot: 'head' },
+      { id: 'it_cap', name: '棒球帥帽', icon: '🧢', type: 'acc', slot: 'head' },
+      { id: 'it_partyhat', name: '派對尖帽', icon: '🎉', type: 'acc', slot: 'head' },
+      { id: 'it_pendant', name: '愛心吊墜', icon: '💝', type: 'acc', slot: 'chest' },
+      { id: 'it_halo', name: '天使光環', icon: '😇', type: 'acc', slot: 'head' },
+      { id: 'it_clover', name: '幸運四葉草', icon: '🍀', type: 'acc', slot: 'side' },
+      { id: 'it_hibiscus', name: '扶桑花圈', icon: '🌺', type: 'acc', slot: 'head' },
+      { id: 'it_sunflower', name: '向日葵冠', icon: '🌻', type: 'acc', slot: 'head' },
+      { id: 'it_shield', name: '迷你護盾', icon: '🛡️', type: 'acc', slot: 'side' },
+      { id: 'it_medal', name: '榮譽獎牌', icon: '🏅', type: 'acc', slot: 'chest' },
+      { id: 'it_bell', name: '小金鈴鐺', icon: '🔔', type: 'acc', slot: 'chest' },
+      { id: 'it_starclip', name: '星星髮夾', icon: '⭐', type: 'acc', slot: 'head' },
+      { id: 'it_gem', name: '藍寶石飾', icon: '💎', type: 'acc', slot: 'chest' },
+      { id: 'it_feather', name: '疾風羽毛', icon: '🪶', type: 'acc', slot: 'side' },
       // 特效與光環 (fx) - 16 種
       { id: 'it_star', name: '星光閃閃', icon: '✨', type: 'fx' },
       { id: 'it_heart', name: '愛心風暴', icon: '💖', type: 'fx' },
@@ -1167,16 +1167,20 @@
     }
 
     function getPetEquipment(hero, petId) {
-      let acc = null;
+      const accBySlot = { head: null, chest: null, side: null };
       let fx = null;
       (hero.inventory || []).forEach(slot => {
         if (slot.equippedPetId !== petId) return;
         const meta = ITEM_CATALOG.find(i => i.id === slot.id);
         if (!meta) return;
-        if (meta.type === 'acc') acc = meta;
+        if (meta.type === 'acc') {
+          const s = meta.slot || 'head';
+          accBySlot[s] = meta;
+        }
         if (meta.type === 'fx') fx = meta;
       });
-      return { acc, fx };
+      const acc = accBySlot.head || accBySlot.chest || accBySlot.side || null;
+      return { acc, accBySlot, fx };
     }
 
     function getPetDisplayName(hero, petId) {
@@ -2004,7 +2008,12 @@
       (hero.inventory || []).forEach((s, idx) => {
         if (idx === index || s.equippedPetId !== petId) return;
         const m = ITEM_CATALOG.find(i => i.id === s.id);
-        if (m && m.type === item.type) s.equippedPetId = null;
+        if (!m || m.type !== item.type) return;
+        if (item.type === 'acc') {
+          if ((m.slot || 'head') === (item.slot || 'head')) s.equippedPetId = null;
+        } else {
+          s.equippedPetId = null;
+        }
       });
       slot.equippedPetId = petId;
       saveData();
@@ -2099,7 +2108,7 @@
 
         bodyEl.innerHTML = `
           ${equippedStatus}
-          <div class="text-slate-700">選擇要穿戴這件${item.type === 'acc' ? '配件' : '特效'}的寵物：</div>
+          <div class="text-slate-700">選擇要穿戴這件${item.type === 'acc' ? `配件（${item.slot === 'chest' ? '胸前' : item.slot === 'side' ? '身旁' : '頭頂'}）` : '特效'}的寵物：</div>
           <div class="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto">${petBtns}</div>
           <div class="flex gap-2 pt-2 border-t border-slate-200">
             ${slot.equippedPetId ? `<button onclick="unequipSlot(${index})" class="mc-btn flex-1 bg-amber-200 py-1.5 rounded-xl font-black">卸下</button>` : ''}
@@ -2166,8 +2175,9 @@
         if (!st) return;
         const dispName = st.level >= 10 ? p.evo3 : st.level >= 5 ? p.evo2 : p.name;
         const starStr = st.stars > 0 ? ` ${'★'.repeat(st.stars)}` : '';
-        const { acc, fx } = getPetEquipment(h, p.id);
-        const eqStr = (acc || fx) ? `[${[acc ? acc.icon : '', fx ? fx.icon : ''].filter(Boolean).join('')}]` : '';
+        const { accBySlot, fx } = getPetEquipment(h, p.id);
+        const eqIcons = [accBySlot.head?.icon, accBySlot.chest?.icon, accBySlot.side?.icon, fx?.icon].filter(Boolean);
+        const eqStr = eqIcons.length ? `[${eqIcons.join('')}]` : '';
         if (st.owned) {
           petOwnedList.push(`${dispName} Lv.${st.level || 1}${starStr}${eqStr}`);
         } else if ((st.shards || 0) > 0) {
@@ -2401,7 +2411,7 @@
         const st = (hero.pets || {})[p.id] || { shards: 0, owned: false, level: 1, xp: 0, stars: 0 };
         const dispName = st.level >= 10 ? p.evo3 : st.level >= 5 ? p.evo2 : p.name;
         const dispIcon = st.level >= 10 ? p.icon3 : st.level >= 5 ? p.icon2 : p.icon;
-        const { acc, fx } = st.owned ? getPetEquipment(hero, p.id) : { acc: null, fx: null };
+        const { accBySlot, fx } = st.owned ? getPetEquipment(hero, p.id) : { accBySlot: { head: null, chest: null, side: null }, fx: null };
         const auraClass = fx ? ({
           it_star: 'fx-aura-star',
           it_heart: 'fx-aura-heart',
@@ -2419,9 +2429,11 @@
               ${st.owned && fx ? `<span class="text-xs">${fx.icon}</span>` : ''}
             </div>
             <div ${st.owned ? `onclick="petInteract(this, true, '${p.id}')"` : ''} class="relative text-center py-2 ${st.owned ? 'cursor-pointer' : 'cursor-default'} select-none">
-              <div class="relative inline-block">
-                ${st.owned && acc ? `<span class="absolute -top-4 left-1/2 -translate-x-1/2 text-2xl drop-shadow pointer-events-none">${acc.icon}</span>` : ''}
+              <div class="relative inline-block px-5 py-2">
+                ${st.owned && accBySlot.head ? `<span class="absolute -top-3 left-1/2 -translate-x-1/2 text-xl drop-shadow pointer-events-none z-10">${accBySlot.head.icon}</span>` : ''}
+                ${st.owned && accBySlot.side ? `<span class="absolute top-1/2 -right-3 -translate-y-1/2 text-lg drop-shadow pointer-events-none z-10">${accBySlot.side.icon}</span>` : ''}
                 <div class="pet-main-icon text-4xl inline-block transition-transform ${st.owned ? '' : 'grayscale opacity-60'}">${dispIcon}</div>
+                ${st.owned && accBySlot.chest ? `<span class="absolute -bottom-2 left-1/2 -translate-x-1/2 text-base drop-shadow pointer-events-none z-10">${accBySlot.chest.icon}</span>` : ''}
               </div>
               <div class="font-black text-xs sm:text-sm mt-1 truncate">${dispName}</div>
               ${starHtml}
