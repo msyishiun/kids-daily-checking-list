@@ -379,7 +379,7 @@
           <div class="flex flex-wrap gap-2">
             <button onclick="pullGachaTier('low')" class="mc-btn bg-emerald-100 text-emerald-900 px-3 py-1.5 rounded-xl text-xs font-black">低階池（普通／稀有／罕見・1 碎片）</button>
             <button onclick="pullGachaTier('mid')" class="mc-btn bg-amber-100 text-amber-900 px-3 py-1.5 rounded-xl text-xs font-black">中階池（傳奇／以太／秘密・2 碎片）</button>
-            <button onclick="pullGachaTier('high')" class="mc-btn bg-indigo-900 text-white px-3 py-1.5 rounded-xl text-xs font-black">高階池（神話／星耀・3 碎片）</button>
+            <button onclick="pullGachaTier('high')" class="mc-btn bg-indigo-900 text-white px-3 py-1.5 rounded-xl text-xs font-black">高階池（神話／星耀・4 碎片）</button>
           </div>
         </div>
 
@@ -1209,7 +1209,7 @@
       return null;
     }
 
-    function renderPetVisual(pet, st, sizeClass = 'text-6xl sm:text-7xl', imgSizeClass = 'w-28 h-28 sm:w-32 sm:h-32') {
+    function renderPetVisual(pet, st, sizeClass = 'text-6xl sm:text-7xl', imgSizeClass = 'w-32 h-32 sm:w-36 sm:h-36') {
       const stage = getPetStage(st ? st.level : 1);
       const dispIcon = stage === 3 ? pet.icon3 : stage === 2 ? pet.icon2 : pet.icon;
       const owned = Boolean(st && st.owned);
@@ -1754,7 +1754,7 @@
       const tierConfig = {
         low:  { label: '低階池（普通／稀有／罕見）', cost: 1, rarities: ['common', 'rare', 'uncommon'] },
         mid:  { label: '中階池（傳奇／以太／秘密）', cost: 2, rarities: ['legend', 'ether', 'secret'] },
-        high: { label: '高階池（神話／星耀）', cost: 3, rarities: ['mythic', 'nightmare'] }
+        high: { label: '高階池（神話／星耀）', cost: 4, rarities: ['mythic', 'nightmare'] }
       };
       const cfg = tierConfig[tier];
       if (!cfg) return;
@@ -2480,11 +2480,11 @@
               ${st.owned && fx ? `<span class="text-xs">${fx.icon}</span>` : ''}
             </div>
             <div ${st.owned ? `onclick="petInteract(this, true, '${p.id}')"` : ''} class="relative text-center py-1 ${st.owned ? 'cursor-pointer' : 'cursor-default'} select-none">
-              <div class="relative inline-flex items-center justify-center w-28 h-28 sm:w-32 sm:h-32 mx-auto">
-                ${st.owned && accBySlot.head ? `<span class="absolute -top-2 left-1/2 -translate-x-1/2 text-2xl sm:text-3xl drop-shadow pointer-events-none z-10">${accBySlot.head.icon}</span>` : ''}
-                ${st.owned && accBySlot.side ? `<span class="absolute top-1/2 -right-2 -translate-y-1/2 text-xl sm:text-2xl drop-shadow pointer-events-none z-10">${accBySlot.side.icon}</span>` : ''}
+              <div class="relative inline-flex items-center justify-center w-32 h-32 sm:w-36 sm:h-36 mx-auto">
+                ${st.owned && accBySlot.head ? `<span class="absolute -top-2.5 left-1/2 -translate-x-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/95 border-2 border-slate-800 shadow-[0_2px_0_rgba(30,41,59,0.75)] flex items-center justify-center text-xl sm:text-2xl drop-shadow-[0_2px_3px_rgba(0,0,0,0.25)] pointer-events-none z-10">${accBySlot.head.icon}</span>` : ''}
+                ${st.owned && accBySlot.side ? `<span class="absolute top-1/2 -right-2.5 -translate-y-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/95 border-2 border-slate-800 shadow-[0_2px_0_rgba(30,41,59,0.75)] flex items-center justify-center text-lg sm:text-xl drop-shadow-[0_2px_3px_rgba(0,0,0,0.25)] pointer-events-none z-10">${accBySlot.side.icon}</span>` : ''}
                 ${renderPetVisual(p, st, 'text-6xl sm:text-7xl', 'w-full h-full')}
-                ${st.owned && accBySlot.chest ? `<span class="absolute -bottom-1 left-1/2 -translate-x-1/2 text-lg sm:text-xl drop-shadow pointer-events-none z-10">${accBySlot.chest.icon}</span>` : ''}
+                ${st.owned && accBySlot.chest ? `<span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/95 border-2 border-slate-800 shadow-[0_2px_0_rgba(30,41,59,0.75)] flex items-center justify-center text-base sm:text-lg drop-shadow-[0_2px_3px_rgba(0,0,0,0.25)] pointer-events-none z-10">${accBySlot.chest.icon}</span>` : ''}
               </div>
               <div class="font-black text-xs sm:text-sm mt-1 truncate">${dispName}</div>
               ${starHtml}
