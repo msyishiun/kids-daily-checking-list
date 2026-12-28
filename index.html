@@ -1183,6 +1183,46 @@
       return { acc, accBySlot, fx };
     }
 
+    const PET_IMAGE_ASSETS = {
+      p_taotie: {
+        1: 'assets/pets/p_taotie_1.png',
+        2: 'assets/pets/p_taotie_2.png',
+        3: 'assets/pets/p_taotie_3.png'
+      }
+    };
+
+    function getPetStage(level) {
+      if ((level || 1) >= 10) return 3;
+      if ((level || 1) >= 5) return 2;
+      return 1;
+    }
+
+    function getPetImagePath(petId, level) {
+      const stage = getPetStage(level);
+      const custom = PET_IMAGE_ASSETS[petId];
+      if (custom && custom[stage]) return custom[stage];
+      return null;
+    }
+
+    function renderPetVisual(pet, st, sizeClass = 'text-4xl', imgSizeClass = 'w-16 h-16 sm:w-20 sm:h-20') {
+      const stage = getPetStage(st ? st.level : 1);
+      const dispIcon = stage === 3 ? pet.icon3 : stage === 2 ? pet.icon2 : pet.icon;
+      const owned = Boolean(st && st.owned);
+      const imgPath = getPetImagePath(pet.id, st ? st.level : 1);
+      const stateClass = owned ? '' : 'grayscale opacity-60';
+      if (!imgPath) {
+        return `<div class="pet-main-icon ${sizeClass} inline-block transition-transform ${stateClass}">${dispIcon}</div>`;
+      }
+      return `
+        <img
+          src="${imgPath}"
+          alt="${pet.name}"
+          loading="lazy"
+          class="pet-main-icon ${imgSizeClass} object-contain inline-block transition-transform select-none ${stateClass}"
+          onerror="this.outerHTML='<div class=\'pet-main-icon ${sizeClass} inline-block transition-transform ${stateClass}\'>${dispIcon}</div>'"
+        />`;
+    }
+
     function getPetDisplayName(hero, petId) {
       const p = PET_CATALOG.find(x => x.id === petId);
       if (!p) return petId;
@@ -1761,7 +1801,9 @@
         emoji.className = 'text-6xl inline-block animate-burst';
         resBox.innerHTML = `
           <div class="p-2 rounded-xl border-2 rarity-${p.rarity} flex items-center gap-2 col-span-2">
-            <span class="text-2xl">${p.icon}</span>
+            ${getPetImagePath(p.id, 1)
+              ? `<img src="${getPetImagePath(p.id, 1)}" alt="${p.name}" class="w-10 h-10 object-contain shrink-0" onerror="this.outerHTML='<span class=\'text-2xl\'>${p.icon}</span>'" />`
+              : `<span class="text-2xl">${p.icon}</span>`}
             <div class="min-w-0">
               <div class="text-xs font-black truncate">${p.name}</div>
               <div class="text-[10px] font-bold opacity-80">${RARITY_META[p.rarity].label} • 碎片 +1</div>
@@ -1835,7 +1877,9 @@
         emoji.className = 'text-6xl inline-block animate-burst';
         resBox.innerHTML = pulled.map(p => `
           <div class="p-2 rounded-xl border-2 rarity-${p.rarity} flex items-center gap-2">
-            <span class="text-2xl">${p.icon}</span>
+            ${getPetImagePath(p.id, 1)
+              ? `<img src="${getPetImagePath(p.id, 1)}" alt="${p.name}" class="w-10 h-10 object-contain shrink-0" onerror="this.outerHTML='<span class=\'text-2xl\'>${p.icon}</span>'" />`
+              : `<span class="text-2xl">${p.icon}</span>`}
             <div class="min-w-0">
               <div class="text-xs font-black truncate">${p.name}</div>
               <div class="text-[10px] font-bold opacity-80">${RARITY_META[p.rarity].label} • 碎片 +1</div>
@@ -2102,7 +2146,9 @@
           ? ownedPets.map(p => {
               const disp = getPetDisplayName(hero, p.id);
               const isHere = slot.equippedPetId === p.id;
-              return `<button onclick="equipSlotToPet(${index},'${p.id}')" class="mc-btn px-2.5 py-1.5 rounded-xl text-[11px] font-black ${isHere ? 'bg-emerald-300' : 'bg-white'}">${p.icon} ${disp}${isHere ? ' ✓' : ''}</button>`;
+              return `<button onclick="equipSlotToPet(${index},'${p.id}')" class="mc-btn px-2.5 py-1.5 rounded-xl text-[11px] font-black ${isHere ? 'bg-emerald-300' : 'bg-white'}">${getPetImagePath(p.id, (hero.pets || {})[p.id]?.level || 1)
+                ? `<img src="${getPetImagePath(p.id, (hero.pets || {})[p.id]?.level || 1)}" alt="${disp}" class="w-4 h-4 object-contain inline-block mr-0.5" onerror="this.outerHTML='${p.icon}'" />`
+                : p.icon} ${disp}${isHere ? ' ✓' : ''}</button>`;
             }).join('')
           : `<div class="text-slate-400">尚未召喚任何寵物</div>`;
 
@@ -2432,7 +2478,7 @@
               <div class="relative inline-block px-5 py-2">
                 ${st.owned && accBySlot.head ? `<span class="absolute -top-3 left-1/2 -translate-x-1/2 text-xl drop-shadow pointer-events-none z-10">${accBySlot.head.icon}</span>` : ''}
                 ${st.owned && accBySlot.side ? `<span class="absolute top-1/2 -right-3 -translate-y-1/2 text-lg drop-shadow pointer-events-none z-10">${accBySlot.side.icon}</span>` : ''}
-                <div class="pet-main-icon text-4xl inline-block transition-transform ${st.owned ? '' : 'grayscale opacity-60'}">${dispIcon}</div>
+                ${renderPetVisual(p, st, 'text-4xl', 'w-16 h-16 sm:w-20 sm:h-20')}
                 ${st.owned && accBySlot.chest ? `<span class="absolute -bottom-2 left-1/2 -translate-x-1/2 text-base drop-shadow pointer-events-none z-10">${accBySlot.chest.icon}</span>` : ''}
               </div>
               <div class="font-black text-xs sm:text-sm mt-1 truncate">${dispName}</div>
