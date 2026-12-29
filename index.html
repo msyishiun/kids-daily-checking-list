@@ -684,39 +684,74 @@
     };
 
     const PET_CATALOG = [
-      { id: 'p_charmander', name: '焰尾蜥', evo2: '赤炎龍', evo3: '熾焰龍王', icon: '🦎', icon2: '🦖', icon3: '🐉', rarity: 'common' },
-      { id: 'p_squirtle', name: '泡泡小龜', evo2: '波濤陸龜', evo3: '海潮重裝龜', icon: '🐢', icon2: '🛡️', icon3: '🌊', rarity: 'common' },
-      { id: 'p_bulbasaur', name: '花苞樹蛙', evo2: '荊棘草蛙', evo3: '盛開花冠蛙', icon: '🌱', icon2: '🌿', icon3: '🌺', rarity: 'common' },
-      { id: 'p_riolu', name: '格鬥小狼', evo2: '影武狼人', evo3: '鋼拳狼武聖', icon: '🐺', icon2: '🥋', icon3: '💠', rarity: 'rare' },
-      { id: 'p_froakie', name: '雲沫小蛙', evo2: '霧隱水蛙', evo3: '疾風忍水蛙', icon: '🐸', icon2: '🥷', icon3: '🌊', rarity: 'uncommon' },
-      { id: 'p_dratini', name: '星河幼龍', evo2: '雲海飛龍', evo3: '守護黃金龍', icon: '🐍', icon2: '🫧', icon3: '🐉', rarity: 'legend' },
-      { id: 'p_larvitar', name: '小石獸', evo2: '巨岩蛹', evo3: '破岩巨獸皇', icon: '🦖', icon2: '🪨', icon3: '⛰️', rarity: 'rare' },
-      { id: 'p_gible', name: '地底萌鯊', evo2: '疾走沙鯊', evo3: '裂地暴風鯊', icon: '🦈', icon2: '🦷', icon3: '🌪️', rarity: 'uncommon' },
-      { id: 'p_ralts', name: '晨露精靈', evo2: '芭蕾花仙', evo3: '璀璨星月姬', icon: '🧚', icon2: '💃', icon3: '✨', rarity: 'rare' },
-      { id: 'p_eevee', name: '毛茸蓬蓬狐', evo2: '皎月夜狐', evo3: '緞帶仙靈狐', icon: '🦊', icon2: '🌙', icon3: '🎀', rarity: 'common' },
-      { id: 'p_suza', name: '朱雀', evo2: '烈焰朱雀', evo3: '南天炎帝朱雀', icon: '🐥', icon2: '🦅', icon3: '🔥', rarity: 'mythic' },
-      { id: 'p_genbu', name: '玄武', evo2: '神甲玄武', evo3: '北溟聖帝玄武', icon: '🐢', icon2: '🛡️', icon3: '⛰️', rarity: 'mythic' },
-      { id: 'p_byakko', name: '白虎', evo2: '疾風白虎', evo3: '西極戰神白虎', icon: '🐯', icon2: '🌪️', icon3: '⚔️', rarity: 'mythic' },
-      { id: 'p_seiryu', name: '青龍', evo2: '雷雲青龍', evo3: '東蒼天帝青龍', icon: '🐉', icon2: '🌩️', icon3: '👑', rarity: 'mythic' },
-      { id: 'p_kirin', name: '麒麟', evo2: '聖光麒麟', evo3: '天界麒麟皇', icon: '🦌', icon2: '✨', icon3: '👑', rarity: 'legend' },
-      { id: 'p_phoenix', name: '鳳凰', evo2: '烈焰鳳凰', evo3: '不死神鳥皇', icon: '🪶', icon2: '🦅', icon3: '🔥', rarity: 'ether' },
-      { id: 'p_kyubi', name: '九尾狐', evo2: '靈能九尾', evo3: '星輝天狐皇', icon: '🦊', icon2: '💫', icon3: '☀️', rarity: 'secret' },
-      { id: 'p_pegasus', name: '天馬', evo2: '彩虹獨角獸', evo3: '極光天馬神', icon: '🐴', icon2: '🦄', icon3: '🌈', rarity: 'rare' },
-      { id: 'p_griffin', name: '獅鷲', evo2: '蒼穹獅鷲', evo3: '黃金聖獅鷲', icon: '🦅', icon2: '🦁', icon3: '👑', rarity: 'uncommon' },
-      { id: 'p_fenrir', name: '星耀霜狼', evo2: '星耀巨狼', evo3: '星耀天狼皇', icon: '🐶', icon2: '🐺', icon3: '🌟', rarity: 'nightmare' },
-      { id: 'p_behemoth', name: '比蒙', evo2: '大地比蒙', evo3: '毀滅巨獸皇', icon: '🦛', icon2: '🦏', icon3: '⛰️', rarity: 'legend' },
-      { id: 'p_leviathan', name: '利維坦', evo2: '深海海龍', evo3: '無盡海神龍', icon: '🐟', icon2: '🐋', icon3: '🌊', rarity: 'ether' },
-      { id: 'p_anubis', name: '阿努比斯', evo2: '冥界守衛', evo3: '永恆審判神', icon: '🐕', icon2: '⚖️', icon3: '👑', rarity: 'secret' },
-      { id: 'p_bahamut', name: '星耀龍蛋', evo2: '星耀魔龍', evo3: '星耀龍帝', icon: '🥚', icon2: '🐉', icon3: '🌟', rarity: 'nightmare' },
-      { id: 'p_bifang', name: '畢方', evo2: '炎羽神鳥', evo3: '赤火聖鳥', icon: '🐤', icon2: '🦅', icon3: '🔥', rarity: 'rare' },
-      { id: 'p_taotie', name: '星耀吞獸', evo2: '星耀巨獸', evo3: '星耀神獸', icon: '🐗', icon2: '👹', icon3: '🌟', rarity: 'nightmare' },
-      { id: 'p_qiongqi', name: '窮奇', evo2: '疾風窮奇', evo3: '暴風凶獸皇', icon: '🐈', icon2: '🐅', icon3: '🌪️', rarity: 'uncommon' },
-      { id: 'p_yinglong', name: '應龍', evo2: '雲翼應龍', evo3: '創世神應龍', icon: '🦎', icon2: '🐉', icon3: '✨', rarity: 'ether' },
-      { id: 'p_baize', name: '白澤', evo2: '瑞獸白澤', evo3: '萬象聖澤神', icon: '🐑', icon2: '🦙', icon3: '🌟', rarity: 'secret' },
-      { id: 'p_chongming', name: '重明鳥', evo2: '雙瞳神鳥', evo3: '破曉重明皇', icon: '🐦', icon2: '🦜', icon3: '☀️', rarity: 'common' },
-      { id: 'p_kunpeng', name: '鯤鵬', evo2: '北海巨鯤', evo3: '垂天大鵬神', icon: '🐡', icon2: '🐳', icon3: '🦅', rarity: 'legend' },
-      { id: 'p_garuda', name: '迦樓羅', evo2: '金翅鳥', evo3: '大鵬金翅明王', icon: '🐥', icon2: '🦅', icon3: '👑', rarity: 'common' }
+      { id: 's1_p01', name: '餘燼蜥', evo2: '熔核蜥', evo3: '灰燼翼蜥', icon: '🦎', icon2: '🔥', icon3: '🐉', rarity: 'common' },
+      { id: 's1_p02', name: '泉蛙', evo2: '溪流蛙', evo3: '湧泉護蛙', icon: '🐸', icon2: '💧', icon3: '🌊', rarity: 'common' },
+      { id: 's1_p03', name: '礫甲', evo2: '岩盾甲蟲', evo3: '晶壁巨甲', icon: '🪲', icon2: '🛡️', icon3: '💎', rarity: 'common' },
+      { id: 's1_p04', name: '微風雀', evo2: '氣流隼', evo3: '逆風翔鳥', icon: '🐦', icon2: '🦅', icon3: '🌪️', rarity: 'common' },
+      { id: 's1_p05', name: '孢子菇', evo2: '菌燈靈', evo3: '螢森菇守衛', icon: '🍄', icon2: '💡', icon3: '🌲', rarity: 'common' },
+      { id: 's1_p06', name: '珊瑚龜', evo2: '礁堡龜', evo3: '海溝要塞龜', icon: '🐢', icon2: '🪸', icon3: '🏰', rarity: 'rare' },
+      { id: 's1_p07', name: '燧石獸', evo2: '晶脈獸', evo3: '裂岩巨獸', icon: '🪨', icon2: '💎', icon3: '⛰️', rarity: 'rare' },
+      { id: 's1_p08', name: '霜牙鼬', evo2: '冰棱鼬', evo3: '寒晶掠鼬', icon: '🐾', icon2: '❄️', icon3: '🧊', rarity: 'rare' },
+      { id: 's1_p09', name: '薪火雛', evo2: '烽燧鳥', evo3: '燎原火鷲', icon: '🐤', icon2: '🔥', icon3: '🦅', rarity: 'rare' },
+      { id: 's1_p10', name: '露芽精靈', evo2: '花冠靈', evo3: '繁花詠者', icon: '🧚', icon2: '🌸', icon3: '✨', rarity: 'rare' },
+      { id: 's1_p11', name: '木靈熊', evo2: '樹靈熊', evo3: '古木守護熊', icon: '🐻', icon2: '🌳', icon3: '🛡️', rarity: 'rare' },
+      { id: 's1_p12', name: '雷鳴隼', evo2: '弧光隼', evo3: '風暴雷鷲', icon: '🦅', icon2: '⚡', icon3: '🌩️', rarity: 'uncommon' },
+      { id: 's1_p13', name: '流沙鯊', evo2: '砂刃鯊', evo3: '荒漠裂鯊', icon: '🦈', icon2: '🏜️', icon3: '🌪️', rarity: 'uncommon' },
+      { id: 's1_p14', name: '暮光豹', evo2: '影步豹', evo3: '蝕刻夜豹', icon: '🐆', icon2: '🌙', icon3: '✨', rarity: 'uncommon' },
+      { id: 's1_p15', name: '鐘擺貓', evo2: '齒輪貓', evo3: '時序靈貓', icon: '🐱', icon2: '⚙️', icon3: '🕰️', rarity: 'uncommon' },
+      { id: 's1_p16', name: '螺殼蝸', evo2: '鳴鐘螺', evo3: '共鳴巨螺', icon: '🐌', icon2: '🔔', icon3: '🌀', rarity: 'uncommon' },
+      { id: 's1_p17', name: '聖角駒', evo2: '光耀角獸', evo3: '晨曦聖獸', icon: '🐴', icon2: '🦄', icon3: '☀️', rarity: 'legend' },
+      { id: 's1_p18', name: '星帆鯨', evo2: '雲航鯨', evo3: '天穹巨鯨', icon: '🐋', icon2: '☁️', icon3: '🌌', rarity: 'legend' },
+      { id: 's1_p19', name: '月蝕鹿', evo2: '銀曜鹿', evo3: '望月司祭', icon: '🦌', icon2: '🌙', icon3: '🔮', rarity: 'legend' },
+      { id: 's1_p20', name: '陽炎狼', evo2: '熾金狼', evo3: '耀日戰狼', icon: '🐺', icon2: '🔥', icon3: '☀️', rarity: 'legend' },
+      { id: 's1_p21', name: '極光雛', evo2: '彩冕凰', evo3: '破曉極光凰', icon: '🐦', icon2: '🌈', icon3: '🦚', rarity: 'ether' },
+      { id: 's1_p22', name: '深淵蛟', evo2: '潮汐蛟', evo3: '渦流海蛟', icon: '🐍', icon2: '🌊', icon3: '🐉', rarity: 'ether' },
+      { id: 's1_p23', name: '秘法狐', evo2: '星軌狐', evo3: '奧術靈狐', icon: '🦊', icon2: '✨', icon3: '🌟', rarity: 'ether' },
+      { id: 's1_p24', name: '鏡蝶蛹', evo2: '幻鏡蝶', evo3: '萬象棱蝶', icon: '🦋', icon2: '🪞', icon3: '💠', rarity: 'secret' },
+      { id: 's1_p25', name: '預言羔', evo2: '箴言獸', evo3: '啟示古獸', icon: '🐑', icon2: '📜', icon3: '✨', rarity: 'secret' },
+      { id: 's1_p26', name: '炎羽雛', evo2: '烈焰雀', evo3: '焚天炎凰', icon: '🐥', icon2: '🔥', icon3: '🦚', rarity: 'mythic' },
+      { id: 's1_p27', name: '玄石龜', evo2: '鎮嶽龜', evo3: '寰宇巨龜', icon: '🐢', icon2: '🪨', icon3: '🌌', rarity: 'mythic' },
+      { id: 's1_p28', name: '裂空虎', evo2: '雷息虎', evo3: '破界虎尊', icon: '🐯', icon2: '⚡', icon3: '👑', rarity: 'mythic' },
+      { id: 's1_p29', name: '蒼穹龍', evo2: '霆雲龍', evo3: '天極龍皇', icon: '🐉', icon2: '🌩️', icon3: '👑', rarity: 'mythic' },
+      { id: 's1_p30', name: '星耀吞獸', evo2: '星耀巨獸', evo3: '星耀神獸', icon: '🐗', icon2: '👹', icon3: '🌟', rarity: 'nightmare' },
+      { id: 's1_p31', name: '星穹狼崽', evo2: '星霜巨狼', evo3: '星穹天狼主', icon: '🐶', icon2: '🐺', icon3: '🌟', rarity: 'nightmare' },
+      { id: 's1_p32', name: '太初星卵', evo2: '星核龍', evo3: '太初星龍帝', icon: '🥚', icon2: '🐉', icon3: '🌟', rarity: 'nightmare' }
     ];
+
+    const LEGACY_PET_ID_MAP = {
+      'p_charmander': 's1_p01',
+      'p_bulbasaur': 's1_p02',
+      'p_chongming': 's1_p03',
+      'p_garuda': 's1_p04',
+      'p_eevee': 's1_p05',
+      'p_squirtle': 's1_p06',
+      'p_larvitar': 's1_p07',
+      'p_riolu': 's1_p08',
+      'p_bifang': 's1_p09',
+      'p_ralts': 's1_p10',
+      'p_pegasus': 's1_p11',
+      'p_froakie': 's1_p12',
+      'p_gible': 's1_p13',
+      'p_qiongqi': 's1_p14',
+      'p_griffin': 's1_p15',
+      'p_behemoth': 's1_p16',
+      'p_kirin': 's1_p17',
+      'p_kunpeng': 's1_p18',
+      'p_dratini': 's1_p19',
+      'p_anubis': 's1_p20',
+      'p_phoenix': 's1_p21',
+      'p_leviathan': 's1_p22',
+      'p_yinglong': 's1_p23',
+      'p_kyubi': 's1_p24',
+      'p_baize': 's1_p25',
+      'p_suza': 's1_p26',
+      'p_genbu': 's1_p27',
+      'p_byakko': 's1_p28',
+      'p_seiryu': 's1_p29',
+      'p_taotie': 's1_p30',
+      'p_fenrir': 's1_p31',
+      'p_bahamut': 's1_p32'
+    };
 
     // 共 40 種道具（原本 12 種 + 新增 28 種）
     const ITEM_CATALOG = [
@@ -799,29 +834,29 @@
     ];
 
     const RESTORED_PETS_BROTHER = {
-      p_squirtle: { owned: true, level: 4, xp: 1, shards: 0, stars: 0 },
-      p_bulbasaur: { owned: false, level: 1, xp: 0, shards: 2, stars: 0 },
-      p_froakie: { owned: false, level: 1, xp: 0, shards: 1, stars: 0 },
-      p_dratini: { owned: false, level: 1, xp: 0, shards: 1, stars: 0 },
-      p_larvitar: { owned: true, level: 1, xp: 0, shards: 0, stars: 0 },
-      p_ralts: { owned: false, level: 1, xp: 0, shards: 3, stars: 0 },
-      p_eevee: { owned: false, level: 1, xp: 0, shards: 1, stars: 0 },
-      p_genbu: { owned: false, level: 1, xp: 0, shards: 1, stars: 0 },
-      p_kirin: { owned: false, level: 1, xp: 0, shards: 1, stars: 0 },
-      p_pegasus: { owned: false, level: 1, xp: 0, shards: 2, stars: 0 },
-      p_griffin: { owned: false, level: 1, xp: 0, shards: 2, stars: 0 }
+      s1_p06: { owned: true, level: 4, xp: 1, shards: 0, stars: 0 },
+      s1_p02: { owned: false, level: 1, xp: 0, shards: 2, stars: 0 },
+      s1_p12: { owned: false, level: 1, xp: 0, shards: 1, stars: 0 },
+      s1_p19: { owned: false, level: 1, xp: 0, shards: 1, stars: 0 },
+      s1_p07: { owned: true, level: 1, xp: 0, shards: 0, stars: 0 },
+      s1_p10: { owned: false, level: 1, xp: 0, shards: 3, stars: 0 },
+      s1_p05: { owned: false, level: 1, xp: 0, shards: 1, stars: 0 },
+      s1_p27: { owned: false, level: 1, xp: 0, shards: 1, stars: 0 },
+      s1_p17: { owned: false, level: 1, xp: 0, shards: 1, stars: 0 },
+      s1_p11: { owned: false, level: 1, xp: 0, shards: 2, stars: 0 },
+      s1_p15: { owned: false, level: 1, xp: 0, shards: 2, stars: 0 }
     };
 
     const RESTORED_PETS_SISTER = {
-      p_charmander: { owned: false, level: 1, xp: 0, shards: 2, stars: 0 },
-      p_riolu: { owned: false, level: 1, xp: 0, shards: 1, stars: 0 },
-      p_dratini: { owned: false, level: 1, xp: 0, shards: 1, stars: 0 },
-      p_ralts: { owned: true, level: 1, xp: 0, shards: 0, stars: 0 },
-      p_eevee: { owned: false, level: 1, xp: 0, shards: 1, stars: 0 },
-      p_phoenix: { owned: false, level: 1, xp: 0, shards: 1, stars: 0 },
-      p_pegasus: { owned: true, level: 4, xp: 1, shards: 0, stars: 0 },
-      p_behemoth: { owned: false, level: 1, xp: 0, shards: 1, stars: 0 },
-      p_yinglong: { owned: false, level: 1, xp: 0, shards: 1, stars: 0 }
+      s1_p01: { owned: false, level: 1, xp: 0, shards: 2, stars: 0 },
+      s1_p08: { owned: false, level: 1, xp: 0, shards: 1, stars: 0 },
+      s1_p19: { owned: false, level: 1, xp: 0, shards: 1, stars: 0 },
+      s1_p10: { owned: true, level: 1, xp: 0, shards: 0, stars: 0 },
+      s1_p05: { owned: false, level: 1, xp: 0, shards: 1, stars: 0 },
+      s1_p21: { owned: false, level: 1, xp: 0, shards: 1, stars: 0 },
+      s1_p11: { owned: true, level: 4, xp: 1, shards: 0, stars: 0 },
+      s1_p16: { owned: false, level: 1, xp: 0, shards: 1, stars: 0 },
+      s1_p23: { owned: false, level: 1, xp: 0, shards: 1, stars: 0 }
     };
 
     function createDefaultSections(isBrother) {
@@ -1104,16 +1139,44 @@
         }).filter(Boolean);
       }
       if (hero.pets && typeof hero.pets === 'object' && Object.keys(hero.pets).length > 0) {
+        const migratedPets = {};
+        let didMigrate = false;
         Object.keys(hero.pets).forEach(k => {
+          const targetId = (typeof LEGACY_PET_ID_MAP !== 'undefined' && LEGACY_PET_ID_MAP[k]) ? LEGACY_PET_ID_MAP[k] : k;
+          if (targetId !== k) didMigrate = true;
           const p = hero.pets[k] || {};
-          hero.pets[k] = {
+          const norm = {
             shards: Number(p.shards ?? p.count ?? 0),
             owned: Boolean(p.owned ?? p.unlocked ?? false),
             level: Number(p.level ?? 1),
             xp: Number(p.xp ?? 0),
             stars: Number(p.stars ?? 0)
           };
+          if (!migratedPets[targetId]) {
+            migratedPets[targetId] = norm;
+          } else {
+            const cur = migratedPets[targetId];
+            migratedPets[targetId] = {
+              owned: cur.owned || norm.owned,
+              level: Math.max(cur.level, norm.level),
+              xp: norm.level > cur.level ? norm.xp : Math.max(cur.xp, norm.xp),
+              stars: Math.max(cur.stars, norm.stars),
+              shards: cur.owned || norm.owned ? Math.max(cur.shards, norm.shards) : (cur.shards + norm.shards)
+            };
+          }
         });
+        hero.pets = migratedPets;
+        if (Array.isArray(hero.inventory) && typeof LEGACY_PET_ID_MAP !== 'undefined') {
+          hero.inventory.forEach(slot => {
+            if (slot && slot.equippedPetId && LEGACY_PET_ID_MAP[slot.equippedPetId]) {
+              slot.equippedPetId = LEGACY_PET_ID_MAP[slot.equippedPetId];
+              didMigrate = true;
+            }
+          });
+        }
+        if (didMigrate) {
+          hero.schemaVersion = 2;
+        }
       } else {
         hero.pets = JSON.parse(JSON.stringify(isBrother ? RESTORED_PETS_BROTHER : RESTORED_PETS_SISTER));
       }
@@ -1185,165 +1248,165 @@
     }
 
     const PET_IMAGE_ASSETS = {
-      p_charmander: {
-        1: 'assets/pets/p_charmander_1.png',
-        2: 'assets/pets/p_charmander_2.png',
-        3: 'assets/pets/p_charmander_3.png'
+      s1_p01: {
+        1: 'assets/pets/s1_p01_1.png',
+        2: 'assets/pets/s1_p01_2.png',
+        3: 'assets/pets/s1_p01_3.png'
       },
-      p_squirtle: {
-        1: 'assets/pets/p_squirtle_1.png',
-        2: 'assets/pets/p_squirtle_2.png',
-        3: 'assets/pets/p_squirtle_3.png'
+      s1_p02: {
+        1: 'assets/pets/s1_p02_1.png',
+        2: 'assets/pets/s1_p02_2.png',
+        3: 'assets/pets/s1_p02_3.png'
       },
-      p_bulbasaur: {
-        1: 'assets/pets/p_bulbasaur_1.png',
-        2: 'assets/pets/p_bulbasaur_2.png',
-        3: 'assets/pets/p_bulbasaur_3.png'
+      s1_p03: {
+        1: 'assets/pets/s1_p03_1.png',
+        2: 'assets/pets/s1_p03_2.png',
+        3: 'assets/pets/s1_p03_3.png'
       },
-      p_riolu: {
-        1: 'assets/pets/p_riolu_1.png',
-        2: 'assets/pets/p_riolu_2.png',
-        3: 'assets/pets/p_riolu_3.png'
+      s1_p04: {
+        1: 'assets/pets/s1_p04_1.png',
+        2: 'assets/pets/s1_p04_2.png',
+        3: 'assets/pets/s1_p04_3.png'
       },
-      p_froakie: {
-        1: 'assets/pets/p_froakie_1.png',
-        2: 'assets/pets/p_froakie_2.png',
-        3: 'assets/pets/p_froakie_3.png'
+      s1_p05: {
+        1: 'assets/pets/s1_p05_1.png',
+        2: 'assets/pets/s1_p05_2.png',
+        3: 'assets/pets/s1_p05_3.png'
       },
-      p_dratini: {
-        1: 'assets/pets/p_dratini_1.png',
-        2: 'assets/pets/p_dratini_2.png',
-        3: 'assets/pets/p_dratini_3.png'
+      s1_p06: {
+        1: 'assets/pets/s1_p06_1.png',
+        2: 'assets/pets/s1_p06_2.png',
+        3: 'assets/pets/s1_p06_3.png'
       },
-      p_larvitar: {
-        1: 'assets/pets/p_larvitar_1.png',
-        2: 'assets/pets/p_larvitar_2.png',
-        3: 'assets/pets/p_larvitar_3.png'
+      s1_p07: {
+        1: 'assets/pets/s1_p07_1.png',
+        2: 'assets/pets/s1_p07_2.png',
+        3: 'assets/pets/s1_p07_3.png'
       },
-      p_gible: {
-        1: 'assets/pets/p_gible_1.png',
-        2: 'assets/pets/p_gible_2.png',
-        3: 'assets/pets/p_gible_3.png'
+      s1_p08: {
+        1: 'assets/pets/s1_p08_1.png',
+        2: 'assets/pets/s1_p08_2.png',
+        3: 'assets/pets/s1_p08_3.png'
       },
-      p_ralts: {
-        1: 'assets/pets/p_ralts_1.png',
-        2: 'assets/pets/p_ralts_2.png',
-        3: 'assets/pets/p_ralts_3.png'
+      s1_p09: {
+        1: 'assets/pets/s1_p09_1.png',
+        2: 'assets/pets/s1_p09_2.png',
+        3: 'assets/pets/s1_p09_3.png'
       },
-      p_eevee: {
-        1: 'assets/pets/p_eevee_1.png',
-        2: 'assets/pets/p_eevee_2.png',
-        3: 'assets/pets/p_eevee_3.png'
+      s1_p10: {
+        1: 'assets/pets/s1_p10_1.png',
+        2: 'assets/pets/s1_p10_2.png',
+        3: 'assets/pets/s1_p10_3.png'
       },
-      p_suza: {
-        1: 'assets/pets/p_suza_1.png',
-        2: 'assets/pets/p_suza_2.png',
-        3: 'assets/pets/p_suza_3.png'
+      s1_p11: {
+        1: 'assets/pets/s1_p11_1.png',
+        2: 'assets/pets/s1_p11_2.png',
+        3: 'assets/pets/s1_p11_3.png'
       },
-      p_genbu: {
-        1: 'assets/pets/p_genbu_1.png',
-        2: 'assets/pets/p_genbu_2.png',
-        3: 'assets/pets/p_genbu_3.png'
+      s1_p12: {
+        1: 'assets/pets/s1_p12_1.png',
+        2: 'assets/pets/s1_p12_2.png',
+        3: 'assets/pets/s1_p12_3.png'
       },
-      p_byakko: {
-        1: 'assets/pets/p_byakko_1.png',
-        2: 'assets/pets/p_byakko_2.png',
-        3: 'assets/pets/p_byakko_3.png'
+      s1_p13: {
+        1: 'assets/pets/s1_p13_1.png',
+        2: 'assets/pets/s1_p13_2.png',
+        3: 'assets/pets/s1_p13_3.png'
       },
-      p_seiryu: {
-        1: 'assets/pets/p_seiryu_1.png',
-        2: 'assets/pets/p_seiryu_2.png',
-        3: 'assets/pets/p_seiryu_3.png'
+      s1_p14: {
+        1: 'assets/pets/s1_p14_1.png',
+        2: 'assets/pets/s1_p14_2.png',
+        3: 'assets/pets/s1_p14_3.png'
       },
-      p_kirin: {
-        1: 'assets/pets/p_kirin_1.png',
-        2: 'assets/pets/p_kirin_2.png',
-        3: 'assets/pets/p_kirin_3.png'
+      s1_p15: {
+        1: 'assets/pets/s1_p15_1.png',
+        2: 'assets/pets/s1_p15_2.png',
+        3: 'assets/pets/s1_p15_3.png'
       },
-      p_phoenix: {
-        1: 'assets/pets/p_phoenix_1.png',
-        2: 'assets/pets/p_phoenix_2.png',
-        3: 'assets/pets/p_phoenix_3.png'
+      s1_p16: {
+        1: 'assets/pets/s1_p16_1.png',
+        2: 'assets/pets/s1_p16_2.png',
+        3: 'assets/pets/s1_p16_3.png'
       },
-      p_kyubi: {
-        1: 'assets/pets/p_kyubi_1.png',
-        2: 'assets/pets/p_kyubi_2.png',
-        3: 'assets/pets/p_kyubi_3.png'
+      s1_p17: {
+        1: 'assets/pets/s1_p17_1.png',
+        2: 'assets/pets/s1_p17_2.png',
+        3: 'assets/pets/s1_p17_3.png'
       },
-      p_pegasus: {
-        1: 'assets/pets/p_pegasus_1.png',
-        2: 'assets/pets/p_pegasus_2.png',
-        3: 'assets/pets/p_pegasus_3.png'
+      s1_p18: {
+        1: 'assets/pets/s1_p18_1.png',
+        2: 'assets/pets/s1_p18_2.png',
+        3: 'assets/pets/s1_p18_3.png'
       },
-      p_griffin: {
-        1: 'assets/pets/p_griffin_1.png',
-        2: 'assets/pets/p_griffin_2.png',
-        3: 'assets/pets/p_griffin_3.png'
+      s1_p19: {
+        1: 'assets/pets/s1_p19_1.png',
+        2: 'assets/pets/s1_p19_2.png',
+        3: 'assets/pets/s1_p19_3.png'
       },
-      p_fenrir: {
-        1: 'assets/pets/p_fenrir_1.png',
-        2: 'assets/pets/p_fenrir_2.png',
-        3: 'assets/pets/p_fenrir_3.png'
+      s1_p20: {
+        1: 'assets/pets/s1_p20_1.png',
+        2: 'assets/pets/s1_p20_2.png',
+        3: 'assets/pets/s1_p20_3.png'
       },
-      p_behemoth: {
-        1: 'assets/pets/p_behemoth_1.png',
-        2: 'assets/pets/p_behemoth_2.png',
-        3: 'assets/pets/p_behemoth_3.png'
+      s1_p21: {
+        1: 'assets/pets/s1_p21_1.png',
+        2: 'assets/pets/s1_p21_2.png',
+        3: 'assets/pets/s1_p21_3.png'
       },
-      p_leviathan: {
-        1: 'assets/pets/p_leviathan_1.png',
-        2: 'assets/pets/p_leviathan_2.png',
-        3: 'assets/pets/p_leviathan_3.png'
+      s1_p22: {
+        1: 'assets/pets/s1_p22_1.png',
+        2: 'assets/pets/s1_p22_2.png',
+        3: 'assets/pets/s1_p22_3.png'
       },
-      p_anubis: {
-        1: 'assets/pets/p_anubis_1.png',
-        2: 'assets/pets/p_anubis_2.png',
-        3: 'assets/pets/p_anubis_3.png'
+      s1_p23: {
+        1: 'assets/pets/s1_p23_1.png',
+        2: 'assets/pets/s1_p23_2.png',
+        3: 'assets/pets/s1_p23_3.png'
       },
-      p_bahamut: {
-        1: 'assets/pets/p_bahamut_1.png',
-        2: 'assets/pets/p_bahamut_2.png',
-        3: 'assets/pets/p_bahamut_3.png'
+      s1_p24: {
+        1: 'assets/pets/s1_p24_1.png',
+        2: 'assets/pets/s1_p24_2.png',
+        3: 'assets/pets/s1_p24_3.png'
       },
-      p_bifang: {
-        1: 'assets/pets/p_bifang_1.png',
-        2: 'assets/pets/p_bifang_2.png',
-        3: 'assets/pets/p_bifang_3.png'
+      s1_p25: {
+        1: 'assets/pets/s1_p25_1.png',
+        2: 'assets/pets/s1_p25_2.png',
+        3: 'assets/pets/s1_p25_3.png'
       },
-      p_taotie: {
-        1: 'assets/pets/p_taotie_1.png',
-        2: 'assets/pets/p_taotie_2.png',
-        3: 'assets/pets/p_taotie_3.png'
+      s1_p26: {
+        1: 'assets/pets/s1_p26_1.png',
+        2: 'assets/pets/s1_p26_2.png',
+        3: 'assets/pets/s1_p26_3.png'
       },
-      p_qiongqi: {
-        1: 'assets/pets/p_qiongqi_1.png',
-        2: 'assets/pets/p_qiongqi_2.png',
-        3: 'assets/pets/p_qiongqi_3.png'
+      s1_p27: {
+        1: 'assets/pets/s1_p27_1.png',
+        2: 'assets/pets/s1_p27_2.png',
+        3: 'assets/pets/s1_p27_3.png'
       },
-      p_yinglong: {
-        1: 'assets/pets/p_yinglong_1.png',
-        2: 'assets/pets/p_yinglong_2.png',
-        3: 'assets/pets/p_yinglong_3.png'
+      s1_p28: {
+        1: 'assets/pets/s1_p28_1.png',
+        2: 'assets/pets/s1_p28_2.png',
+        3: 'assets/pets/s1_p28_3.png'
       },
-      p_baize: {
-        1: 'assets/pets/p_baize_1.png',
-        2: 'assets/pets/p_baize_2.png',
-        3: 'assets/pets/p_baize_3.png'
+      s1_p29: {
+        1: 'assets/pets/s1_p29_1.png',
+        2: 'assets/pets/s1_p29_2.png',
+        3: 'assets/pets/s1_p29_3.png'
       },
-      p_chongming: {
-        1: 'assets/pets/p_chongming_1.png',
-        2: 'assets/pets/p_chongming_2.png',
-        3: 'assets/pets/p_chongming_3.png'
+      s1_p30: {
+        1: 'assets/pets/s1_p30_1.png',
+        2: 'assets/pets/s1_p30_2.png',
+        3: 'assets/pets/s1_p30_3.png'
       },
-      p_kunpeng: {
-        1: 'assets/pets/p_kunpeng_1.png',
-        2: 'assets/pets/p_kunpeng_2.png',
-        3: 'assets/pets/p_kunpeng_3.png'
+      s1_p31: {
+        1: 'assets/pets/s1_p31_1.png',
+        2: 'assets/pets/s1_p31_2.png',
+        3: 'assets/pets/s1_p31_3.png'
       },
-      p_garuda: {
-        1: 'assets/pets/p_garuda_1.png',
-        2: 'assets/pets/p_garuda_2.png',
-        3: 'assets/pets/p_garuda_3.png'
+      s1_p32: {
+        1: 'assets/pets/s1_p32_1.png',
+        2: 'assets/pets/s1_p32_2.png',
+        3: 'assets/pets/s1_p32_3.png'
       }
     };
 
@@ -2371,7 +2434,7 @@
     function parentGrantPetShards() {
       if (!isParentMode) { showToast('請先解鎖家長模式', 'bg-rose-500 text-white'); return; }
       resetAutoLockTimer();
-      const keyword = window.prompt('請輸入要補發碎片的寵物名稱或 ID（例如：星耀霜狼 或 p_fenrir）：');
+      const keyword = window.prompt('請輸入要補發碎片的寵物名稱或 ID（例如：星穹狼崽 或 s1_p31）：');
       if (!keyword) return;
       const clean = keyword.trim();
       const p = PET_CATALOG.find(x => x.id === clean || x.name === clean || x.evo2 === clean || x.evo3 === clean);
