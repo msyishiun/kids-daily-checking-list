@@ -2929,12 +2929,7 @@
                 remoteH.englishQuests = mergeQuestListSameDay(localH.englishQuests, remoteH.englishQuests);
                 remoteH.sideQuests = mergeQuestListSameDay(localH.sideQuests, remoteH.sideQuests);
 
-                const localMoney = Number(localH.gameMoney || 0);
-                const remoteMoney = Number(remoteH.gameMoney || 0);
-                if (localMoney > remoteMoney) remoteH.gameMoney = localMoney;
-                remoteH.shards = Math.max(Number(localH.shards || 0), Number(remoteH.shards || 0));
-                remoteH.meat = Math.max(Number(localH.meat || 0), Number(remoteH.meat || 0));
-                remoteH.xp = Math.max(Number(localH.xp || 0), Number(remoteH.xp || 0));
+                // 方案 A：以較高 rev 的雲端數值為準，允許扣款與歸零（不再用 Math.max 硬拉回舊高水位）
                 if ((localH.ledger || []).length > (remoteH.ledger || []).length) {
                   remoteH.ledger = JSON.parse(JSON.stringify(localH.ledger || []));
                 }
